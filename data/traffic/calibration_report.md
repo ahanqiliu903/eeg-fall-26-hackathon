@@ -34,11 +34,9 @@ b8c3ef4d143e190905cc65bc1be814874bc83c3ab5dfe094009f56eb0becc96e
 ```
 
 Use `python -m uvicorn` from the root so Python can import `tools.traffic`.
-The server defaults to its built-in synthetic provider. For container support,
-Role B needs to allow `tools/traffic` and `data/traffic` in the Docker ignore
-file, including their parent directories, and copy both into the image at the
-same relative paths. The runtime reads only the Python provider, profiles,
-peak flows and historical counts. No new dependency or contract is required.
+The server defaults to the versioned traffic provider. It reads the files in
+`tools/traffic` and `data/traffic` directly, with no keys or online feed required.
+Set `INTERSTATE_DEMAND=synthetic` only for the simpler demonstration schedule.
 
 ## Evidence and coverage
 

@@ -44,7 +44,7 @@ PREFERENCES = {
 
 
 def quality() -> str:
-    provider = os.getenv("INTERSTATE_DEMAND", "synthetic")
+    provider = os.getenv("INTERSTATE_DEMAND", "traffic")
     if provider not in {"synthetic", "traffic"}:
         raise ValueError("Unknown demand provider")
     return "estimated" if provider == "traffic" else "synthetic"

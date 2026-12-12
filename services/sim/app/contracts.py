@@ -23,19 +23,13 @@ Point = Annotated[list[float], Field(min_length=3, max_length=3)]
 Polyline = Annotated[list[Point], Field(min_length=2, max_length=10000)]
 
 
-def _speed(v: int) -> int:
-    if v not in (0, 1, 60, 120):
-        raise ValueError("Invalid wall-clock multiplier")
-    return v
-
-
 def _instant(v: str) -> str:
     if datetime.fromisoformat(v).tzinfo is None:
         raise ValueError("UTC offset required")
     return v
 
 
-Speed = Annotated[UInt, AfterValidator(_speed)]
+Speed = Annotated[int, Field(ge=0, le=120)]
 Instant = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}T\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$"),
                     AfterValidator(_instant)]
 Day = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$"), AfterValidator(lambda v: date.fromisoformat(v).isoformat())]

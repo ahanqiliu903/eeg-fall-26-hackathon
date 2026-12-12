@@ -26,7 +26,7 @@ describe('wire v1', () => {
     expect(wire.TripRelease.parse(session.release)).toEqual(session.release)
   })
   it.each([
-    ['SET_SPEED', {speedTarget:2}], ['HARD_BRAKE', {durationSec:31, vehicleId:'t'}],
+    ['SET_SPEED', {speedTarget:121}], ['HARD_BRAKE', {durationSec:31, vehicleId:'t'}],
     ['CLEAR', {laneId:'x'}], ['TRUCK_ROLLOVER', {durationSec:60}],
     ['FALLEN_TREE', {laneId:'a',durationSec:-1}],
   ])('rejects malformed %s', (type,payload) => {

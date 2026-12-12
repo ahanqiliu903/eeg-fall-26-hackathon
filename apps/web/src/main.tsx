@@ -34,7 +34,14 @@ function App() {
     void useSimulationStore.getState().loadScenes()
     return () => useSimulationStore.getState().disconnect()
   }, [])
-  return UI ? <UI><MapView /></UI> : <CoreStatus />
+  return <>
+    {UI ? <UI><MapView /></UI> : <CoreStatus />}
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"
+      style={{position:'fixed',left:8,bottom:2,zIndex:5,font:'11px/1.4 system-ui',
+        color:'#173b2b',background:'#fffffff0',padding:'1px 5px',borderRadius:3}}>
+      © OpenStreetMap contributors
+    </a>
+  </>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)

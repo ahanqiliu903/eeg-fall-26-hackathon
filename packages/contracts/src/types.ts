@@ -12,7 +12,7 @@ const vehicleClass = z.enum(['passenger', 'truck', 'bus'])
 const ids = z.array(id).min(1).max(256)
 const point = z.tuple([z.number(), z.number(), z.number()])
 const quality = z.enum(['observed', 'estimated', 'synthetic'])
-const speed = z.union([z.literal(0), z.literal(1), z.literal(60), z.literal(120)])
+const speed = uint.max(120)
 export type VehicleClass = z.infer<typeof vehicleClass>
 export type Point = z.infer<typeof point>
 

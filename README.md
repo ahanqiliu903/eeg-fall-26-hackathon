@@ -24,7 +24,9 @@ Use a root .env.local with VITE_API_BASE_URL to override the public HTTP(S) base
 Use HTTPS for a hosted backend. Never put a secret in VITE_*.
 Start the backend with `uv run --locked uvicorn app.main:app --app-dir services/sim --port 8000 --workers 1 --no-access-log --log-level warning --ws-max-size 8192`.
 The backend should allow the exact origins from .env.example.
-After F lands, the compose entry point is `docker compose -f infra/docker-compose.yml up`.
+For one terminal, run `npm run dev:all` after installing dependencies. It starts
+the simulation service, waits for readiness, then starts Vite. Ctrl+C stops both.
+See [the integration guide](infra/README.md) for direct setup and deployment.
 Netlify builds the web workspace only.
 
 With Google Chrome installed, `npm run test:shell` checks catalog startup in a browser with a mocked HTTP response.
@@ -89,8 +91,9 @@ and at least one snapshot per second while paused. Reconnect to the same session
 Send all active vehicles up to the agreed cap. Reject unsupported sizes explicitly.
 
 Seconds are elapsed since session start. ISO timestamps include the offset.
-Default to 2026-12-12T00:00:00-05:00 in America/New_York. Speed targets
-0, 1, 60, 120 mean paused, real time, normal game speed and double game speed.
+Default to 2026-12-12T00:00:00-05:00 in America/New_York. Speed targets are integer wall-clock multipliers from 1 through 120, with 0
+reserved for pause. The slider controls that actual multiplier. 60× advances one
+simulated hour per real minute. Presets remain available.
 Vehicle x/y mark the front center in local meters. Convert SUMO heading to
 yaw in radians counterclockwise from east. Occupancy is a fraction. LaneState
 describes the latest step. For Metrics use a trailing 300 s window truncated
@@ -161,12 +164,12 @@ and assumptions are documented in data/roads/README.md. Toll plazas are simplifi
 Display © OpenStreetMap contributors with the ODbL attribution link supplied in
 the scene manifest. The current road scene has a version derived from its content.
 
-The default demand provider is synthetic. It has local weekday/weekend profiles,
-class shares and feeder factors that keep all requested trips visible as either
-admitted or awaiting insertion. It is not calibrated to the historical counts.
-INTERSTATE_DEMAND=traffic opts into C's tools.traffic.schedule.iter_releases
-after that generator is available. Missing or invalid provider data fails session
-creation explicitly.
+The default traffic provider uses versioned published-count estimates with
+labeled assumptions for hourly profiles, class shares and I-95 through traffic.
+See data/traffic/calibration_report.md for scope, calibration errors and uncertainty.
+INTERSTATE_DEMAND=synthetic selects the simpler demonstration provider.
+Missing or invalid data fails session creation explicitly. All requested trips
+remain visible as either admitted or awaiting insertion.
 
 Each session has a single clock independent of browser FPS. Physics always steps
 one simulated second. The service retains outstanding clock work and reports
@@ -186,7 +189,21 @@ Run the acceptance and performance checks from the repository root.
 The SUMO tests need loopback socket permission. The raw load benchmark includes
 snapshot validation and JSON serialization at 300, 600 and 1,000 vehicles. The
 API benchmark includes both streams for paired runs. It uses an in-process ASGI
-client and excludes TLS, internet latency and rendering. The Linux arm64 Docker build and live paired-session smoke test pass.
-Run `.venv/bin/python services/sim/verify_container.py` to repeat the build,
-HTTP/WebSocket checks and process cleanup using a disposable container.
-Linux x86_64 has not been tested here.
+client and excludes TLS, internet latency and rendering. The full browser
+acceptance suite runs against the real local SUMO service with `npm run test:e2e`.
+
+## Controls and verification
+
+The camera supports left-drag panning, right-drag orbit and scroll-wheel zoom.
+The + button moves closer and − moves farther. Comparisons share a camera.
+The 1×–120× slider changes the authoritative server speed for both universes.
+
+`npm run test:e2e` starts isolated API and web processes on ports 8001 and 5174.
+Local checks use Google Chrome. CI installs Chromium. It exercises home, actual
+vehicle flow, the speed slider, lane closure, rollover, X-Ray, clear, comparison,
+zoom, drag and reconnect behavior. Playwright failure artifacts may contain
+short-lived disposable session IDs, so they are ignored locally and expire in CI.
+
+The app requires Node, uv, Python and the pinned SUMO packages. No keys or online
+traffic feed are required. Hosting guidance and security boundaries are in
+[infra](infra/README.md). Publishing requires a chosen frontend and backend host.

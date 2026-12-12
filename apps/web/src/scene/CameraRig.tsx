@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { MapControls } from '@react-three/drei'
-import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
+import { MathUtils, MOUSE, TOUCH, Vector3, type PerspectiveCamera } from 'three'
 import type { MapControls as Controls } from 'three-stdlib'
 import { samplePath } from '../render/lanes'
 import { useViewStore } from '../render/view'
@@ -9,6 +9,9 @@ import { reducedMotion, useStage } from './context'
 
 // Both universes follow one pose. Whichever viewport the user last touched writes it.
 const shared = { pos: new Vector3(), target: new Vector3(), owner: null as object | null, set: false }
+
+const MOUSE_BUTTONS = { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }
+const TOUCH_ACTIONS = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }
 
 const HOME = { dist: 900, tilt: 57, yaw: 24 } // degrees; tilt 0 looks straight down
 const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: number) => {
@@ -40,9 +43,25 @@ export function CameraRig({ host }: { host: HTMLElement | null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [world])
 
+  const startManualMove = useCallback(() => {
+    shared.owner = me
+    tween.current = null
+    if (useViewStore.getState().tracking) pan.armed = true
+  }, [me])
+
   useEffect(() => {
-    if (host) controls.current?.listenToKeyEvents(host)
-  }, [host])
+    const c = controls.current
+    if (!host || !c) return
+    c.listenToKeyEvents(host)
+    const onKey = (event: KeyboardEvent) => {
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      shared.owner = me
+      tween.current = null
+      useViewStore.getState().setTracking(false)
+    }
+    host.addEventListener('keydown', onKey)
+    return () => { c.stopListenToKeyEvents(); host.removeEventListener('keydown', onKey) }
+  }, [host, me])
 
   const fly = (pos: Vector3, target: Vector3) => {
     const c = controls.current
@@ -78,6 +97,10 @@ export function CameraRig({ host }: { host: HTMLElement | null }) {
   useFrame(({ scene }, dt) => {
     const c = controls.current
     if (!c) return
+    if (import.meta.env.DEV && !twin) {
+      const probe = window as unknown as { __interstate?: Record<string, unknown> }
+      Object.assign(probe.__interstate ??= {}, { cameraTarget: c.target })
+    }
     const t = tween.current
     if (t) {
       const u = t.ms ? Math.min(1, (performance.now() - t.at) / t.ms) : 1, k = 1 - (1 - u) ** 4
@@ -110,10 +133,13 @@ export function CameraRig({ host }: { host: HTMLElement | null }) {
     }
   }, -2)
 
-  return <MapControls ref={controls} makeDefault enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9}
+  // Keep listener callbacks stable. Snapshot updates must not dispose controls
+  // while the user is dragging or scrolling.
+  return <MapControls ref={controls} makeDefault enablePan enableZoom enableRotate
+    mouseButtons={MOUSE_BUTTONS} touches={TOUCH_ACTIONS} screenSpacePanning={false}
+    enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9}
     minDistance={22} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD} keyPanSpeed={28}
-    onStart={() => { shared.owner = me; tween.current = null; if (useViewStore.getState().tracking) pan.armed = true }}
-    onChange={() => {}} />
+    onStart={startManualMove} />
 }
 const pan = { armed: false }
 /** A drag that pans (not an orbit or zoom) releases the followed vehicle. */

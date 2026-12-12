@@ -48,10 +48,11 @@ travel time minus class-speed-capped fastest-route time. Backlog separately
 reports unmet demand. Scenario clocks use elapsed UTC seconds, displayed in
 America/New_York across DST transitions.
 
-The default synthetic demand includes weekday/weekend profiles, independent
-seeded portal arrivals, class shares, legal destinations and reduced feeder
-weights. It is not calibrated. Agent C can supply its generator through
-INTERSTATE_DEMAND=traffic. Invalid or unavailable provider data fails explicitly.
+The default traffic provider combines published-count-based estimates with
+explicitly synthetic through demand and modeled profiles. See
+../../data/traffic/calibration_report.md. INTERSTATE_DEMAND=synthetic selects
+the simpler synthetic schedule. Invalid or unavailable data fails explicitly.
+The clock accepts any integer multiplier from 1 to 120, plus 0 for pause.
 
 ## Tests and performance
 
@@ -66,26 +67,15 @@ resource cleanup and the actual Exit 14 ramp.
 
 See [benchmarks](BENCHMARKS.md) for measured performance and limitations.
 
-## Container verification
+## Live service verification
 
-The Docker image was built and tested on Linux arm64 through Docker Desktop
-on December 12, 2026. It runs as an unprivileged user. The build-context
-allowlist includes only the lockfile, dependency definitions, service code and
-the two road assets required at runtime. Local planning files and secrets are
-excluded. Linux x86_64 has not been tested here.
-
-Run from the repository root with Docker available. The verifier builds the
-image, publishes a random loopback port, exercises real paired SUMO sessions
-through HTTP and WebSocket, verifies process cleanup, and removes the container.
+Run the browser acceptance suite from the repository root with Google Chrome
+installed. It launches the Python service and Vite, uses the baked traffic
+provider, and exercises real SUMO sessions.
 
 ```sh
-.venv/bin/python services/sim/verify_container.py
+npm run test:e2e
 ```
 
-For an existing server, use `--url http://localhost:8000` to skip the Docker
-build. This mode creates and deletes a disposable paired session.
-
-The live check covers readiness, streaming movement, class permissions, matched
-baseline state, pause, rollover, clear and session deletion. The container
-check also verifies that no SUMO processes remain after deletion. The engine
-suite separately tests queue recovery, demand conservation and shockwaves.
+Tests cover streaming movement, class permissions, speed control, incidents,
+comparison, camera controls and reconnect behavior.

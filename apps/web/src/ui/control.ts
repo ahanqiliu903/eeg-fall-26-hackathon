@@ -66,7 +66,7 @@ export function exitSession(): void {
 
 const STEPS: Speed[] = [0, 1, 60, 120]
 export const stepSpeed = (from: Speed, by: 1 | -1): Speed =>
-  STEPS[Math.min(STEPS.length - 1, Math.max(0, STEPS.indexOf(from) + by))]
+  (by > 0 ? STEPS.find(s => s > from) : [...STEPS].reverse().find(s => s < from)) ?? from
 
 let speedRequest = 0
 export async function setSpeed(speedTarget: Speed): Promise<void> {

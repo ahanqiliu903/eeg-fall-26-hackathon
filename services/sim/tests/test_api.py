@@ -165,3 +165,15 @@ def test_process_and_command_limits(client, monkeypatch):
     for i in range(20):
         assert command(client, sid, "CLEAR", {}, str(i)).status_code == 200
     assert command(client, sid, "CLEAR", {}, "extra").status_code == 429
+
+
+def test_arbitrary_slider_rate_applies_to_both_universes(client):
+    info = start(client, compare=True)
+    key = info['scenarioId']
+    response = command(client, key, 'SET_SPEED', {'speedTarget': 37}, 'slider')
+    assert response.status_code == 200
+    pair = client.app.state.sessions.get(key)
+    assert pair.speed == 37
+    assert all(frame.speedTarget == 37 for frame in pair.frames.values())
+    assert command(client, key, 'SET_SPEED', {'speedTarget': 121}, 'invalid-speed').status_code == 422
+    assert pair.speed == 37

@@ -47,9 +47,6 @@ catchingUp when it owes additional physics steps and never skips those steps.
 
 ## Remaining validation
 
-The Docker image was built and run on Linux arm64 through Docker Desktop on
-December 12, 2026. The live container smoke test passed matched baseline state,
-vehicle movement and permissions, pause, rollover, clear, session deletion and
-SUMO process cleanup. Run services/sim/verify_container.py to repeat it. These
-performance measurements still describe the host and in-process ASGI paths.
-Container throughput and Linux x86_64 performance have not been measured here.
+These measurements describe the direct host and in-process ASGI paths.
+The application runs with Node, Python and the pinned SUMO packages installed
+by uv. The browser acceptance suite exercises the service over local sockets.

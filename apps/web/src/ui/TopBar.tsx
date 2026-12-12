@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChartNoAxesColumn, Columns2, Layers, LogOut, Pause } from 'lucide-react'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
@@ -11,6 +11,24 @@ const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
   { value: 60, label: '60×', meaning: '1 simulated hour per real minute' },
   { value: 120, label: '120×', meaning: '2 simulated hours per real minute' },
 ]
+
+function SpeedSlider({ confirmed, connected }: { confirmed: number | undefined; connected: boolean }) {
+  const [draft, setDraft] = useState<number | null>(null)
+  const pending = useControl(s => s.pendingSpeed)
+  const resume = useControl(s => s.resumeSpeed)
+  // Coalesce slider updates so dragging stays below the server command limit.
+  useEffect(() => {
+    if (draft === null) return
+    const timer = setTimeout(() => { void setSpeed(draft); setDraft(null) }, 180)
+    return () => clearTimeout(timer)
+  }, [draft])
+  const value = draft ?? (pending || confirmed || resume)
+  return <label className="speed-slider">
+    <span>1×</span><input type="range" aria-label="Simulation speed" aria-valuetext={value + ' times real time'}
+      min={1} max={120} step={1} value={Math.max(1, value)} disabled={!connected}
+      onChange={e => setDraft(Number(e.target.value))} /><output>{value || resume}×</output>
+  </label>
+}
 
 function RoadFinder() {
   const scene = useSimulationStore(s => s.scene)
@@ -37,7 +55,7 @@ export function TopBar() {
   const sceneId = useSimulationStore(s => s.session?.sceneId)
   const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
   const { pendingSpeed, compare, metricsOpen } = useControl()
-  const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? 'Waiting for clock'
+  const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? (confirmed ? confirmed + ' simulated seconds per real second' : 'Waiting for clock')
   const speedClass = (value: Speed) => pendingSpeed === value && confirmed !== value ? 'pending' : undefined
 
   return <header className="topbar">
@@ -61,6 +79,7 @@ export function TopBar() {
             aria-pressed={confirmed === s.value} disabled={!connected} className={speedClass(s.value)}
             onClick={() => void setSpeed(s.value)}>{s.label}</button>)}
         </div>
+        <SpeedSlider confirmed={confirmed} connected={connected} />
         <span className="speed-meaning">{meaning}</span>
       </div>
     </div>

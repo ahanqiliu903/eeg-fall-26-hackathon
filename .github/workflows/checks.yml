@@ -1,0 +1,71 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      INTERSTATE_DEMAND: traffic
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.23"
+          enable-cache: true
+      - name: Install SUMO runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libatomic1 libgomp1 libgl1 libglu1-mesa libx11-6 libxrender1 libxft2 libxcursor1
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          uv sync --locked
+      - name: Unit tests and production build
+        run: |
+          npm test
+          npm run build
+      - name: Real SUMO, contracts, routes and traffic data
+        run: uv run --locked pytest -q
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Full application browser checks
+        run: npm run test:e2e
+      - name: Browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install checksum-pinned secret scanner
+        run: |
+          curl --fail --location --silent --show-error --retry 3 --max-time 120 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz \
+            --output "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "fa0500f6b7e41d28791ebc680f5dd9899cd42b58629218a5f041efa899151a8e  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar --extract --gzip --file "$RUNNER_TEMP/gitleaks.tar.gz" --directory "$RUNNER_TEMP" gitleaks
+      - name: Scan repository history
+        run: '"$RUNNER_TEMP/gitleaks" git --log-opts="--all" --redact --no-banner .'

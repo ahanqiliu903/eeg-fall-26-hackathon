@@ -13,7 +13,7 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
   useEffect(() => {
     const el = gl.domElement, ray = new Raycaster(), v = new Vector3(), road = new Mesh(world.roads.asphalt)
     ;(road.material as { side?: number }).side = 2
-    let down: { x: number; y: number; moved: boolean; button: number } | null = null, queued = 0
+    let down: { x: number; y: number; moved: boolean; button: number; pointerId: number } | null = null, queued = 0
     const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height } }
     const laneAt = (p: ReturnType<typeof at>) => {
       ray.setFromCamera(new Vector2(p.x / p.w * 2 - 1, 1 - p.y / p.h * 2), camera)
@@ -32,16 +32,21 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       }
       return best
     }
-    const onDown = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY, moved: false, button: e.button } }
+    const onDown = (e: PointerEvent) => {
+      if (down) { down.moved = true; return } // A two-finger gesture is never a pick.
+      cancelAnimationFrame(queued); queued = 0
+      down = { x: e.clientX, y: e.clientY, moved: false, button: e.button, pointerId: e.pointerId }
+    }
     const onMove = (e: PointerEvent) => {
       if (down) {
+        if (e.pointerId !== down.pointerId) return
         if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) {
           down.moved = true; live.hoverLaneId = null; el.style.cursor = 'grabbing'
           releaseOnPan(down.button, e.shiftKey || e.ctrlKey || e.metaKey)
         }
         return
       }
-      if (queued || e.pointerType === 'touch') return
+      if (e.target !== el || queued || e.pointerType === 'touch') return
       queued = requestAnimationFrame(() => {
         queued = 0
         const p = at(e), car = twin ? null : vehicleAt(p)
@@ -50,7 +55,8 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       })
     }
     const onUp = (e: PointerEvent) => {
-      const click = down && !down.moved && down.button === 0
+      if (down && e.pointerId !== down.pointerId) return
+      const click = down && !down.moved && down.button === 0 && e.type !== 'pointercancel'
       down = null; el.style.cursor = 'grab'
       if (!click) return
       const p = at(e), car = twin ? null : vehicleAt(p)
@@ -60,12 +66,12 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
     }
     const onLeave = () => { live.hoverLaneId = null }
     el.style.cursor = 'grab'
-    el.addEventListener('pointerdown', onDown); el.addEventListener('pointermove', onMove)
-    el.addEventListener('pointerup', onUp); el.addEventListener('pointerleave', onLeave)
+    el.addEventListener('pointerdown', onDown); el.ownerDocument.addEventListener('pointermove', onMove)
+    el.ownerDocument.addEventListener('pointerup', onUp); el.ownerDocument.addEventListener('pointercancel', onUp); el.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(queued)
-      el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove)
-      el.removeEventListener('pointerup', onUp); el.removeEventListener('pointerleave', onLeave)
+      el.removeEventListener('pointerdown', onDown); el.ownerDocument.removeEventListener('pointermove', onMove)
+      el.ownerDocument.removeEventListener('pointerup', onUp); el.ownerDocument.removeEventListener('pointercancel', onUp); el.removeEventListener('pointerleave', onLeave)
     }
   }, [gl, camera, world, motion, live, twin, onLaneClick, onVehicleClick])
   return null

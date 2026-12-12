@@ -10,8 +10,12 @@ import sys
 import hashlib
 
 from pyproj import Transformer
-from alignment import EDGES, HEIGHTS, TURNS
-from scenery import build_scenery
+if __package__:
+    from .alignment import EDGES, HEIGHTS, TURNS
+    from .scenery import build_scenery
+else:
+    from alignment import EDGES, HEIGHTS, TURNS
+    from scenery import build_scenery
 
 ROOT = Path(__file__).resolve().parents[2]
 ROADS = ROOT / "data/roads"
@@ -78,7 +82,16 @@ def grade(key, points):
     return result
 
 
-def convert(tmp):
+NETCONVERT_OPTIONS = (
+    "--plain.extend-edge-shape", "false",
+    "--offset.disable-normalization",
+    "--no-turnarounds",
+    "--junctions.internal-link-detail", "8",
+)
+
+
+def plain_network():
+    """Generate the editable source trees from the checked-in OSM alignments."""
     nodes, edges, cons = map(ET.Element, ("nodes", "edges", "connections"))
     ends = {}
     for key, start, end, points in chains():
@@ -119,8 +132,12 @@ def convert(tmp):
         for dst, pairs in options.items():
             for a, b in pairs.split():
                 ET.SubElement(cons, "connection", **{"from": src}, to=dst, fromLane=a, toLane=b)
-    for f in (nodes, edges, cons):
-        ET.ElementTree(f).write(tmp / f.tag)
+    return nodes, edges, cons
+
+
+def convert(tmp):
+    for tree in plain_network():
+        ET.ElementTree(tree).write(tmp / tree.tag)
     exe = Path(sys.executable).parent / "netconvert"
     subprocess.run(
         [
@@ -131,12 +148,7 @@ def convert(tmp):
             "edges",
             "-x",
             "connections",
-            "--plain.extend-edge-shape",
-            "false",
-            "--offset.disable-normalization",
-            "--no-turnarounds",
-            "--junctions.internal-link-detail",
-            "8",
+            *NETCONVERT_OPTIONS,
             "-o",
             "turnpike14.net.xml",
         ],

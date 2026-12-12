@@ -2,6 +2,7 @@
 
 The built-in demand is synthetic. The optional traffic generator is explicitly
 selected so an incomplete checkout of tools/traffic cannot change a replay.
+Each scenario manifest names one profile for it.
 """
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
@@ -43,11 +44,34 @@ PREFERENCES = {
 }
 
 
-def quality() -> str:
+def _turnpike():
+    from tools.traffic.schedule import iter_releases
+    return iter_releases
+
+
+def _fdr():
+    from tools.traffic.fdr.schedule import iter_releases
+    return iter_releases
+
+
+# Manifests may only name a profile listed here. Each loader returns
+# iter_releases(start_time, duration_sec, seed), imported on first use.
+PROFILES = {"turnpike14": _turnpike, "fdr_lower_manhattan": _fdr}
+
+
+def quality(profile: str = "turnpike14") -> str:
+    if profile not in PROFILES:
+        raise ValueError(f"Unknown demand profile {profile}")
     provider = os.getenv("INTERSTATE_DEMAND", "traffic")
     if provider not in {"synthetic", "traffic"}:
         raise ValueError("Unknown demand provider")
     return "estimated" if provider == "traffic" else "synthetic"
+
+
+def check_profile(profile: str):
+    """Fail at startup instead of on the first session."""
+    if quality(profile) == "estimated":
+        PROFILES[profile]()
 
 
 def legal_destinations(scene: RoadScene) -> dict[tuple[str, str], tuple[str, ...]]:
@@ -111,13 +135,13 @@ def _stream(portal, routes, start, duration, seed):
         t = end
 
 
-def freeze(scene: RoadScene, start_time: datetime, duration_sec: int, seed: int) -> tuple[TripRelease, ...]:
+def freeze(scene: RoadScene, start_time: datetime, duration_sec: int, seed: int,
+           profile: str = "turnpike14") -> tuple[TripRelease, ...]:
     if start_time.utcoffset() is None or not 0 < duration_sec <= DEFAULT_DURATION_SEC:
         raise ValueError("Require an aware timestamp and a duration of at most one day")
     routes = legal_destinations(scene)
-    if quality() == "estimated":
-        from tools.traffic.schedule import iter_releases
-        source = iter_releases(start_time.astimezone(NY), duration_sec, seed)
+    if quality(profile) == "estimated":
+        source = PROFILES[profile]()(start_time.astimezone(NY), duration_sec, seed)
     else:
         streams = (_stream(p, routes, start_time.astimezone(UTC), duration_sec, seed)
                    for p in scene.portals if p.kind == "entry")

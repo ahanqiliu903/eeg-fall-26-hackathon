@@ -45,15 +45,26 @@ class ClockEngine:
         ))
 
 
+def write_scenario(folder, key, **changes):
+    """A complete scenario folder around the shared fixture scene."""
+    folder.mkdir(parents=True, exist_ok=True)
+    scene = json.loads((FIXTURES / "scene.json").read_text())
+    (folder / "road_scene.json").write_text(json.dumps({**scene, "version": key + "-v1"}))
+    (folder / "net.xml").write_text("<net/>")
+    (folder / "sources.json").write_text("{}")
+    (folder / "scenario.json").write_text(json.dumps(dict(
+        id=key, displayName=key + " road", region="Test", roadScene="road_scene.json", network="net.xml",
+        demandProfileId=key, provenance="sources.json") | changes))
+    return folder
+
+
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("ALLOWED_ORIGINS", ORIGIN["origin"])
     monkeypatch.setattr(sessions, "Engine", ClockEngine)
     monkeypatch.setattr(sessions.demand, "freeze", lambda *args: ())
-    monkeypatch.setattr(sessions.demand, "quality", lambda: "synthetic")
-    (tmp_path / "road_scene.json").write_bytes((FIXTURES / "scene.json").read_bytes())
-    (tmp_path / "turnpike14.net.xml").write_text("<net/>")
-    with TestClient(create_app(tmp_path)) as browser:
+    monkeypatch.setattr(sessions.demand, "quality", lambda *args: "synthetic")
+    with TestClient(create_app(write_scenario(tmp_path / "roads", "turnpike14"))) as browser:
         yield browser
     assert not browser.app.state.sessions.by_id
 

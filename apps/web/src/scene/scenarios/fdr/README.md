@@ -1,21 +1,39 @@
-# FDR Drive, Lower Manhattan: scenery and integration
+# FDR Drive, Lower Manhattan: integration note
 
-The 3D city and the road selector are ready. The map goes live when the engine's catalog lists
-`fdr_lower_manhattan`; until then its card on the home screen is shown as unavailable.
+The second map, `fdr_lower_manhattan`. It uses the same engine, wire contracts, renderer and controls as
+Exit 14. The engine finds it through `data/roads/fdr_lower_manhattan/scenario.json`.
 
-## What the road scene needs (geography, engine)
+## Where things live
 
-1. Use origin `40.709, -73.993` with the same projection as Exit 14: UTM 18N metres minus the origin.
-2. Copy the `scenery` array from `data/roads/fdr_lower_manhattan/scenery.json` into the FDR `road_scene.json`.
-   It already fits `RoadScene.scenery` in wire v1, so contracts do not change.
-3. Keep lane heights at or above 0. The ground hides anything lower, so end the drivable road at the Battery
-   Park Underpass portal. Bridge decks are 27 to 41 m up where they cross the corridor.
-4. Allow only `passenger` (and `bus` where legal). With no truck lanes in the scene, the rollover incident
-   becomes "Overturned car", and with no `runway` the aircraft incident is not offered.
-5. Serve the scene from `/api/scenes` with id `fdr_lower_manhattan`.
+| What | Path | Built by |
+| --- | --- | --- |
+| Drivable network, render lanes | `data/roads/fdr_lower_manhattan/{fdr.net.xml,road_scene.json}` | `tools/geo/fdr/build.py` |
+| Buildings, water, bridges | `data/roads/fdr_lower_manhattan/scenery.json` | `build_scenery.py` here |
+| Traffic | `data/traffic/fdr_lower_manhattan/` | `tools/traffic/fdr/` |
+| Sources and assumptions | `provenance.json` in both data folders | |
 
-Checks in `scenery.test.ts` cover wire validity, bridge spans and lane clearance under the bridges.
-Point them at the real road scene once it exists, then delete `scene/dev/fdr-placeholder.json`.
+`build.py` copies the scenery into `road_scene.json`, so rerun it after rebuilding the scenery.
+
+```sh
+uv run apps/web/src/scene/scenarios/fdr/build_scenery.py /path/to/osm-cache   # downloads on first run
+.venv/bin/python tools/geo/fdr/build.py                                       # add the cached context.json to refresh OSM roads
+.venv/bin/pytest tools/geo/fdr tools/traffic/fdr services/sim/tests/test_fdr.py
+npx vitest run apps/web/src/scene/scenarios
+```
+
+## Bridges
+
+Bridge lanes are real SUMO lanes laid along the bridge axes in `scenery.json`. The renderer recognizes lanes
+that rest on a deck (`deckTest` in `render/bridges.ts`) and skips the viaduct parts there.
+
+| Bridge | From FDR Drive | To FDR Drive |
+| --- | --- | --- |
+| Brooklyn | Exit 2 ramps, both directions | Ramps north and south |
+| Manhattan | Southbound Exit 3, South, Pike and Division Streets, Bowery | Northbound, by Canal, Allen, Pike and South Streets |
+| Williamsburg | Southbound Exit 4, Grand and Clinton Streets | Southbound, by Delancey, Suffolk and Grand Streets |
+
+Other directions are not connected. `MOVEMENTS` in `tools/geo/fdr/alignment.py` lists every legal trip, and
+`validate.py` checks each one against the compiled network.
 
 ## Scenery kinds
 
@@ -30,18 +48,9 @@ Point them at the real road scene once it exists, then delete `scene/dev/fdr-pla
 | `ferry`, `ship`, `barge` | Decorative, stern to bow |
 | `camera_home` | Opening view: eye, then target |
 
-## Rebuild and preview
-
-```sh
-uv run apps/web/src/scene/scenarios/fdr/build_scenery.py /path/to/osm-cache   # downloads on first run
-SCENE=data/roads/road_scene.json node apps/web/src/scene/dev/mock-server.mjs  # both maps, toy traffic
-VITE_API_BASE_URL=http://localhost:8010 npm run dev -- --port 5181
-```
-
-The preview road uses real OSM centerlines and lane counts with guessed heights and toy traffic. It is not the
-FDR network: its ramps, merges and queues prove nothing about the real one.
-
 ## Accuracy
 
-Footprints, shoreline, bridge tower positions and most heights come from OpenStreetMap (ODbL).
-Estimated heights, removed buildings and decorative items are counted or listed under `provenance` in `scenery.json`.
+Road lines, directions, lane counts, footprints, shoreline, bridge tower positions and most building heights
+come from OpenStreetMap (ODbL). Road heights are estimates, and nothing sits below street level: where FDR Drive
+really dips under Houston Street, the street rises over it instead. There is no cross traffic on the connecting
+streets. The provenance files list the rest.

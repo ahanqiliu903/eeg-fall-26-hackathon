@@ -6,6 +6,10 @@ The source-backed Exit 14 network and SUMO server are implemented. Renderer,
 HUD and deployment continue in their role sessions. See the status and
 limitations below before recording a demo.
 
+A second map, FDR Drive in Lower Manhattan, runs on the same server and renderer.
+The service loads every `scenario.json` under data/roads. See the
+[FDR integration note](apps/web/src/scene/scenarios/fdr/README.md).
+
 ## Start here
 
 Use Node 22.12+ or 24 with npm, and uv with Python 3.12. From the repository root run

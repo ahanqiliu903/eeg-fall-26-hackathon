@@ -1,0 +1,9 @@
+{
+  "id": "turnpike14",
+  "displayName": "NJ Turnpike / Exit 14 — EWR",
+  "region": "Newark, New Jersey",
+  "roadScene": "road_scene.json",
+  "network": "turnpike14.net.xml",
+  "demandProfileId": "turnpike14",
+  "provenance": "../provenance/road_sources.json"
+}

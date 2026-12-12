@@ -16,10 +16,10 @@ from fastapi.responses import JSONResponse
 from . import demand
 from .contracts import (CommandAck, Metrics, RoadScene, SceneSummary, SessionInfo,
                         SessionRequest, SimulationCommand)
+from .scenarios import Scenario, load_scenarios
 from .sessions import FRAME_SEC, MAX_VIEWERS, Sessions
 
 ROADS = Path(__file__).resolve().parents[3] / "data/roads"
-SCENE_ID = "turnpike14"
 DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
 MAX_FRAME_BYTES = 16_000_000
 
@@ -29,18 +29,12 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     if not allowed or any(not s.startswith(("http://", "https://")) or "*" in s for s in allowed):
         raise ValueError("Specify exact HTTP(S) origins")
     registry = Sessions()
-    network = roads / "turnpike14.net.xml"
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if version("eclipse-sumo") != "1.29.0" or version("traci") != "1.29.0":
             raise RuntimeError("Use SUMO and TraCI 1.29.0 from uv.lock")
-        if not network.is_file() or not network.stat().st_size:
-            raise RuntimeError("Missing turnpike14.net.xml")
-        path = roads / "road_scene.json"
-        if path.stat().st_size > 64_000_000:
-            raise RuntimeError("Road scene too large")
-        app.state.scene = RoadScene.model_validate_json(path.read_bytes())
+        app.state.scenarios = load_scenarios(roads)
         try:
             yield
         finally:
@@ -48,6 +42,12 @@ def create_app(roads: Path = ROADS) -> FastAPI:
 
     app = FastAPI(title="Interstate", lifespan=lifespan)
     app.state.sessions = registry
+
+    def find(scene_id: str) -> Scenario:
+        scenario = app.state.scenarios.get(scene_id)
+        if scenario is None:
+            raise HTTPException(404, "Unknown scene")
+        return scenario
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -76,26 +76,25 @@ def create_app(roads: Path = ROADS) -> FastAPI:
 
     @app.get("/health")
     async def health():
-        return {"status": "ok", "sceneVersion": app.state.scene.version}
+        default = next(iter(app.state.scenarios.values()))
+        return {"status": "ok", "sceneVersion": default.scene.version}
 
     @app.get("/api/scenes")
     async def catalog() -> list[SceneSummary]:
-        return [SceneSummary(id=SCENE_ID, name="NJ Turnpike / Exit 14 — EWR",
-                             version=app.state.scene.version, quality=demand.quality())]
+        return [SceneSummary(id=s.id, name=s.manifest.displayName, version=s.scene.version,
+                             quality=demand.quality(s.profile))
+                for s in app.state.scenarios.values()]
 
     @app.get("/api/scenes/{scene_id}")
     async def scene(scene_id: str) -> RoadScene:
-        if scene_id != SCENE_ID:
-            raise HTTPException(404, "Unknown scene")
-        return app.state.scene
+        return find(scene_id).scene
 
     @app.post("/api/sessions", status_code=201)
     async def create(body: SessionRequest) -> SessionInfo:
-        if body.sceneId != SCENE_ID:
-            raise HTTPException(404, "Unknown scene")
+        scenario = find(body.sceneId)
         if not 2 <= datetime.fromisoformat(body.startTimeISO).year <= 9998:
             raise HTTPException(422, "Time outside simulation range")
-        return await registry.create(app.state.scene, network, body)
+        return await registry.create(scenario, body)
 
     @app.post("/api/sessions/{key}/command")
     async def command(key: str, body: SimulationCommand) -> CommandAck:

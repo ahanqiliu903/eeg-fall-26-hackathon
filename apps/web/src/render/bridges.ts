@@ -1,5 +1,5 @@
 import { Color, ExtrudeGeometry, Path, Shape } from 'three'
-import type { Point } from '@interstate/contracts'
+import type { Point, RoadScene } from '@interstate/contracts'
 import { Soup, type V3 } from './soup'
 
 // Suspension bridges from six surveyed points: street, anchorage, tower, tower, anchorage, street.
@@ -44,8 +44,9 @@ export function addBridge(out: BridgeSoups, name: string, points: Point[], top: 
   for (let i = 1; i <= steps; i++) {
     const a = deckLine[i - 1]!, b = deckLine[i]!, s = end * (i - .5) / steps, spans = s > sA && s < sB
     solid.quad(put(a, -half, 0), put(b, -half, 0), put(b, half, 0), put(a, half, 0), look.road)
-    const under = spans ? -1.6 : a.y > 6 ? -2.4 : -a.y
-    const underB = spans ? -1.6 : b.y > 6 ? -2.4 : -b.y
+    // Walls carry the low end of an approach; above 5 m streets pass underneath.
+    const depth = (y: number) => spans ? -1.6 : y > 9 ? -2.4 : y > 5 ? -1.2 : -y
+    const under = depth(a.y), underB = depth(b.y)
     solid.quad(put(a, -half, under), put(b, -half, underB), put(b, half, underB), put(a, half, under), look.steel)
     for (const o of [-half, half]) {
       solid.quad(put(a, o, under), put(b, o, underB), put(b, o, .9), put(a, o, .9), spans ? look.steel : MASONRY)
@@ -164,9 +165,9 @@ function steelTower(m: Soup, f: Frame, put: Put, deck: number, top: number, look
   for (const s of legs) for (const along of [-5, 5]) {
     const shift = (p: V3, k: number): V3 => [p[0] + f.dx * k, p[1], p[2] + f.dz * k]
     m.beam(shift(put(f, s * at(7), 7), along * 1.35), shift(put(f, s * at(top), top), along * .5), 2, 2.6, steel, dir, true)
-    m.beam(shift(put(f, s * (at(7) - 9), 7), along * 1.35), shift(put(f, s * (at(top) - 8), top), along * .5), 1.8, 2, steel, dir, true)
+    m.beam(shift(put(f, s * (at(7) - 11), 7), along * 1.35), shift(put(f, s * (at(top) - 10), top), along * .5), 1.8, 2, steel, dir, true)
     for (let y = 8; y < top - 12; y += 13) {
-      brace(s * at(y), y, s * (at(y + 13) - 8.5), y + 13, .8); brace(s * (at(y) - 9), y, s * at(y + 13), y + 13, .8)
+      brace(s * at(y), y, s * (at(y + 13) - 10.5), y + 13, .8); brace(s * (at(y) - 11), y, s * at(y + 13), y + 13, .8)
     }
   }
   for (const [y0, y1] of [[10, deck - 4], [deck + 16, deck + 33], [deck + 33, top - 4]] as const) {
@@ -174,4 +175,18 @@ function steelTower(m: Soup, f: Frame, put: Put, deck: number, top: number, look
     m.beam(put(f, -at(y1), y1), put(f, at(y1), y1), 4, 2, steel)
   }
   m.beam(put(f, -at(top) - 1, top), put(f, at(top) + 1, top), 8, 2.6, steel, undefined, true)
+}
+
+/** Whether a lane point rests on one of the scene's bridge decks, which bring their own structure. */
+export function deckTest(scene: RoadScene): (x: number, y: number, z: number) => boolean {
+  const spans = scene.scenery.flatMap(s => {
+    const look = s.kind.startsWith('bridge:') ? LOOKS[s.kind.slice(7)] : undefined
+    return look ? s.footprint.slice(1).map((b, i) => ({ a: s.footprint[i]!, b, half: look.width / 2 })) : []
+  })
+  return (x, y, z) => spans.some(({ a, b, half }) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy)
+    const s = ((x - a[0]) * dx + (-z - a[1]) * dy) / l, off = Math.abs((x - a[0]) * dy - (-z - a[1]) * dx) / l
+    const h = y - a[2] - (b[2] - a[2]) * s / l
+    return s >= -1 && s <= l + 1 && off < half && h > -1 && h < 5.5 // the main span crowns by 4 m
+  })
 }

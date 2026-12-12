@@ -1,0 +1,39 @@
+[
+  {
+    "sourceUrl": "https://overpass-api.de/api/interpreter",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "OSM extract, base 2026-12-12T21:05:06Z",
+    "location": "FDR Drive, Battery Park Underpass to East Houston Street, with Brooklyn, Manhattan and Williamsburg Bridge connections",
+    "quality": "estimated",
+    "assumptions": [
+      "© OpenStreetMap contributors. ODbL 1.0. https://www.openstreetmap.org/copyright",
+      "224 source ways retained with ordered nodes and tags. Ramp directions, one-way streets, lane counts and speed limits follow those tags.",
+      "OSM tags a two-lane southbound Exit 2 (Brooklyn Bridge; Manhattan Civic Center) as well as the northbound one. The project brief lists only the northbound exit. The southbound ramp is kept because the mapped ways connect and carry destination signs.",
+      "The Manhattan and Williamsburg bridges have no direct FDR ramps. Cars reach them over real streets: Exit 3, South, Pike, Division, Bowery; Canal, Allen, Pike, South; Exit 4, Grand, Clinton; Essex, Delancey, Suffolk, Grand. Turn restrictions were not in the extract and were not checked.",
+      "Not modeled: cross traffic and other streets, Exit 5 to the Williamsburg Bridge by way of Essex Street, the lower roadways of the Manhattan Bridge, and the West Street exit and southern on-ramps near the Battery."
+    ]
+  },
+  {
+    "sourceUrl": null,
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "Modeling assumptions",
+    "location": "Whole corridor",
+    "quality": "estimated",
+    "assumptions": [
+      "Heights are estimates from bridge, tunnel and layer tags, not survey data. The scene has no ground below zero, so where FDR Drive really dips under Houston Street the street rises over it.",
+      "Bridge lanes are laid out from the bridge axes in scenery.json rather than each roadway's own OSM line, so cars stay on the drawn decks. Approach grades are steeper than the real ones because the modeled approaches are shorter.",
+      "Lanes are 3.3 m, 2.75 m on the Brooklyn Bridge and 3.2 m on the other bridges. Lane drops, merges and gores are generalized. Six signalized crossings use netconvert's default signal timing, not city timing.",
+      "Commercial traffic is banned on FDR Drive. Trucks and buses are also left off the bridges and connecting streets here, which is a simplification: the Manhattan and Williamsburg bridges do carry them."
+    ]
+  },
+  {
+    "sourceUrl": "https://nycdotprojects.info/sites/default/files/EV-LES%20Waterfront%20Access%20Study%20-%20Final%20Report.pdf",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "NYC DOT study named in the project brief",
+    "location": "Exits 3, 4 and 5",
+    "quality": "estimated",
+    "assumptions": [
+      "Listed in the brief as the cross-check for ramp directions. Not re-read for this build; directions come from OSM."
+    ]
+  }
+]

@@ -9,11 +9,9 @@ const port = Number(process.env.PORT ?? 8010)
 // SCENE=path/to/road_scene.json previews a real scene with the toy traffic model.
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const DENSITY = Number(process.env.DENSITY ?? 1)
-// The FDR entry pairs a placeholder road with the production scenery until the real network lands.
 const worlds = new Map([
   [process.env.SCENE ? 'turnpike14' : 'dev-synthetic', 'Exit 14 (toy traffic, dev only)', process.env.SCENE ? JSON.parse(readFileSync(process.env.SCENE, 'utf8')) : synthetic],
-  ['fdr_lower_manhattan', 'FDR Drive (placeholder road, dev only)',
-    { ...read('./fdr-placeholder.json'), scenery: read('../../../../../data/roads/fdr_lower_manhattan/scenery.json').scenery }],
+  ['fdr_lower_manhattan', 'FDR Drive (toy traffic, dev only)', read('../../../../../data/roads/fdr_lower_manhattan/road_scene.json')],
 ].map(([id, name, scene]) => {
   const lanes = new Map(scene.lanes.map(l => {
     const cum = [0]

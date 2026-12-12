@@ -8,8 +8,10 @@ uv run --locked uvicorn app.main:app --app-dir services/sim --port 8000 --worker
 ```
 
 The local HTTP base URL is http://localhost:8000. Exact allowed browser origins
-come from ALLOWED_ORIGINS. The server hosts one scene, turnpike14. It fails
-startup if the scene/network is missing or schemas and versions are invalid.
+come from ALLOWED_ORIGINS. The server hosts every road that has a manifest:
+data/roads/scenario.json first, then data/roads/*/scenario.json by folder name.
+Folders without one are ignored. It fails startup if any listed file is missing,
+outside data/, or invalid.
 The API documentation is available at /docs.
 
 POST /api/sessions accepts sceneId, seed, startTimeISO and speedTarget. Add
@@ -23,6 +25,26 @@ Four simultaneous engines, eight viewers per session, bounded requests and
 command rates protect local demo resources. Use a single ASGI worker. The
 registry is in memory. Sessions expire after an hour of wall time, or after
 45 seconds with no viewers. They pause when the one-day release horizon ends.
+
+## Scenario manifest
+
+```json
+{
+  "id": "fdr_lower_manhattan",
+  "displayName": "FDR Drive / Lower Manhattan",
+  "region": "New York, New York",
+  "roadScene": "road_scene.json",
+  "network": "fdr.net.xml",
+  "demandProfileId": "fdr_lower_manhattan",
+  "provenance": "provenance.json"
+}
+```
+
+roadScene and network are file names beside the manifest. provenance may be a
+relative path within data/. Lane IDs and permissions must match between the two
+road files. demandProfileId selects a generator from PROFILES in app/demand.py,
+so a new road with its own demand needs one entry there. A manifest cannot name
+a Python module.
 
 ## Behavior and definitions
 
@@ -63,7 +85,8 @@ The clock accepts any integer multiplier from 1 to 120, plus 0 for pause.
 Tests require loopback sockets. They cover deterministic replay, permissions,
 queue formation, clearance, hard-brake propagation, source conservation,
 metrics, CORS, clock synchronization, command deduplication, WebSocket origins,
-resource cleanup and the actual Exit 14 ramp.
+resource cleanup, switching between roads, the actual Exit 14 ramp and, once its
+network is built, FDR Drive.
 
 See [benchmarks](BENCHMARKS.md) for measured performance and limitations.
 

@@ -1,0 +1,50 @@
+{
+  "fdr_counts": {
+    "sourceUrl": "https://data.cityofnewyork.us/Transportation/Traffic-Volume-Counts-Historical-/btm5-ppia",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2014-10-04, 05, 07, 08 and 09",
+    "location": "FDR Drive at Pike Slip, Stanton St and E 10 St, both directions",
+    "quality": "observed",
+    "assumptions": ["Hourly counts matched by street, cross streets and direction. The dataset has no coordinates for them.", "Twelve years old. No claim about December 2026."]
+  },
+  "bridge_and_ramp_counts": {
+    "sourceUrl": "https://data.cityofnewyork.us/Transportation/Automated-Traffic-Volume-Counts/7ym2-wayt/data",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2012 to 2025, dates per row in matched_observations.csv",
+    "location": "Brooklyn, Manhattan and Williamsburg Bridges, and the E Houston St entrance",
+    "quality": "observed",
+    "assumptions": ["Matched by coordinates to the nearest OpenStreetMap carriageway and checked against its direction.", "Manhattan Bridge levels were counted in 2017 and 2024. The Houston ramp count is from the week after July 4.", "Rows marked ambiguous (two ramps by the Brooklyn Bridge) are rated estimated and used only as cross-checks."]
+  },
+  "annual_counts": {
+    "sourceUrl": "https://data.ny.gov/Transportation/Annual-Average-Daily-Traffic-AADT-Beginning-1977/6amx-2pbv",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2019 AADT",
+    "location": "FDR Drive south of the Brooklyn Bridge, and bridge totals",
+    "quality": "estimated",
+    "assumptions": ["NYSDOT publishes AADT as an estimate. The two-way figure south of the Brooklyn Bridge is split evenly by direction."]
+  },
+  "link_speeds": {
+    "sourceUrl": "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds-NBE/i4gi-tjb9",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2026-12-08",
+    "location": "FDR Drive, Catherine Slip to 25th St, both directions",
+    "quality": "observed",
+    "assumptions": ["One Tuesday, context only. The links extend well north of the map, so no speed target is fitted."]
+  },
+  "od_daily": {
+    "sourceUrl": "https://data.cityofnewyork.us/Transportation/Traffic-Volume-Counts-Historical-/btm5-ppia",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "Composite weekday, 2014 to 2025 counts",
+    "location": "Map entries and exits",
+    "quality": "estimated",
+    "assumptions": ["Origin to destination volumes are hand-balanced to the counts above. No origin-destination survey was used.", "Rows with basis 'assumed' are illustrative, including all FDR exchanges with the Manhattan and Williamsburg Bridges.", "Contains information derived from OpenStreetMap road geometry. © OpenStreetMap contributors, ODbL 1.0."]
+  },
+  "synthetic": {
+    "sourceUrl": null,
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "Scenario assumptions",
+    "location": "FDR Drive, Lower Manhattan",
+    "quality": "synthetic",
+    "assumptions": ["Every vehicle is a passenger car.", "Bridge traffic that does not use the FDR is simulated at 60 percent.", "Within-hour spacing, random draws and the Brooklyn and Williamsburg weekend curves are illustrative. No holiday, weather or toll effects."]
+  }
+}

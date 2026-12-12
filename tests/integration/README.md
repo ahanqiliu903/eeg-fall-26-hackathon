@@ -20,6 +20,10 @@ rollover queues, X-Ray, clear, baseline restart and metrics. The second test
 forwards real WebSocket traffic while temporarily withholding updates, then
 checks stale status and reconnection to newer server state.
 
+fdr.spec.ts starts FDR Drive, checks that cars use all three bridges and their
+FDR connections, queues traffic behind an overturned car, then switches to the
+Turnpike in the same page.
+
 The renderer's development probe is read for camera and snapshot assertions.
 The tests never alter the engine or rendering state through the probe.
 A renderer FPS/draw-call sample is attached to the test result. It uses software

@@ -1,0 +1,9 @@
+{
+  "id": "fdr_lower_manhattan",
+  "displayName": "FDR Drive — Lower Manhattan",
+  "region": "New York, New York",
+  "roadScene": "road_scene.json",
+  "network": "fdr.net.xml",
+  "demandProfileId": "fdr_lower_manhattan",
+  "provenance": "provenance.json"
+}

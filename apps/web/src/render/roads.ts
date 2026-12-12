@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry } from 'three'
 import type { RoadScene } from '@interstate/contracts'
+import { deckTest } from './bridges'
 import { samplePath, type LaneIndex, type LanePath } from './lanes'
 
 /** Grows typed arrays for one merged mesh. */
@@ -66,12 +67,16 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
   const structure = new Mesh(), asphalt = new Mesh(), paint = new Mesh(), overlay = new Mesh()
   const lamps: number[][] = []
   const names = new Map(scene.roadSegments.map(s => [s.id, s.name]))
-  const grid = new LaneGrid(index)
+  const grid = new LaneGrid(index), onDeck = deckTest(scene)
   const at = (f: ReturnType<typeof frames>[number], side: number, up: number) => [f.x + f.rx * side, f.y + up, f.z + f.rz * side]
 
   for (const p of index.list) {
     const fs = frames(p), half = p.lane.widthM / 2, toll = isToll(p, names.get(p.lane.segmentId) ?? '')
     const junction = p.id.startsWith(':') // SUMO internal lane: pavement only, no painted lines
+    const edgeLine = (a: typeof fs[number], b: typeof fs[number], s: 1 | -1) => {
+      const w = half - .02
+      paint.quad(at(a, s * w + .08, .085), at(b, s * w + .08, .085), at(b, s * w - .08, .085), at(a, s * w - .08, .085), s > 0 ? WHITE : YELLOW)
+    }
     const mid = p.length / 2 // overlay u is metres from mid-lane, where the engine puts obstructions
     for (let i = 1; i < fs.length; i++) {
       const a = fs[i - 1]!, b = fs[i]!, high = (a.y + b.y) / 2 > BRIDGE_Y
@@ -79,8 +84,13 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
       const inset = half - .12
       overlay.quad(at(a, inset, .13), at(b, inset, .13), at(b, -inset, .13), at(a, -inset, .13), WHITE, p.index,
         [a.s - mid, 0, b.s - mid, 0, b.s - mid, 1, a.s - mid, 1])
+      const deck = onDeck((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
       for (const side of [1, -1] as const) {
         if (side > 0 ? p.right : p.left) continue
+        if (deck) {
+          if (!junction) edgeLine(a, b, side)
+          continue
+        }
         const e = half + SHOULDER_M, s = side
         const strip = (u0: number, u1: number, y0: number, y1: number, c: readonly number[]) => s > 0
           ? structure.quad(at(a, u1, y1), at(b, u1, y1), at(b, u0, y0), at(a, u0, y0), c)
@@ -99,10 +109,7 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
           if (s > 0) structure.quad(at(a, o, da), at(b, o, db), at(b, o, .0), at(a, o, .0), CONCRETE)
           else structure.quad(at(b, -o, db), at(a, -o, da), at(a, -o, .0), at(b, -o, .0), CONCRETE)
         }
-        if (!junction && !toll && !open) {
-          const w = half - .02, c = s > 0 ? WHITE : YELLOW
-          paint.quad(at(a, s * w + .08, .085), at(b, s * w + .08, .085), at(b, s * w - .08, .085), at(a, s * w - .08, .085), c)
-        }
+        if (!junction && !toll && !open) edgeLine(a, b, side)
       }
     }
     if (p.left && !junction && !toll) {
@@ -121,7 +128,7 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
       for (let s = 18; s < p.length; s += 38) {
         const o = samplePath(p, s), rx = -o.dz, rz = o.dx
         const x = o.x + rx * centre, z = o.z + rz * centre
-        if (o.y > BRIDGE_Y) {
+        if (o.y > BRIDGE_Y && !onDeck(o.x, o.y, o.z)) {
           const n = width > 9 ? 2 : 1
           for (let k = 0; k < n; k++) {
             const u = n === 1 ? 0 : (k - .5) * width * .62
@@ -133,6 +140,7 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
       }
       if (!junction) for (let s = 24; s < p.length; s += 52) {
         const o = samplePath(p, s), u = p.lane.widthM / 2 + SHOULDER_M + .3
+        if (onDeck(o.x, o.y, o.z)) continue // the main cables are strung with lights
         lamps.push([o.x - o.dz * u, o.y, o.z + o.dx * u, o.dz, -o.dx])
       }
       if (toll && p.next.length && p.length > 60) tollPlaza(structure, p, width, centre)

@@ -47,8 +47,8 @@ export const SCENARIOS: Scenario[] = [
     marker: size => <NamedRoute name="FDR" kind="Drive" size={size} />,
     topMarker: <NamedRoute name="FDR" kind="Drive" size={32} />,
     facts: {
-      roads: 'Alignment and one-way exits come from OpenStreetMap. Deck heights are estimates. Commercial trucks are not allowed on FDR Drive.',
-      scenery: 'Buildings, shoreline and bridge towers come from OpenStreetMap. Cables, boats and trees are decorative, and the bridges carry no simulated traffic.',
+      roads: 'Alignment and one-way exits come from OpenStreetMap. Deck heights are estimates. Cars reach the Brooklyn Bridge on its own ramps, and the other two bridges over city streets. Trucks are banned on FDR Drive and left off the bridges here too.',
+      scenery: 'Buildings, shoreline and bridge towers come from OpenStreetMap. Cables, boats and trees are decorative.',
     },
   },
 ]

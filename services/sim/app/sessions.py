@@ -6,7 +6,6 @@ import secrets
 from collections import deque
 from contextlib import ExitStack
 from datetime import datetime
-from pathlib import Path
 from time import monotonic
 from zoneinfo import ZoneInfo
 
@@ -14,9 +13,10 @@ from anyio import to_thread
 from fastapi import HTTPException
 
 from . import demand
-from .contracts import (CommandAck, RoadScene, SessionInfo, SessionRequest,
-                        SimulationCommand, SimulationSnapshot, SpeedPayload)
+from .contracts import (CommandAck, SessionInfo, SessionRequest, SimulationCommand,
+                        SimulationSnapshot, SpeedPayload)
 from .engine import Engine
+from .scenarios import Scenario
 
 log = logging.getLogger(__name__)
 MAX_ENGINES = 4
@@ -48,14 +48,15 @@ class RateLimit:
 class Session:
     """The engine and its optional control run advance and publish in lockstep."""
 
-    def __init__(self, scene: RoadScene, network: Path, request: SessionRequest):
+    def __init__(self, scenario: Scenario, request: SessionRequest):
+        scene, profile = scenario.scene, scenario.profile
         self.id = secrets.token_urlsafe(32)
         baseline = secrets.token_urlsafe(32) if request.compare else None
         start = datetime.fromisoformat(request.startTimeISO).astimezone(NY)
-        releases = demand.freeze(scene, start, demand.DEFAULT_DURATION_SEC, request.seed)
+        releases = demand.freeze(scene, start, demand.DEFAULT_DURATION_SEC, request.seed, profile)
         self.info = SessionInfo(
-            scenarioId=self.id, sceneId=request.sceneId, sceneVersion=scene.version,
-            baselineId=baseline, demandQuality=demand.quality(),
+            scenarioId=self.id, sceneId=scenario.id, sceneVersion=scene.version,
+            baselineId=baseline, demandQuality=demand.quality(profile),
             odScheduleHash=demand.schedule_hash(releases),
         )
         self.speed = request.speedTarget
@@ -69,7 +70,7 @@ class Session:
         with ExitStack() as stack:
             for key in (self.id, baseline):
                 if key:
-                    engine = Engine(scene, network, releases, start, request.seed, key)
+                    engine = Engine(scene, scenario.network, releases, start, request.seed, key)
                     stack.callback(engine.close)
                     self.engines[key] = engine
             self.frames = self._snapshot(False)
@@ -177,7 +178,7 @@ class Sessions:
         self.starting: set[asyncio.Task] = set()
         self.starts = RateLimit(8, 60)
 
-    async def create(self, scene: RoadScene, network: Path, request: SessionRequest):
+    async def create(self, scenario: Scenario, request: SessionRequest):
         self.starts.check()
         count = 2 if request.compare else 1
         if self.used + count > MAX_ENGINES:
@@ -185,14 +186,14 @@ class Sessions:
         self.used += count
         # If the HTTP client drops out during startup, retain ownership of the
         # process until its session expires or the application shuts down.
-        task = asyncio.create_task(self._start(scene, network, request, count))
+        task = asyncio.create_task(self._start(scenario, request, count))
         self.starting.add(task)
         task.add_done_callback(self.starting.discard)
         return await asyncio.shield(task)
 
-    async def _start(self, scene, network, request, count):
+    async def _start(self, scenario, request, count):
         try:
-            session = await to_thread.run_sync(Session, scene, network, request)
+            session = await to_thread.run_sync(Session, scenario, request)
         except BaseException as exc:
             self.used -= count
             if isinstance(exc, Exception):

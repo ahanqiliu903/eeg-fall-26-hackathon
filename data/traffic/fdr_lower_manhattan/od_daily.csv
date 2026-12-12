@@ -1,0 +1,41 @@
+origin,destination,weekday_veh,profile,group,basis
+fdr_nb_in,fdr_nb_out,7200,fdr_nb,fdr,balance
+fdr_nb_in,houston_out,4800,fdr_nb,fdr,balance
+fdr_nb_in,brooklyn_bridge_out,5000,fdr_nb,fdr,balance
+fdr_nb_in,civic_out,3000,fdr_nb,fdr,balance
+fdr_nb_in,old_slip_out,2000,fdr_nb,fdr,assumed
+old_slip_in,fdr_nb_out,3000,fdr_nb,fdr,assumed
+old_slip_in,houston_out,1000,fdr_nb,fdr,assumed
+old_slip_in,brooklyn_bridge_out,500,fdr_nb,fdr,assumed
+old_slip_in,civic_out,500,fdr_nb,fdr,assumed
+pearl_in,fdr_nb_out,8400,fdr_nb,fdr,ramp count
+pearl_in,houston_out,2600,fdr_nb,fdr,ramp count
+pearl_in,fdr_sb_out,3500,fdr_sb,fdr,assumed
+pearl_in,battery_out,1000,fdr_sb,fdr,assumed
+south_st_in,fdr_nb_out,5000,fdr_nb,fdr,balance
+houston_in,fdr_nb_out,14000,houston,fdr,ramp count
+houston_in,fdr_sb_out,1000,fdr_sb,fdr,assumed
+houston_in,brooklyn_bridge_out,1500,fdr_sb,fdr,assumed
+houston_in,williamsburg_bridge_out,500,fdr_sb,fdr,assumed
+fdr_sb_in,houston_out,10100,fdr_sb,fdr,count difference
+fdr_sb_in,grand_out,4000,fdr_sb,fdr,balance
+fdr_sb_in,williamsburg_bridge_out,5000,fdr_sb,fdr,assumed
+fdr_sb_in,allen_out,2500,fdr_sb,fdr,balance
+fdr_sb_in,manhattan_bridge_out,4000,fdr_sb,fdr,assumed
+fdr_sb_in,brooklyn_bridge_out,21800,fdr_sb,fdr,balance
+fdr_sb_in,wagner_out,9500,fdr_sb,fdr,balance
+fdr_sb_in,fdr_sb_out,11900,fdr_sb,fdr,balance
+fdr_sb_in,battery_out,3000,fdr_sb,fdr,balance
+brooklyn_bridge_in,fdr_nb_out,21900,brooklyn_in,fdr,balance
+brooklyn_bridge_in,houston_out,3600,brooklyn_in,fdr,balance
+brooklyn_bridge_in,fdr_sb_out,4000,brooklyn_in,fdr,assumed
+manhattan_bridge_in,fdr_nb_out,5000,manhattan_in,fdr,assumed
+williamsburg_bridge_in,fdr_sb_out,1500,williamsburg_in,fdr,assumed
+williamsburg_bridge_in,wagner_out,800,williamsburg_in,fdr,assumed
+williamsburg_city_in,fdr_sb_out,700,fdr_sb,fdr,assumed
+brooklyn_bridge_in,brooklyn_city_out,19300,brooklyn_in,city,bridge count remainder
+brooklyn_city_in,brooklyn_bridge_out,27300,brooklyn_out,city,bridge count remainder
+manhattan_bridge_in,manhattan_city_out,32700,manhattan_in,city,bridge count remainder
+manhattan_city_in,manhattan_bridge_out,31100,manhattan_out,city,bridge count remainder
+williamsburg_bridge_in,williamsburg_city_out,38500,williamsburg_in,city,bridge count remainder
+williamsburg_city_in,williamsburg_bridge_out,37800,williamsburg_out,city,bridge count remainder

@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["shapely==2.1.2", "pyproj==3.7.2"]
 # ///
-"""Build Lower Manhattan scenery, plus a placeholder FDR road for renderer development.
+"""Build Lower Manhattan scenery. tools/geo/fdr/build.py then copies it into the road scene.
 
     uv run apps/web/src/scene/scenarios/fdr/build_scenery.py /path/to/osm-cache
 
@@ -27,7 +27,7 @@ from shapely.ops import linemerge, polygonize, unary_union
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
 OUT = ROOT / "data/roads/fdr_lower_manhattan/scenery.json"
-DEV = HERE.parents[1] / "dev/fdr-placeholder.json"
+NETWORK = OUT.with_name("source") / "fdr.osm.json"
 ORIGIN = (40.709, -73.993)  # lat, lon. The FDR network must use the same origin.
 CORE = "40.6975,-74.0210,40.7260,-73.9620"
 QUERIES = {
@@ -197,6 +197,10 @@ def build(cache: Path):
                 add_polygon("park", p.intersection(land_all), smallest=500 if t["leisure"] == "park" else 900, tolerance=1)
 
     road = unary_union([LineString(points(e["geometry"])).buffer(12) for e in fdr])
+    # Surface streets that carry simulated traffic. Ramps and bridges may pass over buildings.
+    carried = {w["id"] for w in json.loads(NETWORK.read_text())["ways"]} if NETWORK.exists() else set()
+    driven = unary_union([LineString(points(e["geometry"])).buffer(3) for e in ways if e["id"] in carried
+                          and not e["tags"]["highway"].endswith("_link") and "bridge" not in e["tags"]])
     # Streets are backdrop. Anything in a tunnel, on a bridge or belonging to the FDR stays out.
     width = dict(primary=15, secondary=13, tertiary=11, trunk=17, motorway=17)
     groups = defaultdict(list)
@@ -219,6 +223,8 @@ def build(cache: Path):
         t = e["tags"]
         if t.get("building") in ("roof", "construction", "shed", "guardhouse") and "building:part" not in t or "bridge:support" in t:
             continue
+        if t.get("location") == "underground" or t.get("layer", "0").startswith("-"):
+            continue  # subway stations
         for p in polygon(e):
             if t.get("building:part") and "building" not in t:
                 parts.append((p, t))
@@ -244,6 +250,9 @@ def build(cache: Path):
         if p.intersects(road) and p.intersection(road).area > .15 * p.area:
             notes["removed_on_corridor"] += 1
             continue
+        if p.intersects(driven):  # a few footprints reach into the street beside them
+            p = max(getattr(p.difference(driven), "geoms", [p.difference(driven)]), key=lambda g: g.area)
+            notes["trimmed_at_street"] += 1
         mine = [int(i) for i in index.query(p.buffer(1), "contains")]
         mine = [i for i in mine if i not in used]
         cover = unary_union([parts[i][0] for i in mine]).area / p.area if mine else 0
@@ -297,7 +306,7 @@ def build(cache: Path):
             "Bridge towers use OSM bridge:support outlines and heights. Deck heights, cables and trusses are stylized.",
             "Pier 17 height, boats, rooftop tanks and trees are decorative and not surveyed.",
             "Buildings overlapping the FDR roadway by more than 15 percent were removed.",
-            "Bridges and city streets are scenery. They carry no simulated traffic.",
+            "This file is scenery only. Cars drive on the lanes in road_scene.json, some of which lie on these bridge decks and streets.",
         ],
     )
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -305,7 +314,6 @@ def build(cache: Path):
                               separators=(",", ":"), ensure_ascii=False) + "\n")  # fmt: skip
     print(len(scenery), "items", OUT.stat().st_size // 1024, "KB", dict(notes))
     print(Counter(s["kind"].split("-")[0] for s in scenery).most_common())
-    placeholder(fdr)
 
 
 def emit(p, tags, parent, parent_height, height=None, tolerance=.5):
@@ -326,83 +334,6 @@ def emit(p, tags, parent, parent_height, height=None, tolerance=.5):
         add_polygon("pyramid:gold" if tags.get("roof:shape") == "dome" else "pyramid:copper", p, h, eave, tolerance, 4)
         return
     add_polygon(f"building:{style}", p, h, base, tolerance, 12 if base == 0 else 4)
-
-
-# ---- Placeholder road. Real OSM centerlines and lane counts, guessed heights, no SUMO network behind it.
-def placeholder(fdr):
-    W = 3.4
-    ends = Counter()
-    line = {}
-    for e in fdr:
-        line[e["id"]] = points(e["geometry"])
-        for p in (line[e["id"]][0], line[e["id"]][-1]):
-            ends[p] += 1
-    pieces = []
-    for e in fdr:
-        q, start = line[e["id"]], 0
-        for i in range(1, len(q)):
-            if i == len(q) - 1 or q[i] in ends:
-                pieces.append((e, q[start : i + 1]))
-                start = i
-    # Heights: each way has a deck level, then grades are relaxed to 5 percent.
-    level = lambda t: 0 if t.get("bridge") != "yes" else 15 if t.get("layer") == "2" else 8
-    z, links = defaultdict(list), defaultdict(set)
-    dense = []
-    for e, q in pieces:
-        s = LineString(q)
-        n = max(1, round(s.length / 12))
-        d = [q[0], *[s.interpolate(i / n, normalized=True).coords[0] for i in range(1, n)], q[-1]]
-        dense.append((e, d))
-        for p in d:
-            z[p].append(level(e["tags"]))
-        for a, b in zip(d, d[1:]):
-            links[a].add(b)
-            links[b].add(a)
-    h = {p: sum(v) / len(v) for p, v in z.items()}
-    for _ in range(400):
-        for p, others in links.items():
-            m = sum(h[o] for o in others) / len(others)
-            if any(abs(h[p] - h[o]) > .05 * math.dist(p, o) for o in others):
-                h[p] += (m - h[p]) * .6
-    segments, lanes, at_start, at_end = [], [], defaultdict(list), defaultdict(list)
-    names = {"2": "Exit 2 · Brooklyn Bridge", "3": "Exit 3 · South Street", "4": "Exit 4 · Grand Street", "5": "Exit 5 · Houston Street"}
-    for k, (e, d) in enumerate(dense):
-        t = e["tags"]
-        key, n = f"fdr{k}", max(1, int(t.get("lanes", "1")))
-        g = LineString(d).simplify(.3)
-        c = [p for p in d if p in (d[0], d[-1]) or g.distance(Point(p)) < 5]
-        name = "FDR Drive · " + ("North" if d[-1][1] > d[0][1] else "South") if t["highway"] == "motorway" else names.get(t.get("junction:ref", "")[:1], "FDR Drive ramp")
-        made = []
-        for i in range(n):
-            off = ((n - 1) / 2 - i) * W
-            out = []
-            for j, p in enumerate(c):
-                a, b = c[max(0, j - 1)], c[min(len(c) - 1, j + 1)]
-                l = math.dist(a, b) or 1
-                out.append([round(p[0] + (b[1] - a[1]) / l * off, 2), round(p[1] - (b[0] - a[0]) / l * off, 2), round(h[p], 2)])
-            length = sum(math.dist(u[:2], v[:2]) for u, v in zip(out, out[1:]))
-            made.append(f"{key}_{i}")
-            lanes.append(dict(id=made[-1], segmentId=key, centerline=out, widthM=W, lengthM=round(length, 2),
-                              speedLimitMps=17.88 if t["highway"] == "motorway" else 11.18, allowedClasses=["passenger"],
-                              nextLaneIds=[], surface="asphalt", bridge=max(p[2] for p in out) > 4))  # fmt: skip
-        segments.append(dict(id=key, name=name, laneIds=made))
-        at_start[d[0]].append(made)
-        at_end[d[-1]].append(made)
-    by = {l["id"]: l for l in lanes}
-    for node, incoming in at_end.items():
-        for a in incoming:
-            for b in at_start.get(node, []):
-                for i, lane in enumerate(a):
-                    by[lane]["nextLaneIds"].append(b[min(len(b) - 1, round(i * (len(b) - 1) / max(1, len(a) - 1)))])
-                for j, lane in enumerate(b):
-                    src = by[a[min(len(a) - 1, round(j * (len(a) - 1) / max(1, len(b) - 1)))]]
-                    if lane not in src["nextLaneIds"]:
-                        src["nextLaneIds"].append(lane)
-    portals = [dict(id=f"in{i}", kind="entry", laneIds=a) for i, a in enumerate(x for p, v in at_start.items() if p not in at_end for x in v)]
-    portals += [dict(id=f"out{i}", kind="exit", laneIds=a) for i, a in enumerate(x for p, v in at_end.items() if p not in at_start for x in v)]
-    DEV.write_text(json.dumps(dict(version="dev-fdr-placeholder", originLatLon=ORIGIN, metersPerUnit=1, roadSegments=segments,
-                                   lanes=lanes, portals=portals, scenery=[]), separators=(",", ":"), ensure_ascii=False) + "\n")  # fmt: skip
-    print("placeholder", len(segments), "segments", len(lanes), "lanes", [(p["id"], by[p["laneIds"][0]]["centerline"][0][:2]) for p in portals])
 
 
 if __name__ == "__main__":

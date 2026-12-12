@@ -1,19 +1,20 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { RoadScene } from '@interstate/contracts'
+import { deckTest } from '../../../render/bridges'
 import { worldOf } from '../../../render/build'
 import { isCarRollover, traitsOf } from '../../../render/traits'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const file = read('../../../../../../data/roads/fdr_lower_manhattan/scenery.json')
-const road = read('../../dev/fdr-placeholder.json')
-const scene = RoadScene.parse({ ...road, scenery: file.scenery }) // throws if the scenery breaks wire v1
+const scene = RoadScene.parse(read('../../../../../../data/roads/fdr_lower_manhattan/road_scene.json'))
 const item = (id: string) => scene.scenery.find(s => s.id === id)!
 const { scenery, view } = worldOf(scene)
 
 describe('FDR scenery', () => {
   it('shares its origin with the road and credits OpenStreetMap', () => {
-    expect(file.originLatLon).toEqual(road.originLatLon)
+    expect(file.originLatLon).toEqual(scene.originLatLon)
+    expect(file.scenery).toEqual(scene.scenery)
     expect(file.provenance.attribution).toContain('OpenStreetMap')
   })
   it('orders the bridges south to north and gives each two towers the right distance apart', () => {
@@ -25,15 +26,20 @@ describe('FDR scenery', () => {
     })
     expect(north).toEqual([...north].sort((a, b) => a - b))
   })
-  it('clears the roadway: no simulated lane is higher than a bridge deck it passes under', () => {
+  it('puts bridge lanes on the drawn decks and keeps every other road clear beneath them', () => {
+    const onDeck = deckTest(scene), carried = new Set<string>()
     for (const id of ['brooklyn-bridge', 'manhattan-bridge', 'williamsburg-bridge']) {
       const [, a, b] = item(id).footprint
       for (const lane of scene.lanes) for (const [e, n, u] of lane.centerline) {
         const dx = b![0] - a![0], dy = b![1] - a![1], t = ((e - a![0]) * dx + (n - a![1]) * dy) / (dx * dx + dy * dy)
         const off = Math.hypot(a![0] + dx * t - e, a![1] + dy * t - n)
-        if (t > 0 && t < 1 && off < 12) expect(a![2] + (b![2] - a![2]) * t - u).toBeGreaterThan(6)
+        if (t < 0 || t > 1 || off > 12) continue
+        if (onDeck(e, u, -n)) carried.add(lane.segmentId)
+        else expect(a![2] + (b![2] - a![2]) * t - u).toBeGreaterThan(6)
       }
     }
+    for (const id of ['brooklyn_bridge', 'manhattan_bridge']) for (const way of ['in', 'out']) expect(carried).toContain(`${id}_${way}`)
+    for (const id of ['wb_in_outer', 'wb_in_inner', 'wb_out_outer', 'wb_out_inner']) expect(carried).toContain(id)
   })
   it('builds finite geometry for every landmark', () => {
     for (const g of [scenery.flats, ...scenery.blocks, scenery.bridges!.solid, scenery.bridges!.detail, scenery.boats!])

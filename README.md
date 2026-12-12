@@ -1,1 +1,0 @@
-# eeg-fall-26-hackathon

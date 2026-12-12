@@ -1,0 +1,25 @@
+{
+  "version": "fixture-1",
+  "originLatLon": [0, 0],
+  "metersPerUnit": 1,
+  "roadSegments": [
+    {"id":"demo","name":"Synthetic eastbound","laneIds":["demo_0","demo_1"]}
+  ],
+  "lanes": [
+    {
+      "id":"demo_0","segmentId":"demo","centerline":[[0,0,0],[100,0,0],[200,0,0]],
+      "widthM":3.6,"lengthM":200,"speedLimitMps":30,"allowedClasses":["passenger","truck","bus"],
+      "nextLaneIds":[],"surface":"asphalt","bridge":false
+    },
+    {
+      "id":"demo_1","segmentId":"demo","centerline":[[0,3.6,0],[100,3.6,0],[200,3.6,0]],
+      "widthM":3.6,"lengthM":200,"speedLimitMps":30,"allowedClasses":["passenger"],
+      "nextLaneIds":[],"surface":"asphalt","bridge":false
+    }
+  ],
+  "portals": [
+    {"id":"in","kind":"entry","laneIds":["demo_0","demo_1"]},
+    {"id":"out","kind":"exit","laneIds":["demo_0","demo_1"]}
+  ],
+  "scenery": [{"id":"shed","kind":"building","footprint":[[75,25,0],[85,25,0],[85,37,0],[75,37,0]],"heightM":6}]
+}

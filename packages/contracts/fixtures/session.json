@@ -1,0 +1,18 @@
+{
+  "summary": {"id":"fixture","name":"Synthetic test strip","version":"fixture-1","quality":"synthetic"},
+  "request": {"sceneId":"fixture","seed":42,"startTimeISO":"2026-12-12T00:00:00-05:00","speedTarget":60},
+  "info": {"scenarioId":"test-only","sceneId":"fixture","sceneVersion":"fixture-1"},
+  "release": {"id":"t","departSec":0,"class":"truck","fromPortalId":"in","toPortalId":"out"},
+  "command": {"commandId":"c1","scenarioId":"test-only","type":"LANE_CLOSURE","payload":{"laneId":"demo_0","durationSec":300},"issuedAt":"2026-12-12T05:00:00Z"},
+  "ack": {"commandId":"c1","appliedAtSimSec":3},
+  "experiment": {
+    "baseScenarioId":"test-only","seed":42,
+    "odScheduleHash":"0000000000000000000000000000000000000000000000000000000000000000",
+    "forkSimSec":3,
+    "changes":[{
+      "id":"e1","type":"LANE_CLOSURE","startSimTime":3,"durationSec":300,
+      "affectedLaneIds":["demo_0"],"severity":1,"seed":42,"fictional":true,
+      "provenance":{"sourceUrl":null,"dateRetrieved":"2026-12-12","sourcePeriod":"fixture","location":"test strip","quality":"synthetic","assumptions":["Example only"]}
+    }]
+  }
+}

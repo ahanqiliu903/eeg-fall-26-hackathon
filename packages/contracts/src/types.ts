@@ -1,0 +1,110 @@
+import { z } from 'zod'
+
+// Wire v1. Local coordinates are [east, north, elevation] in meters.
+// Yaw is radians counterclockwise from east. Vehicle positions are front centers.
+const id = z.string().min(1).max(128)
+const uint = z.int().nonnegative()
+const seed = uint.max(2147483647)
+const nonnegative = z.number().nonnegative()
+const positive = z.number().positive()
+const instant = z.iso.datetime({ offset: true })
+const vehicleClass = z.enum(['passenger', 'truck', 'bus'])
+const ids = z.array(id).min(1).max(256)
+const point = z.tuple([z.number(), z.number(), z.number()])
+const quality = z.enum(['observed', 'estimated', 'synthetic'])
+const speed = z.union([z.literal(0), z.literal(1), z.literal(60), z.literal(120)])
+export type VehicleClass = z.infer<typeof vehicleClass>
+export type Point = z.infer<typeof point>
+
+export const ProvenanceRecord = z.strictObject({
+  sourceUrl: z.httpUrl().nullable(), dateRetrieved: z.iso.date(), sourcePeriod: id,
+  location: z.string().min(1).max(512), quality,
+  assumptions: z.array(z.string().max(2048)).max(128),
+})
+export type ProvenanceRecord = z.infer<typeof ProvenanceRecord>
+
+export const Lane = z.strictObject({
+  id, segmentId: id, centerline: z.array(point).min(2).max(10000),
+  widthM: positive, lengthM: positive, speedLimitMps: positive,
+  allowedClasses: z.array(vehicleClass).min(1).max(3), nextLaneIds: z.array(id).max(256),
+  surface: id, bridge: z.boolean(),
+})
+export type Lane = z.infer<typeof Lane>
+export const RoadScene = z.strictObject({
+  version: id,
+  originLatLon: z.tuple([z.number().min(-90).max(90), z.number().min(-180).max(180)]),
+  metersPerUnit: z.literal(1),
+  roadSegments: z.array(z.strictObject({ id, name: id, laneIds: ids })).min(1).max(20000),
+  lanes: z.array(Lane).min(1).max(50000),
+  portals: z.array(z.strictObject({ id, kind: z.enum(['entry','exit']), laneIds: ids })).min(2).max(512),
+  scenery: z.array(z.strictObject({
+    id, kind: id, footprint: z.array(point).min(2).max(10000), heightM: nonnegative,
+  })).max(20000),
+})
+export type RoadScene = z.infer<typeof RoadScene>
+export const VehicleState = z.strictObject({
+  id, class: vehicleClass, laneId: id, x: z.number(), y: z.number(), yaw: z.number(),
+  speedMps: nonnegative, lengthM: positive,
+})
+export type VehicleState = z.infer<typeof VehicleState>
+export const LaneState = z.strictObject({
+  laneId: id, closed: z.boolean(), meanSpeedMps: nonnegative.nullable(),
+  occupancy: z.number().min(0).max(1), densityVehPerKm: nonnegative, queued: uint,
+})
+export type LaneState = z.infer<typeof LaneState>
+export const Metrics = z.strictObject({
+  windowSec: uint, entries: uint, exits: uint, completedTrips: uint, backlog: uint,
+  meanTripSec: nonnegative.nullable(), meanDelaySec: nonnegative.nullable(),
+  meanSpeedMps: nonnegative.nullable(), maxQueueVeh: uint, throughputVehPerHour: nonnegative.nullable(),
+})
+export type Metrics = z.infer<typeof Metrics>
+
+const eventKind = z.enum(['LANE_CLOSURE','TRUCK_ROLLOVER','HARD_BRAKE','FALLEN_TREE','AIRCRAFT_OBSTRUCTION','CLEAR'])
+export const SimulationEvent = z.strictObject({
+  id, type: eventKind, startSimTime: uint, durationSec: uint.max(86400),
+  affectedLaneIds: ids, severity: z.number().min(0).max(1), seed,
+  fictional: z.boolean(), provenance: ProvenanceRecord, vehicleId: id.optional(),
+}).refine(e => e.type !== 'AIRCRAFT_OBSTRUCTION' || e.fictional)
+  .refine(e => e.type !== 'HARD_BRAKE' || e.vehicleId !== undefined)
+export type SimulationEvent = z.infer<typeof SimulationEvent>
+export const SimulationSnapshot = z.strictObject({
+  scenarioId: id, simTimeISO: instant, simSec: uint, speedTarget: speed,
+  catchingUp: z.boolean(), vehicles: z.array(VehicleState).max(5000),
+  laneState: z.array(LaneState).max(50000), metrics: Metrics, events: z.array(SimulationEvent).max(128),
+})
+export type SimulationSnapshot = z.infer<typeof SimulationSnapshot>
+export const ExperimentDefinition = z.strictObject({
+  baseScenarioId: id, seed, odScheduleHash: z.string().regex(/^[a-f0-9]{64}$/),
+  changes: z.array(SimulationEvent).max(128), forkSimSec: uint,
+})
+export type ExperimentDefinition = z.infer<typeof ExperimentDefinition>
+
+// Session id is also the scenario id. Commands are applied by the server.
+const envelope = { commandId: id, scenarioId: id, issuedAt: instant }
+const durationSec = uint.min(1).max(86400)
+export const SimulationCommand = z.discriminatedUnion('type', [
+  z.strictObject({ ...envelope, type: z.literal('SET_SPEED'), payload: z.strictObject({ speedTarget: speed }) }),
+  z.strictObject({ ...envelope, type: z.enum(['LANE_CLOSURE','TRUCK_ROLLOVER','FALLEN_TREE','AIRCRAFT_OBSTRUCTION']),
+    payload: z.strictObject({ laneId: id, durationSec }) }),
+  z.strictObject({ ...envelope, type: z.literal('HARD_BRAKE'),
+    payload: z.strictObject({ vehicleId: id, durationSec: durationSec.max(30) }) }),
+  z.strictObject({ ...envelope, type: z.literal('CLEAR'), payload: z.strictObject({ eventId: id.optional() }) }),
+])
+export type SimulationCommand = z.infer<typeof SimulationCommand>
+type Input<T> = T extends unknown ? Omit<T, keyof typeof envelope> : never
+export type CommandInput = Input<SimulationCommand>
+
+export const SceneSummary = z.strictObject({ id, name: id, version: id, quality })
+export type SceneSummary = z.infer<typeof SceneSummary>
+export const SessionRequest = z.strictObject({
+  sceneId: id, seed, startTimeISO: instant, speedTarget: speed,
+})
+export type SessionRequest = z.infer<typeof SessionRequest>
+export const SessionInfo = z.strictObject({ scenarioId: id, sceneId: id, sceneVersion: id })
+export type SessionInfo = z.infer<typeof SessionInfo>
+export const CommandAck = z.strictObject({ commandId: id, appliedAtSimSec: uint })
+export type CommandAck = z.infer<typeof CommandAck>
+export const TripRelease = z.strictObject({
+  id, departSec: uint, class: vehicleClass, fromPortalId: id, toPortalId: id,
+})
+export type TripRelease = z.infer<typeof TripRelease>

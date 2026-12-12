@@ -1,0 +1,122 @@
+[
+  {
+    "scenarioId": "test-only",
+    "simTimeISO": "2026-12-12T00:00:01-05:00",
+    "simSec": 1,
+    "speedTarget": 60,
+    "catchingUp": false,
+    "vehicles": [
+      {
+        "id": "t",
+        "class": "truck",
+        "laneId": "demo_0",
+        "x": 18.0,
+        "y": 0.0,
+        "yaw": 0.0,
+        "speedMps": 18.0,
+        "lengthM": 12.0
+      },
+      {
+        "id": "p",
+        "class": "passenger",
+        "laneId": "demo_1",
+        "x": 28.0,
+        "y": 3.6,
+        "yaw": 0.0,
+        "speedMps": 28.0,
+        "lengthM": 4.5
+      }
+    ],
+    "laneState": [
+      {
+        "laneId": "demo_0",
+        "closed": false,
+        "meanSpeedMps": 18.0,
+        "occupancy": 0.06,
+        "densityVehPerKm": 5.0,
+        "queued": 0
+      },
+      {
+        "laneId": "demo_1",
+        "closed": false,
+        "meanSpeedMps": 28.0,
+        "occupancy": 0.0225,
+        "densityVehPerKm": 5.0,
+        "queued": 0
+      }
+    ],
+    "metrics": {
+      "windowSec": 1,
+      "entries": 2,
+      "exits": 0,
+      "completedTrips": 0,
+      "backlog": 0,
+      "meanTripSec": null,
+      "meanDelaySec": null,
+      "meanSpeedMps": 23.0,
+      "maxQueueVeh": 0,
+      "throughputVehPerHour": null
+    },
+    "events": []
+  },
+  {
+    "scenarioId": "test-only",
+    "simTimeISO": "2026-12-12T00:00:02-05:00",
+    "simSec": 2,
+    "speedTarget": 60,
+    "catchingUp": false,
+    "vehicles": [
+      {
+        "id": "t",
+        "class": "truck",
+        "laneId": "demo_0",
+        "x": 36.0,
+        "y": 0.0,
+        "yaw": 0.0,
+        "speedMps": 18.0,
+        "lengthM": 12.0
+      },
+      {
+        "id": "p",
+        "class": "passenger",
+        "laneId": "demo_1",
+        "x": 56.0,
+        "y": 3.6,
+        "yaw": 0.0,
+        "speedMps": 28.0,
+        "lengthM": 4.5
+      }
+    ],
+    "laneState": [
+      {
+        "laneId": "demo_0",
+        "closed": false,
+        "meanSpeedMps": 18.0,
+        "occupancy": 0.06,
+        "densityVehPerKm": 5.0,
+        "queued": 0
+      },
+      {
+        "laneId": "demo_1",
+        "closed": false,
+        "meanSpeedMps": 28.0,
+        "occupancy": 0.0225,
+        "densityVehPerKm": 5.0,
+        "queued": 0
+      }
+    ],
+    "metrics": {
+      "windowSec": 2,
+      "entries": 2,
+      "exits": 0,
+      "completedTrips": 0,
+      "backlog": 0,
+      "meanTripSec": null,
+      "meanDelaySec": null,
+      "meanSpeedMps": 23.0,
+      "maxQueueVeh": 0,
+      "throughputVehPerHour": null
+    },
+    "events": []
+  }
+]

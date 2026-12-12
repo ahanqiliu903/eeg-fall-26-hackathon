@@ -1,0 +1,148 @@
+# Interstate · Exit 14
+
+This is the shared foundation for the six separate role sessions. Read
+[the master spec](interstate_specs/00_MASTER_SPEC.md), [ownership](AGENTS.md)
+and your numbered brief before editing. The core builds independently.
+The real road data, SUMO session server, renderer, HUD and deployment belong
+to the role sessions. The development shell shows catalog status until the UI lands.
+
+## Start here
+
+Use Node 22.12+ or 24 with npm, and uv with Python 3.12. From the repository root run
+
+```sh
+npm ci
+uv sync --locked
+uv run --locked sumo --version
+uv run --locked netconvert --version
+npm run check
+npm run dev
+```
+
+Open http://localhost:5173. The browser expects http://localhost:8000 by default.
+Use a root .env.local with VITE_API_BASE_URL to override the public HTTP(S) base URL.
+Use HTTPS for a hosted backend. Never put a secret in VITE_*.
+After B lands, run `uv run --locked uvicorn app.main:app --app-dir services/sim --port 8000`.
+The backend should allow the exact origins from .env.example.
+After F lands, the compose entry point is `docker compose -f infra/docker-compose.yml up`.
+Netlify builds the web workspace only.
+
+With Google Chrome installed, `npm run test:shell` checks catalog startup in a browser with a mocked HTTP response.
+
+Run `npm test` for Vitest, `npm run build` for types and the web bundle, and
+`uv run --locked pytest` for Python. Pytest adds the repo and services/sim
+to the Python path. The Python lock pins SUMO, TraCI and sumolib to 1.29.0.
+Use the local .venv/bin executables when a system SUMO differs.
+
+## Integration order
+
+1. A and C agree on stable portal IDs and legal OD pairs. B starts with its
+   tiny SUMO test network. D and E use the fixtures independently. F can start
+   the lockfile and contract checks immediately.
+2. A supplies one matched network/scene revision to B and D. C supplies
+   releases to B. B exposes snapshots. D and E mount through the root web shell.
+3. F exercises a real session. Check lane permissions, source backlog,
+   convergence after clearing, playback speed and identical-input A/B before demo.
+
+## Wire v1
+
+[Zod + TypeScript](packages/contracts/src/types.ts) and
+[Pydantic](services/sim/app/contracts.py) are co-owned by the coordinator.
+Import from `@interstate/contracts` or `app.contracts`. Use
+`model_dump(mode="json", by_alias=True)` in Python. The vehicle class field
+is `vehicleClass` in Python and `class` on the wire. Classes are passenger,
+truck and bus. [Fixtures](packages/contracts/fixtures) contain a synthetic
+two-lane strip, two consecutive frames and a session example. They are test
+inputs only. The zero hash is a placeholder.
+
+### A · Geo
+
+Write data/roads/road_scene.json, turnpike14.net.xml and scene_manifest.json.
+Use scene ID `turnpike14`. Bump RoadScene.version when the network changes.
+Lane.id equals the SUMO lane ID. Resolve internal junction lanes to scene IDs
+or include them explicitly. Every rendered vehicle, event and lane state must
+reference the loaded revision. Centerlines run in driving order.
+Use local meters [east, north, elevation] relative to the WGS84 [lat, lon]
+origin. Record the projection and SUMO offsets in the manifest. The first and
+last points give endpoints. Keep portals and segment memberships explicit.
+
+### B · Engine
+
+Serve app.main:app. Session IDs are unpredictable disposable capability IDs.
+Use URL-safe letters, digits, underscores and hyphens for session and scene IDs.
+Validate origins, bound sessions and expire disconnected sessions after a
+reconnect grace period. No provider credentials go to the browser.
+
+| Endpoint | Request | Success JSON |
+| --- | --- | --- |
+| GET /health | | service readiness |
+| GET /api/scenes | | SceneSummary[] |
+| GET /api/scenes/{sceneId} | | RoadScene |
+| POST /api/sessions | SessionRequest | SessionInfo |
+| POST /api/sessions/{id}/command | SimulationCommand | CommandAck |
+| GET /api/sessions/{id}/metrics | | Metrics |
+| WS /ws/sessions/{id} | | one SimulationSnapshot per text frame |
+
+Use scenarioId as session ID. Match body and path IDs. Deduplicate commandId.
+Acknowledge after applying the command. Return non-2xx on failure. Emit 5–15 Hz
+and at least one snapshot per second while paused. Reconnect to the same session.
+Send all active vehicles up to the agreed cap. Reject unsupported sizes explicitly.
+
+Seconds are elapsed since session start. ISO timestamps include the offset.
+Default to 2026-12-12T00:00:00-05:00 in America/New_York. Speed targets
+0, 1, 60, 120 mean paused, real time, normal game speed and double game speed.
+Vehicle x/y mark the front center in local meters. Convert SUMO heading to
+yaw in radians counterclockwise from east. Occupancy is a fraction. LaneState
+describes the latest step. For Metrics use a trailing 300 s window truncated
+to elapsed seconds. Entries, exits and completedTrips are window counts.
+Mean trip and delay use completedTrips as denominator. Report null for no
+samples and withhold hourly throughput until a full window. Backlog is the
+current number awaiting admission. Max queue is the largest single-lane queue
+in the window. Mean speed is for current vehicles.
+
+### C · Traffic
+
+Expose `tools.traffic.schedule.iter_releases(start_time, duration_sec, seed)`
+with an aware datetime and integer seconds. Yield TripRelease in ascending
+(departSec, id) order. B freezes the release stream before branching. Hash
+SHA-256 over UTF-8 lines of sorted-key compact JSON with aliases, one LF after
+each record. Portal IDs reference A's scene. Use null sourceUrl for unsourced
+synthetic data and explain assumptions. Keep historical counts separate.
+
+### D · Renderer
+
+Default export `apps/web/src/scene/InterstateScene.tsx` using
+`SceneProps` from `../simulation`. Render into a parent-sized container.
+Three.js positions are [east, elevation, -north]. Derive vehicle elevation from
+the matching lane. Interpolate between previous and snapshot. Both can be null.
+Report clicks via props. Never mutate store snapshots.
+
+### E · Product UI
+
+Default export `apps/web/src/ui/InterstateUI.tsx` accepting React children.
+Place children in the map viewport. Import your CSS in this component.
+Use `useSimulationStore` from `../simulation`. The shell loads scenes on mount.
+Select store fields individually. Start with the selected scene ID and an
+offset-aware instant. Status changes through loading, connecting and connected.
+Handle offline and stale separately. Show snapshot.catchingUp independently.
+Use disconnect on exit. Only the server advances time and applies events.
+
+```ts
+await start({sceneId: 'turnpike14', seed: 42, startTimeISO: '2026-12-12T00:00:00-05:00', speedTarget: 60})
+await sendCommand({type: 'SET_SPEED', payload: {speedTarget: 120}})
+await sendCommand({type: 'TRUCK_ROLLOVER', payload: {laneId, durationSec: 7200}})
+await sendCommand({type: 'HARD_BRAKE', payload: {vehicleId, durationSec: 3}})
+await sendCommand({type: 'CLEAR', payload: {}})
+```
+
+CLEAR with eventId targets a single event. Empty payload clears all.
+Lane closures, fallen trees and fictional aircraft obstructions use the same
+payload as rollover. Await acknowledgements and render confirmed snapshots.
+ExperimentDefinition reserves the A/B data format. Comparison transport is
+pending B's checkpoint strategy. Keep comparison unavailable until connected.
+
+### F · Integration
+
+Use infra/, tests/integration/ and .github/ only. Keep Playwright tests separate
+from Vitest. Target ports 5173 and 8000 and the routes above. Run the contract
+tests before integration. Do not treat the synthetic samples as a live demo.

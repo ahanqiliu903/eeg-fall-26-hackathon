@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { MapControls } from '@react-three/drei'
 import { MathUtils, MOUSE, TOUCH, Vector3, type PerspectiveCamera } from 'three'
 import type { MapControls as Controls } from 'three-stdlib'
 import { samplePath } from '../render/lanes'
 import { useViewStore } from '../render/view'
+import { CameraKeys } from './cameraKeys'
 import { reducedMotion, useStage } from './context'
 
 // Both universes follow one pose. Whichever viewport the user last touched writes it.
@@ -19,13 +20,18 @@ const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: numbe
   return new Vector3(Math.sin(t) * Math.sin(y), Math.cos(t), Math.sin(t) * Math.cos(y)).multiplyScalar(dist).add(target)
 }
 
-export function CameraRig({ host, version }: { host: HTMLElement | null; version: string }) {
+export function CameraRig({ version }: { version: string }) {
   const { world, motion, live, twin } = useStage()
   const camera = useThree(s => s.camera) as PerspectiveCamera
   const controls = useRef<Controls>(null)
   const me = useRef({}).current
   const tween = useRef<{ p0: Vector3; t0: Vector3; p1: Vector3; t1: Vector3; at: number; ms: number } | null>(null)
   const heading = useRef(999)
+  const [keys] = useState(() => new CameraKeys(pans => {
+    shared.owner = me
+    tween.current = null
+    if (pans) useViewStore.getState().setTracking(false) // turning keeps following the vehicle
+  }))
 
   const homePose = () => {
     if (world.view) { // narrow windows back away so the opening view still fits
@@ -57,27 +63,18 @@ export function CameraRig({ host, version }: { host: HTMLElement | null; version
   const startManualMove = useCallback(() => {
     shared.owner = me
     tween.current = null
+    keys.cancelTurn()
     if (useViewStore.getState().tracking) pan.armed = true
-  }, [me])
+  }, [me, keys])
 
-  useEffect(() => {
-    const c = controls.current
-    if (!host || !c) return
-    c.listenToKeyEvents(host)
-    const onKey = (event: KeyboardEvent) => {
-      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
-      shared.owner = me
-      tween.current = null
-      useViewStore.getState().setTracking(false)
-    }
-    host.addEventListener('keydown', onKey)
-    return () => { c.stopListenToKeyEvents(); host.removeEventListener('keydown', onKey) }
-  }, [host, me])
+  // One listener for both viewports. The twin follows the shared pose.
+  useEffect(() => twin ? undefined : keys.listen(), [twin, keys])
 
   const fly = (pos: Vector3, target: Vector3) => {
     const c = controls.current
     if (!c) return
     shared.owner = me
+    keys.cancelTurn()
     tween.current = { p0: camera.position.clone(), t0: c.target.clone(), p1: pos, t1: target, at: performance.now(), ms: reducedMotion() ? 0 : 850 }
   }
   useEffect(() => {
@@ -87,7 +84,8 @@ export function CameraRig({ host, version }: { host: HTMLElement | null; version
       if (!c || !now.move || now.move === before.move) return
       const m = now.move, off = camera.position.clone().sub(c.target), dist = off.length()
       const near = (at: Vector3, d: number) => fly(off.clone().setLength(d).add(at), at)
-      if (m.kind === 'home') { const h = homePose(); fly(h.pos, h.target) }
+      if (m.kind === 'north') keys.faceNorth(camera.position, c.target)
+      else if (m.kind === 'home') { const h = homePose(); fly(h.pos, h.target) }
       else if (m.kind === 'top') {
         const level = Math.acos(MathUtils.clamp(off.y / dist, -1, 1)) < .08
         const yaw = Math.atan2(off.x, off.z) * MathUtils.RAD2DEG
@@ -120,6 +118,7 @@ export function CameraRig({ host, version }: { host: HTMLElement | null; version
     } else if (shared.owner !== me) {
       camera.position.copy(shared.pos); c.target.copy(shared.target)
     }
+    if (!twin) keys.step(camera.position, c.target, Math.min(dt, .1), reducedMotion())
     const view = useViewStore.getState()
     if (!twin && view.tracking && live.selectedVehicleId) {
       const car = motion.tracks.get(live.selectedVehicleId)
@@ -130,8 +129,11 @@ export function CameraRig({ host, version }: { host: HTMLElement | null; version
         shared.owner = me
       } else view.setTracking(false)
     }
+    // Stop at the map edge. Moving the camera along with the target keeps the angle.
+    step.copy(c.target)
     c.target.x = MathUtils.clamp(c.target.x, world.index.min[0], world.index.max[0])
     c.target.z = MathUtils.clamp(c.target.z, world.index.min[1], world.index.max[1])
+    camera.position.add(step.subVectors(c.target, step))
     c.update()
     if (shared.owner === me) { shared.pos.copy(camera.position); shared.target.copy(c.target) }
     // Depth precision follows zoom, so painted lines do not flicker from far away.
@@ -149,7 +151,7 @@ export function CameraRig({ host, version }: { host: HTMLElement | null; version
   return <MapControls ref={controls} makeDefault enablePan enableZoom enableRotate
     mouseButtons={MOUSE_BUTTONS} touches={TOUCH_ACTIONS} screenSpacePanning={false}
     enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9}
-    minDistance={22} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD} keyPanSpeed={28}
+    minDistance={22} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD}
     onStart={startManualMove} />
 }
 const pan = { armed: false }

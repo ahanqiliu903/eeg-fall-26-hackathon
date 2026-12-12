@@ -274,7 +274,7 @@
 
 .map-tools { position: absolute; right: var(--gap); bottom: var(--gap); display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
 .camera { display: grid; justify-items: center; gap: 0; padding: 6px; }
-.compass { display: grid; justify-items: center; padding: 4px 0 2px; font-size: 11px; line-height: 1.1; }
+.sign button.compass { display: grid; justify-items: center; align-content: center; gap: 0; font-size: 11px; line-height: 1.1; }
 .compass svg { width: 18px; height: 18px; fill: currentColor; }
 .legend { width: 244px; padding: 11px 14px 10px; }
 .legend h2 { font-size: 15px; font-weight: 750; }

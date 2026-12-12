@@ -24,7 +24,6 @@ const NO_EVENTS: never[] = []
 export default function InterstateScene({
   scene, snapshot, selectedLaneId, selectedVehicleId, xray, onLaneClick, onVehicleClick, twin = false,
 }: InterstateSceneProps) {
-  const [host, setHost] = useState<HTMLDivElement | null>(null)
   const [dpr, setDpr] = useState(() => Math.min(devicePixelRatio, twin ? 1.25 : 1.75))
   const stage = useMemo<Stage>(() => {
     const world = worldOf(scene)
@@ -38,14 +37,14 @@ export default function InterstateScene({
     if (snapshot) stage.motion.ingest(snapshot, performance.now())
   }, [stage, snapshot, selectedLaneId, selectedVehicleId, xray])
 
-  return <div ref={setHost} tabIndex={0} role="application" style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
-    aria-label={`${twin ? 'Baseline' : 'Traffic'} map. Arrow keys pan.`}>
+  return <div tabIndex={0} role="application" style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
+    aria-label={`${twin ? 'Baseline' : 'Traffic'} map. Arrow keys turn and tilt. W, A, S and D move.`}>
     <Canvas shadows={{ type: PCFShadowMap }} dpr={dpr} camera={{ fov: 34, near: 20, far: 12000, position: [300, 800, 900] }}
       gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.12 }}>
       <PerformanceMonitor onDecline={() => setDpr(d => Math.max(1, d - .25))} />
       <StageContext.Provider value={stage}>
         <Sight stage={stage} />
-        <CameraRig host={host} version={scene.version} />
+        <CameraRig version={scene.version} />
         <Environment />
         <LaneOverlay />
         <Vehicles />

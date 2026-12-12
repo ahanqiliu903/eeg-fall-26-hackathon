@@ -21,8 +21,9 @@ export function MapTools() {
   return <div className="map-tools">
     {xray && <XrayLegend />}
     <div className="sign camera" role="group" aria-label="Camera">
-      <span className="compass" role="img" aria-label={`Facing ${Math.round(heading)} degrees from north`}>
-        <Navigation2 aria-hidden="true" style={{ transform: `rotate(${-heading}deg)` }} /><b aria-hidden="true">N</b></span>
+      <button type="button" className="icon compass" title="Face north (N). Turn and tilt with the arrow keys, move with WASD"
+        aria-label={`Face north. Now facing ${Math.round(heading)} degrees`} onClick={() => go({ kind: 'north' })}>
+        <Navigation2 aria-hidden="true" style={{ transform: `rotate(${-heading}deg)` }} /><b aria-hidden="true">N</b></button>
       <button type="button" className="icon" aria-label="Zoom in" title="Zoom in (scroll up)" onClick={() => go({ kind: 'zoom', factor: 1 / 1.4 })}><Plus aria-hidden="true" /></button>
       <button type="button" className="icon" aria-label="Zoom out" title="Zoom out (scroll down)" onClick={() => go({ kind: 'zoom', factor: 1.4 })}><Minus aria-hidden="true" /></button>
       <button type="button" className="icon" aria-label="View from above" title="View from above" onClick={() => go({ kind: 'top' })}><SquareDashedMousePointer aria-hidden="true" /></button>

@@ -199,6 +199,8 @@ acceptance suite runs against the real local SUMO service with `npm run test:e2e
 ## Controls and verification
 
 The camera supports left-drag panning, right-drag orbit and scroll-wheel zoom.
+On the keyboard, left and right arrows turn the view, up and down tilt it, WASD moves,
+N (or the compass) faces north and H returns home.
 The + button moves closer and − moves farther. Comparisons share a camera.
 The 1×–120× slider changes the authoritative server speed for both universes.
 

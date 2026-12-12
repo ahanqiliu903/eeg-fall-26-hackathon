@@ -26,7 +26,7 @@ function SpeedSlider({ confirmed, connected }: { confirmed: number | undefined; 
   return <label className="speed-slider">
     <span>1×</span><input type="range" aria-label="Simulation speed" aria-valuetext={value + ' times real time'}
       min={1} max={120} step={1} value={Math.max(1, value)} disabled={!connected}
-      onChange={e => setDraft(Number(e.target.value))} /><output>{value || resume}×</output>
+      onPointerUp={e => dropMouseFocus(e.currentTarget)} onChange={e => setDraft(Number(e.target.value))} /><output>{value || resume}×</output>
   </label>
 }
 

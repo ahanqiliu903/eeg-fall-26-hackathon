@@ -5,6 +5,7 @@ import { create } from 'zustand'
 export type CameraMove =
   | { kind: 'home' }
   | { kind: 'top' }
+  | { kind: 'north' }
   | { kind: 'zoom'; factor: number }
   | { kind: 'lane'; laneId: string }
   | { kind: 'vehicle'; vehicleId: string }
@@ -25,6 +26,6 @@ export const useViewStore = create<ViewState>(set => ({
   move: null,
   tracking: false,
   headingDeg: 0,
-  go: move => set({ move: { ...move, nonce: ++nonce }, tracking: false }),
+  go: move => set({ move: { ...move, nonce: ++nonce }, ...(move.kind === 'north' ? {} : { tracking: false }) }),
   setTracking: tracking => set({ tracking }),
 }))

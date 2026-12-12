@@ -210,6 +210,7 @@ export function onShortcut(e: KeyboardEvent): void {
   const action = {
     ' ': togglePause, '+': () => nudgeSpeed(1), '=': () => nudgeSpeed(1), '-': () => nudgeSpeed(-1),
     x: () => sim().setXray(!sim().xray), c: toggleCompare, h: () => useViewStore.getState().go({ kind: 'home' }),
+    n: () => useViewStore.getState().go({ kind: 'north' }),
   }[e.key.toLowerCase()]
   if (!action || (e.repeat && e.key !== '+' && e.key !== '-')) return
   e.preventDefault()

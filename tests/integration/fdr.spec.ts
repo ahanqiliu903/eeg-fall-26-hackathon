@@ -12,6 +12,19 @@ async function launch(page: Page, road: RegExp) {
   await page.getByRole('button', { name: 'Start simulation' }).click()
   await expect.poll(async () => (await snapshot(page))?.vehicles.length ?? 0).toBeGreaterThan(10)
 }
+/** Arrow keys turn the camera, N faces it north. */
+async function turns(page: Page) {
+  const compass = page.getByRole('button', { name: /^Face north/ })
+  const heading = async () => Number((await compass.getAttribute('aria-label'))!.match(/\d+/)![0])
+  const toNorth = async () => Math.min(await heading(), 360 - await heading())
+  await page.keyboard.press('n')
+  await expect.poll(toNorth).toBeLessThan(2)
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(toNorth).toBeGreaterThan(20)
+  await page.keyboard.up('ArrowRight')
+  await compass.click()
+  await expect.poll(toNorth).toBeLessThan(2)
+}
 const leave = (page: Page) => page.getByRole('button', { name: 'Exit to road select', exact: true }).click()
 
 test('FDR Drive runs with bridge traffic, a closure, and a switch back to the Turnpike', async ({ page }) => {
@@ -19,6 +32,7 @@ test('FDR Drive runs with bridge traffic, a closure, and a switch back to the Tu
   page.on('pageerror', e => errors.push(e.message))
   await page.goto('/')
   await launch(page, /FDR Drive/)
+  await turns(page)
   const speed = page.getByRole('slider', { name: 'Simulation speed', exact: true })
   await speed.focus()
   await speed.press('End')
@@ -44,6 +58,7 @@ test('FDR Drive runs with bridge traffic, a closure, and a switch back to the Tu
 
   await leave(page)
   await launch(page, /NJ Turnpike/)
+  await turns(page)
   await expect.poll(async () => (await on(page, /^i95_/)).length).toBeGreaterThan(0)
   await leave(page)
   expect(errors).toEqual([])

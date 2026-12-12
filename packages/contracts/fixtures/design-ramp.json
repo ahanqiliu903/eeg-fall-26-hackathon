@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "designId": "exit14-ramp",
-  "revisionId": "ramp-1",
+  "revisionId": "ramp-right-2",
   "parentRevisionId": "base",
   "baseSceneId": "turnpike14",
   "baseSceneVersion": "exit14-c6d161d1f280",
@@ -12,24 +12,24 @@
       "shape": "curved",
       "controlPoints": [
         [
-          138,
-          -44,
-          11
+          105.16,
+          -32.57,
+          9.56
         ],
         [
-          217,
-          -57,
-          14
+          147.66,
+          -81.76,
+          12.19
         ],
         [
-          334,
-          -95,
-          13.5
+          418.59,
+          -203.88,
+          11.31
         ],
         [
-          403,
-          -166,
-          11.8
+          512.66,
+          -237.8,
+          9.85
         ]
       ],
       "laneCount": 1,
@@ -64,12 +64,12 @@
       "targetRoadId": "hce_eb_out",
       "target": {
         "kind": "mid",
-        "distanceM": 154
+        "distanceM": 280
       },
       "laneJoins": [
         {
           "roadLane": 0,
-          "targetLane": 1
+          "targetLane": 0
         }
       ],
       "join": "own_lane"

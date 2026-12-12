@@ -7,7 +7,7 @@
   conditions. Bundle IDs, results and scene version are examples.
 - [Invalid reference](design-invalid-reference.json) parses as a design. The
   reference check returns `UNKNOWN_ROAD` for `missing-carriageway` in revision
-  `ramp-invalid` when given the base carriageway IDs.
+  `ramp-invalid-right-2` when given the base carriageway IDs.
 
 Each `DesignRevision.edits` array is the ordered recipe against the pinned
 base. `parentRevisionId` records history. Road IDs identify directed

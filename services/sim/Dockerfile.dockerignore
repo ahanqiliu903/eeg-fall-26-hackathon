@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!services/
+!services/sim/
+!services/sim/app/
+!services/sim/app/*.py
+!data/
+!data/roads/
+!data/roads/turnpike14.net.xml
+!data/roads/road_scene.json

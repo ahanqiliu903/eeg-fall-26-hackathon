@@ -47,7 +47,9 @@ catchingUp when it owes additional physics steps and never skips those steps.
 
 ## Remaining validation
 
-Dockerfile exists, but the local Docker daemon was unavailable. The image has
-not been built or run here. SUMO tests use actual host executables and local
-TraCI sockets. The API health check verifies loaded road data, with engine
-startup checked separately through session tests.
+The Docker image was built and run on Linux arm64 through Docker Desktop on
+December 12, 2026. The live container smoke test passed matched baseline state,
+vehicle movement and permissions, pause, rollover, clear, session deletion and
+SUMO process cleanup. Run services/sim/verify_container.py to repeat it. These
+performance measurements still describe the host and in-process ASGI paths.
+Container throughput and Linux x86_64 performance have not been measured here.

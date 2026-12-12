@@ -64,6 +64,28 @@ queue formation, clearance, hard-brake propagation, source conservation,
 metrics, CORS, clock synchronization, command deduplication, WebSocket origins,
 resource cleanup and the actual Exit 14 ramp.
 
-See [benchmarks](BENCHMARKS.md) for measured performance and limitations. The
-Dockerfile uses the repository root as build context and has not been built
-locally because the Docker daemon is unavailable.
+See [benchmarks](BENCHMARKS.md) for measured performance and limitations.
+
+## Container verification
+
+The Docker image was built and tested on Linux arm64 through Docker Desktop
+on December 12, 2026. It runs as an unprivileged user. The build-context
+allowlist includes only the lockfile, dependency definitions, service code and
+the two road assets required at runtime. Local planning files and secrets are
+excluded. Linux x86_64 has not been tested here.
+
+Run from the repository root with Docker available. The verifier builds the
+image, publishes a random loopback port, exercises real paired SUMO sessions
+through HTTP and WebSocket, verifies process cleanup, and removes the container.
+
+```sh
+.venv/bin/python services/sim/verify_container.py
+```
+
+For an existing server, use `--url http://localhost:8000` to skip the Docker
+build. This mode creates and deletes a disposable paired session.
+
+The live check covers readiness, streaming movement, class permissions, matched
+baseline state, pause, rollover, clear and session deletion. The container
+check also verifies that no SUMO processes remain after deletion. The engine
+suite separately tests queue recovery, demand conservation and shockwaves.

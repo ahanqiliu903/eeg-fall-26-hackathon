@@ -186,5 +186,7 @@ Run the acceptance and performance checks from the repository root.
 The SUMO tests need loopback socket permission. The raw load benchmark includes
 snapshot validation and JSON serialization at 300, 600 and 1,000 vehicles. The
 API benchmark includes both streams for paired runs. It uses an in-process ASGI
-client and excludes TLS, internet latency and rendering. Docker build remains
-unverified locally because the Docker daemon is unavailable.
+client and excludes TLS, internet latency and rendering. The Linux arm64 Docker build and live paired-session smoke test pass.
+Run `.venv/bin/python services/sim/verify_container.py` to repeat the build,
+HTTP/WebSocket checks and process cleanup using a disposable container.
+Linux x86_64 has not been tested here.

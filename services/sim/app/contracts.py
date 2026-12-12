@@ -1,4 +1,5 @@
 """Wire v1. Mirrored by @interstate/contracts. Use model_dump(mode="json")."""
+from collections.abc import Iterable
 from datetime import date, datetime
 from typing import Annotated, Literal, Self
 
@@ -151,6 +152,285 @@ class SimulationEvent(Wire):
         return self
 
 
+ContentHash = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+LaneIndex = Annotated[int, Field(ge=0, le=11)]
+LaneCount = Annotated[int, Field(ge=1, le=12)]
+Endpoint = Literal["start", "end"]
+WideningSide = Literal["left", "right", "center"]
+
+
+def _unique_classes(classes: list[VehicleClass]) -> list[VehicleClass]:
+    if len(set(classes)) != len(classes):
+        raise ValueError("Duplicate vehicle class")
+    return classes
+
+
+RoadClasses = Annotated[list[VehicleClass], Field(min_length=1, max_length=3),
+                        AfterValidator(_unique_classes)]
+
+
+class RoadGeometry(Wire):
+    shape: Literal["straight", "curved"]
+    controlPoints: list[Point] = Field(min_length=2, max_length=128)
+
+
+class AddRoad(RoadGeometry):
+    type: Literal["addRoad"]
+    roadId: Id
+    laneCount: LaneCount
+    speedLimitMps: Positive
+    allowedClasses: RoadClasses
+
+
+class EndpointTarget(Wire):
+    kind: Literal["endpoint"]
+    endpoint: Endpoint
+
+
+class MidRoadTarget(Wire):
+    kind: Literal["mid"]
+    distanceM: Positive
+
+
+class LaneJoin(Wire):
+    roadLane: LaneIndex
+    targetLane: LaneIndex
+
+
+class AttachRoad(Wire):
+    type: Literal["attachRoad"]
+    roadId: Id
+    endpoint: Endpoint
+    targetRoadId: Id
+    target: Annotated[EndpointTarget | MidRoadTarget, Field(discriminator="kind")]
+    laneJoins: list[LaneJoin] = Field(min_length=1, max_length=144)
+    join: Literal["existing", "own_lane"]
+
+
+class DeleteRoad(Wire):
+    type: Literal["deleteRoad"]
+    roadId: Id
+
+
+class SetRoad(Wire):
+    type: Literal["setRoad"]
+    roadId: Id
+    laneCount: LaneCount = Field(default=None, exclude_if=lambda v: v is None)
+    speedLimitMps: Positive = Field(default=None, exclude_if=lambda v: v is None)
+    allowedClasses: RoadClasses = Field(default=None, exclude_if=lambda v: v is None)
+    wideningSide: WideningSide = Field(default=None, exclude_if=lambda v: v is None)
+
+    @model_validator(mode="after")
+    def check_properties(self) -> Self:
+        if (self.laneCount is not None and self.wideningSide is None or
+                self.laneCount is None and self.speedLimitMps is None and self.allowedClasses is None):
+            raise ValueError("Provide a road property and a widening side for lane count changes")
+        return self
+
+
+class ReshapeRoad(RoadGeometry):
+    type: Literal["reshapeRoad"]
+    roadId: Id
+
+
+class LogicalLane(Wire):
+    roadId: Id
+    laneIndex: LaneIndex
+
+
+class SetConnection(Wire):
+    type: Literal["setConnection"]
+    fromLane: LogicalLane = Field(alias="from")
+    toLane: LogicalLane = Field(alias="to")
+    action: Literal["add", "remove"]
+
+
+DesignEdit = Annotated[AddRoad | AttachRoad | DeleteRoad | SetRoad | ReshapeRoad | SetConnection,
+                       Field(discriminator="type")]
+
+
+class DesignRevision(Wire):
+    formatVersion: Literal[1]
+    designId: Id
+    revisionId: Id
+    parentRevisionId: Id | None
+    baseSceneId: Id
+    baseSceneVersion: Id
+    edits: list[DesignEdit] = Field(max_length=256)
+
+
+SplitLineage = dict[Id, Annotated[list[Id], Field(min_length=2, max_length=256)]]
+
+
+class BuildDiagnostic(Wire):
+    code: Id
+    severity: Literal["warning", "error"]
+    message: str = Field(min_length=1, max_length=2048)
+    revisionId: Id
+    roadId: Id = Field(default=None, exclude_if=lambda v: v is None)
+    location: Point = Field(default=None, exclude_if=lambda v: v is None)
+
+
+def validate_design_references(design: DesignRevision, base_road_ids: Iterable[str]) -> list[BuildDiagnostic]:
+    used = set(base_road_ids)
+    active = used.copy()
+    diagnostics = []
+
+    for number, edit in enumerate(design.edits, 1):
+        def error(code, road_id, reason):
+            diagnostics.append(BuildDiagnostic(code=code, severity="error", revisionId=design.revisionId,
+                                               roadId=road_id, message=f'Edit {number}: road "{road_id}" {reason}.'))
+
+        if isinstance(edit, AddRoad):
+            if edit.roadId in used:
+                error("DUPLICATE_ROAD", edit.roadId, "already has an assigned ID")
+            else:
+                used.add(edit.roadId)
+                active.add(edit.roadId)
+            continue
+        if isinstance(edit, SetConnection):
+            roads = (edit.fromLane.roadId, edit.toLane.roadId)
+        elif isinstance(edit, AttachRoad):
+            roads = (edit.roadId, edit.targetRoadId)
+        else:
+            roads = (edit.roadId,)
+        for road_id in dict.fromkeys(roads):
+            if road_id not in active:
+                error("UNKNOWN_ROAD", road_id, "is unavailable")
+        if isinstance(edit, DeleteRoad):
+            active.discard(edit.roadId)
+    return diagnostics
+
+
+class CompiledBundleReference(Wire):
+    bundleId: ContentHash
+    designId: Id
+    revisionId: Id
+    sceneVersion: Id
+    portalMap: dict[Id, Annotated[list[Id], Field(max_length=256)]]
+    roadLaneMap: dict[Id, Ids]
+    splitLineage: SplitLineage
+    compilerVersion: Id
+    compilerOptions: list[Annotated[str, Field(min_length=1, max_length=512)]] = Field(max_length=128)
+    diagnostics: list[BuildDiagnostic] = Field(max_length=512)
+
+
+class Movement(Wire):
+    origin: Id
+    destination: Id
+
+
+class MovementTotals(Wire):
+    requested: UInt
+    due: UInt
+    unreachable: UInt
+    waiting: UInt
+    traveling: UInt
+    completed: UInt
+    removed: UInt
+    admitted: UInt
+
+    @model_validator(mode="after")
+    def reconcile(self) -> Self:
+        if (self.due > self.requested or
+                self.due != self.unreachable + self.waiting + self.traveling + self.completed + self.removed or
+                not self.traveling + self.completed <= self.admitted <= self.traveling + self.completed + self.removed):
+            raise ValueError("Movement counts do not reconcile")
+        return self
+
+
+class MovementCounts(MovementTotals, Movement):
+    pass
+
+
+class MovementGroup(Wire):
+    id: Id
+    movements: list[Movement] = Field(min_length=1, max_length=512)
+
+
+class ObjectiveCondition(Wire):
+    id: Id
+    movementGroupId: Id
+    metric: Literal["completed", "unreachable"]
+    operator: Literal["gte", "lte"]
+    required: UInt
+
+
+class ObjectiveProgress(ObjectiveCondition):
+    observed: UInt
+    state: Literal["pending", "met", "missed"]
+
+
+class TestDefinition(Wire):
+    id: Id
+    version: Id
+    sceneId: Id
+    startTimeISO: Instant
+    seed: Seed
+    warmupSec: UInt = Field(le=86400)
+    measureSec: UInt = Field(ge=1, le=86400)
+    cutoffSec: UInt = Field(ge=1, le=86400)
+    routingPolicy: Literal["fastest"]
+    movementGroups: list[MovementGroup] = Field(max_length=128)
+    objectives: list[ObjectiveCondition] = Field(max_length=128)
+
+    @model_validator(mode="after")
+    def check_test(self) -> Self:
+        if self.warmupSec + self.measureSec > self.cutoffSec:
+            raise ValueError("Measurement window exceeds cutoff")
+        groups = {group.id for group in self.movementGroups}
+        if (len(groups) != len(self.movementGroups) or len({o.id for o in self.objectives}) != len(self.objectives)
+                or any(o.movementGroupId not in groups for o in self.objectives)):
+            raise ValueError("Invalid objective or movement group ID")
+        return self
+
+
+class TrafficAlert(Wire):
+    id: Id
+    kind: Literal["queue", "spillback", "entrance_backlog", "unreachable"]
+    laneIds: list[Id] = Field(max_length=256)
+    portalId: Id = Field(default=None, exclude_if=lambda v: v is None)
+    movement: Movement = Field(default=None, exclude_if=lambda v: v is None)
+    vehicleClass: VehicleClass = Field(default=None, exclude_if=lambda v: v is None)
+    location: Point
+    bundleId: ContentHash
+    onsetSec: UInt
+    clearedSec: UInt | None
+    durationSec: UInt
+    peak: Nonnegative
+    state: Literal["active", "cleared"]
+
+    @model_validator(mode="after")
+    def check_clock(self) -> Self:
+        if (self.clearedSec is not None if self.state == "active"
+                else self.clearedSec != self.onsetSec + self.durationSec):
+            raise ValueError("Invalid alert clock")
+        return self
+
+
+class RunReport(Wire):
+    test: TestDefinition
+    bundle: CompiledBundleReference
+    seed: Seed
+    scheduleHash: ContentHash
+    status: Literal["partial", "complete"]
+    simSec: UInt
+    totals: MovementTotals
+    movements: list[MovementCounts] = Field(max_length=65536)
+    alerts: list[TrafficAlert] = Field(max_length=65536)
+    objectiveResults: list[ObjectiveProgress] = Field(max_length=128)
+
+    @model_validator(mode="after")
+    def check_objectives(self) -> Self:
+        expected = {condition.id: condition.model_dump() for condition in self.test.objectives}
+        actual = {result.id: result.model_dump(exclude={"observed", "state"})
+                  for result in self.objectiveResults}
+        if actual != expected or len(actual) != len(self.objectiveResults):
+            raise ValueError("A report must include the observed and required value for every objective condition")
+        return self
+
+
+
 class SimulationSnapshot(Wire):
     scenarioId: Id
     simTimeISO: Instant
@@ -161,6 +441,9 @@ class SimulationSnapshot(Wire):
     laneState: list[LaneState] = Field(max_length=50000)
     metrics: Metrics
     events: list[SimulationEvent] = Field(max_length=128)
+    movements: list[MovementCounts] = Field(default=None, max_length=65536, exclude_if=lambda v: v is None)
+    alerts: list[TrafficAlert] = Field(default=None, max_length=65536, exclude_if=lambda v: v is None)
+    objectiveProgress: list[ObjectiveProgress] = Field(default=None, max_length=128, exclude_if=lambda v: v is None)
 
 
 class ExperimentDefinition(Wire):
@@ -169,6 +452,10 @@ class ExperimentDefinition(Wire):
     odScheduleHash: str = Field(pattern=r"^[a-f0-9]{64}$")
     changes: list[SimulationEvent] = Field(max_length=128)
     forkSimSec: UInt
+
+
+class AdvancePayload(Wire):
+    simSec: UInt
 
 
 class SpeedPayload(Wire):
@@ -193,13 +480,13 @@ class SimulationCommand(Wire):
     commandId: Id
     scenarioId: Id
     issuedAt: Instant
-    type: Obstacle | Literal["SET_SPEED", "HARD_BRAKE", "CLEAR"]
-    payload: SpeedPayload | LanePayload | BrakePayload | ClearPayload
+    type: Obstacle | Literal["SET_SPEED", "HARD_BRAKE", "CLEAR", "ADVANCE_TO"]
+    payload: SpeedPayload | LanePayload | BrakePayload | ClearPayload | AdvancePayload
 
     @model_validator(mode="after")
     def match_payload(self) -> Self:
         expected = {"SET_SPEED": SpeedPayload, "HARD_BRAKE": BrakePayload,
-                    "CLEAR": ClearPayload}.get(self.type, LanePayload)
+                    "CLEAR": ClearPayload, "ADVANCE_TO": AdvancePayload}.get(self.type, LanePayload)
         if not isinstance(self.payload, expected):
             raise ValueError("Payload does not match command")
         return self
@@ -218,6 +505,9 @@ class SessionRequest(Wire):
     startTimeISO: Instant
     speedTarget: Speed
     compare: bool = Field(default=False, exclude_if=lambda v: not v)
+    bundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
+    referenceBundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
+    testId: Id = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class SessionInfo(Wire):
@@ -227,6 +517,9 @@ class SessionInfo(Wire):
     baselineId: Id | None = Field(default=None, exclude_if=lambda v: v is None)
     odScheduleHash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$", exclude_if=lambda v: v is None)
     demandQuality: Quality | None = Field(default=None, exclude_if=lambda v: v is None)
+    bundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
+    referenceBundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
+    referenceSceneVersion: Id = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class CommandAck(Wire):

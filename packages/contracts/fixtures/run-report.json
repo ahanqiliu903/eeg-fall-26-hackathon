@@ -1,0 +1,139 @@
+{
+  "test": {
+    "id": "exit14-morning-example",
+    "version": "1",
+    "sceneId": "turnpike14",
+    "startTimeISO": "2026-12-14T07:30:00-05:00",
+    "seed": 42,
+    "warmupSec": 60,
+    "measureSec": 540,
+    "cutoffSec": 600,
+    "routingPolicy": "fastest",
+    "movementGroups": [
+      {
+        "id": "eastbound",
+        "movements": [
+          {
+            "origin": "i95_nb_outer_in",
+            "destination": "hce_eb_out"
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "arrivals",
+        "movementGroupId": "eastbound",
+        "metric": "completed",
+        "operator": "gte",
+        "required": 20
+      },
+      {
+        "id": "connectivity",
+        "movementGroupId": "eastbound",
+        "metric": "unreachable",
+        "operator": "lte",
+        "required": 0
+      }
+    ]
+  },
+  "bundle": {
+    "bundleId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "designId": "exit14-ramp",
+    "revisionId": "ramp-1",
+    "sceneVersion": "compiled-example",
+    "portalMap": {
+      "hce_eb_out": [
+        "hce_eb_out_0"
+      ]
+    },
+    "roadLaneMap": {
+      "east-ramp": [
+        "east-ramp_0"
+      ]
+    },
+    "splitLineage": {
+      "hce_eb_out": [
+        "hce_eb_out-upstream",
+        "hce_eb_out"
+      ]
+    },
+    "compilerVersion": "1.29.0",
+    "compilerOptions": [
+      "--no-turnarounds"
+    ],
+    "diagnostics": []
+  },
+  "seed": 42,
+  "scheduleHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "status": "complete",
+  "simSec": 600,
+  "totals": {
+    "requested": 30,
+    "due": 30,
+    "unreachable": 0,
+    "waiting": 2,
+    "traveling": 7,
+    "completed": 21,
+    "removed": 0,
+    "admitted": 28
+  },
+  "movements": [
+    {
+      "origin": "i95_nb_outer_in",
+      "destination": "hce_eb_out",
+      "requested": 30,
+      "due": 30,
+      "unreachable": 0,
+      "waiting": 2,
+      "traveling": 7,
+      "completed": 21,
+      "removed": 0,
+      "admitted": 28
+    }
+  ],
+  "alerts": [
+    {
+      "id": "queue-1",
+      "kind": "queue",
+      "laneIds": [
+        "east-ramp_0"
+      ],
+      "movement": {
+        "origin": "i95_nb_outer_in",
+        "destination": "hce_eb_out"
+      },
+      "location": [
+        321,
+        -70,
+        13
+      ],
+      "bundleId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "onsetSec": 180,
+      "clearedSec": 260,
+      "durationSec": 80,
+      "peak": 11,
+      "state": "cleared"
+    }
+  ],
+  "objectiveResults": [
+    {
+      "id": "arrivals",
+      "movementGroupId": "eastbound",
+      "metric": "completed",
+      "operator": "gte",
+      "required": 20,
+      "observed": 21,
+      "state": "met"
+    },
+    {
+      "id": "connectivity",
+      "movementGroupId": "eastbound",
+      "metric": "unreachable",
+      "operator": "lte",
+      "required": 0,
+      "observed": 0,
+      "state": "met"
+    }
+  ]
+}

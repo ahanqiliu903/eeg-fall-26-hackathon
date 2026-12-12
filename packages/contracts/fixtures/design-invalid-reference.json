@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "designId": "exit14-ramp",
+  "revisionId": "ramp-invalid",
+  "parentRevisionId": "base",
+  "baseSceneId": "turnpike14",
+  "baseSceneVersion": "exit14-c6d161d1f280",
+  "edits": [
+    {
+      "type": "addRoad",
+      "roadId": "east-ramp",
+      "shape": "curved",
+      "controlPoints": [
+        [
+          138,
+          -44,
+          11
+        ],
+        [
+          217,
+          -57,
+          14
+        ],
+        [
+          334,
+          -95,
+          13.5
+        ],
+        [
+          403,
+          -166,
+          11.8
+        ]
+      ],
+      "laneCount": 1,
+      "speedLimitMps": 20,
+      "allowedClasses": [
+        "passenger",
+        "truck",
+        "bus"
+      ]
+    },
+    {
+      "type": "attachRoad",
+      "roadId": "east-ramp",
+      "endpoint": "start",
+      "targetRoadId": "n_e",
+      "target": {
+        "kind": "mid",
+        "distanceM": 263
+      },
+      "laneJoins": [
+        {
+          "roadLane": 0,
+          "targetLane": 0
+        }
+      ],
+      "join": "existing"
+    },
+    {
+      "type": "attachRoad",
+      "roadId": "east-ramp",
+      "endpoint": "end",
+      "targetRoadId": "missing-carriageway",
+      "target": {
+        "kind": "mid",
+        "distanceM": 154
+      },
+      "laneJoins": [
+        {
+          "roadLane": 0,
+          "targetLane": 1
+        }
+      ],
+      "join": "own_lane"
+    }
+  ]
+}

@@ -1,18 +1,10 @@
 import { z } from 'zod'
+import { id, ids, instant, nonnegative, point, positive, quality, seed, speed, uint, vehicleClass } from './primitives'
+import { ContentHash, MovementCounts, ObjectiveProgress, TrafficAlert } from './construction'
+export * from './construction'
 
 // Wire v1. Local coordinates are [east, north, elevation] in meters.
 // Yaw is radians counterclockwise from east. Vehicle positions are front centers.
-const id = z.string().min(1).max(128)
-const uint = z.int().nonnegative()
-const seed = uint.max(2147483647)
-const nonnegative = z.number().nonnegative()
-const positive = z.number().positive()
-const instant = z.iso.datetime({ offset: true })
-const vehicleClass = z.enum(['passenger', 'truck', 'bus'])
-const ids = z.array(id).min(1).max(256)
-const point = z.tuple([z.number(), z.number(), z.number()])
-const quality = z.enum(['observed', 'estimated', 'synthetic'])
-const speed = uint.max(120)
 export type VehicleClass = z.infer<typeof vehicleClass>
 export type Point = z.infer<typeof point>
 
@@ -71,6 +63,8 @@ export const SimulationSnapshot = z.strictObject({
   scenarioId: id, simTimeISO: instant, simSec: uint, speedTarget: speed,
   catchingUp: z.boolean(), vehicles: z.array(VehicleState).max(5000),
   laneState: z.array(LaneState).max(50000), metrics: Metrics, events: z.array(SimulationEvent).max(128),
+  movements: z.array(MovementCounts).max(65536).optional(), alerts: z.array(TrafficAlert).max(65536).optional(),
+  objectiveProgress: z.array(ObjectiveProgress).max(128).optional(),
 })
 export type SimulationSnapshot = z.infer<typeof SimulationSnapshot>
 export const ExperimentDefinition = z.strictObject({
@@ -83,6 +77,7 @@ export type ExperimentDefinition = z.infer<typeof ExperimentDefinition>
 const envelope = { commandId: id, scenarioId: id, issuedAt: instant }
 const durationSec = uint.min(1).max(86400)
 export const SimulationCommand = z.discriminatedUnion('type', [
+  z.strictObject({ ...envelope, type: z.literal('ADVANCE_TO'), payload: z.strictObject({ simSec: uint }) }),
   z.strictObject({ ...envelope, type: z.literal('SET_SPEED'), payload: z.strictObject({ speedTarget: speed }) }),
   z.strictObject({ ...envelope, type: z.enum(['LANE_CLOSURE','TRUCK_ROLLOVER','FALLEN_TREE','AIRCRAFT_OBSTRUCTION']),
     payload: z.strictObject({ laneId: id, durationSec }) }),
@@ -98,11 +93,13 @@ export const SceneSummary = z.strictObject({ id, name: id, version: id, quality 
 export type SceneSummary = z.infer<typeof SceneSummary>
 export const SessionRequest = z.strictObject({
   sceneId: id, seed, startTimeISO: instant, speedTarget: speed, compare: z.boolean().optional(),
+  bundleId: ContentHash.optional(), referenceBundleId: ContentHash.optional(), testId: id.optional(),
 })
 export type SessionRequest = z.infer<typeof SessionRequest>
 export const SessionInfo = z.strictObject({
   scenarioId: id, sceneId: id, sceneVersion: id, baselineId: id.optional(),
   odScheduleHash: z.string().regex(/^[a-f0-9]{64}$/).optional(), demandQuality: quality.optional(),
+  bundleId: ContentHash.optional(), referenceBundleId: ContentHash.optional(), referenceSceneVersion: id.optional(),
 })
 export type SessionInfo = z.infer<typeof SessionInfo>
 export const CommandAck = z.strictObject({ commandId: id, appliedAtSimSec: uint })

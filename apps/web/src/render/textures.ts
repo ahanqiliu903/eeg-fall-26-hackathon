@@ -1,0 +1,88 @@
+import { CanvasTexture, SRGBColorSpace } from 'three'
+
+function canvas(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
+  const el = document.createElement('canvas')
+  el.width = w; el.height = h
+  draw(el.getContext('2d')!)
+  const t = new CanvasTexture(el)
+  t.colorSpace = SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+const FONT = 'Overpass, "Highway Gothic", "Arial Narrow", sans-serif'
+let fonts: Promise<unknown> | undefined
+/** Labels are drawn once the UI's road-sign face has loaded, or after a short wait without it. */
+export const signFont = () => fonts ??= Promise.race([
+  document.fonts.load(`700 48px ${FONT}`), new Promise(r => setTimeout(r, 1500)),
+]).catch(() => undefined)
+
+export const glow = () => canvas(64, 64, c => {
+  const g = c.createRadialGradient(32, 32, 0, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(255,255,255,.38)'); g.addColorStop(1, 'rgba(255,255,255,0)')
+  c.fillStyle = g; c.fillRect(0, 0, 64, 64)
+})
+
+/** Headlight throw: bright at the bumper (u = 0), widening and fading ahead. */
+export const beam = () => canvas(128, 64, c => {
+  for (let x = 0; x < 128; x++) {
+    const u = x / 127, w = 8 + 24 * u, g = c.createLinearGradient(0, 32 - w, 0, 32 + w), a = (1 - u) ** 1.6
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)')
+    c.fillStyle = g; c.fillRect(x, 32 - w, 1, w * 2)
+  }
+})
+
+function shieldPath(c: CanvasRenderingContext2D, x: number, y: number, s: number) {
+  c.beginPath()
+  c.moveTo(x + s * .5, y + s * .06)
+  c.bezierCurveTo(x + s * .62, y + s * .13, x + s * .78, y + s * .12, x + s * .87, y + s * .03)
+  c.bezierCurveTo(x + s * 1.08, y + s * .36, x + s * 1.02, y + s * .78, x + s * .5, y + s)
+  c.bezierCurveTo(x - s * .02, y + s * .78, x - s * .08, y + s * .36, x + s * .13, y + s * .03)
+  c.bezierCurveTo(x + s * .22, y + s * .12, x + s * .38, y + s * .13, x + s * .5, y + s * .06)
+  c.closePath()
+}
+
+export interface Label { texture: CanvasTexture; aspect: number }
+/** Green guide-sign label. An interstate number in the name becomes its route shield. */
+export function roadLabel(name: string): Label {
+  const route = /\bI[- ]?(\d{1,3})\b/i.exec(name)
+  const text = (route ? name.replace(route[0], '') : name).replace(/\s*·\s*/g, ' ').trim().replace(/\s+/g, ' ')
+  const probe = document.createElement('canvas').getContext('2d')!
+  probe.font = `700 44px ${FONT}`
+  const tw = Math.ceil(probe.measureText(text).width), sh = route ? 70 : 0
+  const w = 36 + sh + (sh && text ? 14 : 0) + tw, h = 92
+  return { aspect: w / h, texture: canvas(w, h, c => {
+    c.fillStyle = '#0b5a3c'; c.beginPath(); c.roundRect(0, 0, w, h, 14); c.fill()
+    c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.beginPath(); c.roundRect(5, 5, w - 10, h - 10, 10); c.stroke()
+    if (route) {
+      c.save(); shieldPath(c, 18, 11, 70); c.fillStyle = '#fff'; c.fill(); c.clip()
+      shieldPath(c, 21, 14, 64); c.fillStyle = '#1d4f91'; c.fill()
+      c.fillStyle = '#b3282d'; c.fillRect(18, 11, 70, 19); c.fillStyle = '#fff'; c.fillRect(18, 30, 70, 3); c.restore()
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'
+      c.font = `700 ${route[1]!.length > 2 ? 27 : 35}px ${FONT}`; c.fillText(route[1]!, 53, 55)
+    }
+    c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = `700 44px ${FONT}`
+    c.fillText(text, 18 + sh + (sh ? 14 : 0), h / 2 + 4)
+  }) }
+}
+
+/** Orange temporary-traffic diamond with a plain pictogram. */
+export const eventSign = (type: string) => canvas(160, 160, c => {
+  c.translate(80, 80); c.rotate(Math.PI / 4)
+  c.fillStyle = '#ff7a1a'; c.beginPath(); c.roundRect(-52, -52, 104, 104, 11); c.fill()
+  c.strokeStyle = '#171310'; c.lineWidth = 4; c.beginPath(); c.roundRect(-45, -45, 90, 90, 7); c.stroke()
+  c.rotate(-Math.PI / 4); c.fillStyle = '#171310'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round'
+  const line = (...p: number[]) => { c.beginPath(); c.moveTo(p[0]!, p[1]!); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i]!, p[i + 1]!); c.stroke() }
+  if (type === 'TRUCK_ROLLOVER') {
+    c.save(); c.rotate(-.5); c.fillRect(-34, -14, 44, 25); c.fillRect(13, -5, 17, 16)
+    for (const x of [-24, -8, 22]) { c.beginPath(); c.arc(x, 17, 6, 0, 7); c.fill() } c.restore()
+  } else if (type === 'FALLEN_TREE') {
+    c.save(); c.rotate(1.15); c.fillRect(-4, 14, 8, 22)
+    for (const [y, w] of [[-38, 13], [-24, 19], [-8, 25]]) { c.beginPath(); c.moveTo(0, y!); c.lineTo(w!, y! + 24); c.lineTo(-w!, y! + 24); c.fill() }
+    c.restore()
+  } else if (type === 'AIRCRAFT_OBSTRUCTION') {
+    c.save(); c.rotate(.6); c.beginPath(); c.roundRect(-6, -38, 12, 74, 6); c.fill()
+    c.beginPath(); c.moveTo(0, -12); c.lineTo(38, 12); c.lineTo(38, 19); c.lineTo(0, 8); c.lineTo(-38, 19); c.lineTo(-38, 12); c.fill()
+    c.beginPath(); c.moveTo(0, 20); c.lineTo(15, 34); c.lineTo(-15, 34); c.fill(); c.restore()
+  } else if (type === 'HARD_BRAKE') {
+    c.font = `700 62px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', 0, 5)
+  } else { line(-16, 30, -16, -30); line(16, 30, 16, 4, 2, -20) ; line(-2, -8, 2, -21, 14, -15) }
+})

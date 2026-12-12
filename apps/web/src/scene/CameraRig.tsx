@@ -1,0 +1,123 @@
+import { useEffect, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { MapControls } from '@react-three/drei'
+import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
+import type { MapControls as Controls } from 'three-stdlib'
+import { samplePath } from '../render/lanes'
+import { useViewStore } from '../render/view'
+import { reducedMotion, useStage } from './context'
+
+// Both universes follow one pose. Whichever viewport the user last touched writes it.
+const shared = { pos: new Vector3(), target: new Vector3(), owner: null as object | null, set: false }
+
+const HOME = { dist: 900, tilt: 57, yaw: 24 } // degrees; tilt 0 looks straight down
+const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: number) => {
+  const t = tiltDeg * MathUtils.DEG2RAD, y = yawDeg * MathUtils.DEG2RAD
+  return new Vector3(Math.sin(t) * Math.sin(y), Math.cos(t), Math.sin(t) * Math.cos(y)).multiplyScalar(dist).add(target)
+}
+
+export function CameraRig({ host }: { host: HTMLElement | null }) {
+  const { world, motion, live, twin } = useStage()
+  const camera = useThree(s => s.camera) as PerspectiveCamera
+  const controls = useRef<Controls>(null)
+  const me = useRef({}).current
+  const tween = useRef<{ p0: Vector3; t0: Vector3; p1: Vector3; t1: Vector3; at: number; ms: number } | null>(null)
+  const heading = useRef(999)
+
+  const homePose = () => {
+    const target = new Vector3(world.roads.home.x, 0, world.roads.home.z)
+    return { target, pos: spherical(target, HOME.dist * Math.max(1, 1.25 / Math.max(.6, camera.aspect)), HOME.tilt, HOME.yaw) }
+  }
+  useEffect(() => {
+    if (!shared.set || !twin) {
+      const { target, pos } = homePose()
+      shared.pos.copy(pos); shared.target.copy(target); shared.set = true; shared.owner = me
+    }
+    camera.position.copy(shared.pos)
+    controls.current?.target.copy(shared.target)
+    controls.current?.update()
+    // A new scene resets the camera; nothing else should.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [world])
+
+  useEffect(() => {
+    if (host) controls.current?.listenToKeyEvents(host)
+  }, [host])
+
+  const fly = (pos: Vector3, target: Vector3) => {
+    const c = controls.current
+    if (!c) return
+    shared.owner = me
+    tween.current = { p0: camera.position.clone(), t0: c.target.clone(), p1: pos, t1: target, at: performance.now(), ms: reducedMotion() ? 0 : 850 }
+  }
+  useEffect(() => {
+    if (twin) return // the primary viewport carries out requests; the twin follows the shared pose
+    return useViewStore.subscribe((now, before) => {
+      const c = controls.current
+      if (!c || !now.move || now.move === before.move) return
+      const m = now.move, off = camera.position.clone().sub(c.target), dist = off.length()
+      const near = (at: Vector3, d: number) => fly(off.clone().setLength(d).add(at), at)
+      if (m.kind === 'home') { const h = homePose(); fly(h.pos, h.target) }
+      else if (m.kind === 'top') {
+        const level = Math.acos(MathUtils.clamp(off.y / dist, -1, 1)) < .08
+        const yaw = Math.atan2(off.x, off.z) * MathUtils.RAD2DEG
+        fly(spherical(c.target, dist, level ? HOME.tilt : .5, level ? HOME.yaw : yaw * 0), c.target.clone())
+      } else if (m.kind === 'zoom') near(c.target.clone(), MathUtils.clamp(dist * m.factor, c.minDistance, c.maxDistance))
+      else if (m.kind === 'lane') {
+        const p = world.index.byId.get(m.laneId)
+        if (p) { const s = samplePath(p, p.length / 2); near(new Vector3(s.x, s.y, s.z), Math.min(dist, 260)) }
+      } else {
+        const t = motion.tracks.get(m.vehicleId)
+        if (t) near(new Vector3(t.pos.x, t.pos.y, t.pos.z), Math.min(dist, 130))
+      }
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [world, twin])
+
+  const step = useRef(new Vector3()).current
+  useFrame(({ scene }, dt) => {
+    const c = controls.current
+    if (!c) return
+    const t = tween.current
+    if (t) {
+      const u = t.ms ? Math.min(1, (performance.now() - t.at) / t.ms) : 1, k = 1 - (1 - u) ** 4
+      camera.position.lerpVectors(t.p0, t.p1, k); c.target.lerpVectors(t.t0, t.t1, k)
+      if (u >= 1) tween.current = null
+    } else if (shared.owner !== me) {
+      camera.position.copy(shared.pos); c.target.copy(shared.target)
+    }
+    const view = useViewStore.getState()
+    if (!twin && view.tracking && live.selectedVehicleId) {
+      const car = motion.tracks.get(live.selectedVehicleId)
+      if (car && !car.leaving) {
+        // Follow by shifting camera and target together, which leaves zoom and orbit to the user.
+        step.set(car.pos.x, car.pos.y, car.pos.z).sub(c.target).multiplyScalar(1 - Math.exp(-dt * 9))
+        c.target.add(step); camera.position.add(step)
+        shared.owner = me
+      } else view.setTracking(false)
+    }
+    c.target.x = MathUtils.clamp(c.target.x, world.index.min[0], world.index.max[0])
+    c.target.z = MathUtils.clamp(c.target.z, world.index.min[1], world.index.max[1])
+    c.update()
+    if (shared.owner === me) { shared.pos.copy(camera.position); shared.target.copy(c.target) }
+    // Depth precision follows zoom, so painted lines do not flicker from far away.
+    const dist = camera.position.distanceTo(c.target), near = Math.max(.6, dist * .06)
+    if (Math.abs(near - camera.near) > near * .1) { camera.near = near; camera.far = 9000 + dist * 4; camera.updateProjectionMatrix() }
+    if (scene.fog && 'near' in scene.fog) { scene.fog.near = 2300 + dist * 1.6; scene.fog.far = 5200 + dist * 2.6 }
+    if (!twin) {
+      const deg = (Math.atan2(c.target.x - camera.position.x, camera.position.z - c.target.z) * MathUtils.RAD2DEG + 360) % 360
+      if (Math.abs(deg - heading.current) > .5) { heading.current = deg; useViewStore.setState({ headingDeg: Math.round(deg) }) }
+    }
+  }, -2)
+
+  return <MapControls ref={controls} makeDefault enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9}
+    minDistance={22} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD} keyPanSpeed={28}
+    onStart={() => { shared.owner = me; tween.current = null; if (useViewStore.getState().tracking) pan.armed = true }}
+    onChange={() => {}} />
+}
+const pan = { armed: false }
+/** A drag that pans (not an orbit or zoom) releases the followed vehicle. */
+export function releaseOnPan(button: number, shift: boolean) {
+  if (pan.armed && button === 0 && !shift) useViewStore.getState().setTracking(false)
+  pan.armed = false
+}

@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import { ChartNoAxesColumn, Columns2, Layers, LogOut, Pause } from 'lucide-react'
+import { useSimulationStore } from '../simulation'
+import { useViewStore } from '../render/view'
+import { dropMouseFocus, exitSession, setSpeed, toggleCompare, useControl, type Speed } from './control'
+import { formatDate, formatTime, roadIndex } from './format'
+import { InterstateShield } from './Shield'
+
+const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
+  { value: 1, label: '1×', meaning: 'Real time' },
+  { value: 60, label: '60×', meaning: '1 simulated hour per real minute' },
+  { value: 120, label: '120×', meaning: '2 simulated hours per real minute' },
+]
+
+function RoadFinder() {
+  const scene = useSimulationStore(s => s.scene)
+  const selectLane = useSimulationStore(s => s.selectLane)
+  const go = useViewStore(s => s.go)
+  const [cache, setCache] = useState<{ scene: typeof scene; roads: ReturnType<typeof roadIndex> }>({ scene: null, roads: [] })
+  if (scene && cache.scene !== scene) setCache({ scene, roads: roadIndex(scene) })
+  return <select className="finder" aria-label="Go to road" value="" disabled={!scene} onChange={e => {
+    selectLane(e.target.value)
+    go({ kind: 'lane', laneId: e.target.value })
+    dropMouseFocus(e.target)
+  }}>
+    <option value="" disabled>Go to road</option>
+    {cache.roads.map(r => <option key={r.name} value={r.laneId}>{r.name}</option>)}
+  </select>
+}
+
+export function TopBar() {
+  const simTime = useSimulationStore(s => s.snapshot?.simTimeISO)
+  const confirmed = useSimulationStore(s => s.snapshot?.speedTarget)
+  const connected = useSimulationStore(s => s.status === 'connected')
+  const xray = useSimulationStore(s => s.xray)
+  const setXray = useSimulationStore(s => s.setXray)
+  const sceneId = useSimulationStore(s => s.session?.sceneId)
+  const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
+  const { pendingSpeed, compare, metricsOpen } = useControl()
+  const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? 'Waiting for clock'
+  const speedClass = (value: Speed) => pendingSpeed === value && confirmed !== value ? 'pending' : undefined
+
+  return <header className="topbar">
+    <div className="sign place">
+      {sceneId === 'turnpike14'
+        ? <><InterstateShield route="95" size={30} /><div className="place-name"><strong>Exit 14</strong><span>Newark Airport</span></div></>
+        : <div className="place-name"><strong>{name ?? 'Loading'}</strong></div>}
+      <RoadFinder />
+    </div>
+
+    <div className="sign clock">
+      <time dateTime={simTime}>
+        <span className="clock-date">{simTime ? formatDate(simTime) : 'Simulated date'}</span>
+        <strong>{simTime ? formatTime(simTime) : '--:--'}</strong>
+      </time>
+      <div className="speed">
+        <div className="segmented" role="group" aria-label="Simulation speed">
+          <button type="button" aria-label="Pause" title="Pause or resume (Space)" aria-pressed={confirmed === 0} disabled={!connected}
+            className={speedClass(0)} onClick={() => void setSpeed(0)}><Pause aria-hidden="true" /></button>
+          {SPEEDS.map(s => <button key={s.value} type="button" title={`${s.meaning} (+ and − change speed)`} aria-label={`${s.label}, ${s.meaning}`}
+            aria-pressed={confirmed === s.value} disabled={!connected} className={speedClass(s.value)}
+            onClick={() => void setSpeed(s.value)}>{s.label}</button>)}
+        </div>
+        <span className="speed-meaning">{meaning}</span>
+      </div>
+    </div>
+
+    <div className="sign tools" role="group" aria-label="View">
+      <button type="button" aria-pressed={xray} title="Color lanes by speed (X)" onClick={() => setXray(!xray)}><Layers aria-hidden="true" /><span>X-Ray</span></button>
+      <button type="button" aria-pressed={compare === 'on'} aria-expanded={compare === 'confirm'} disabled={!connected && compare !== 'on'}
+        title="Parallel Universes (C)" onClick={toggleCompare}><Columns2 aria-hidden="true" /><span>Compare</span></button>
+      <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen })}>
+        <ChartNoAxesColumn aria-hidden="true" /><span>Metrics</span></button>
+      <button type="button" aria-label="Exit to road select" title="Exit to road select" onClick={exitSession}><LogOut aria-hidden="true" /></button>
+    </div>
+  </header>
+}

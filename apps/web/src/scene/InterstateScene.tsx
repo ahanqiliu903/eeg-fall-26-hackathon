@@ -1,0 +1,69 @@
+import { useLayoutEffect, useMemo, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { PerformanceMonitor } from '@react-three/drei'
+import { ACESFilmicToneMapping, PCFShadowMap } from 'three'
+import type { SceneProps } from '../simulation'
+import { worldOf } from '../render/build'
+import { newDaylight } from '../render/daylight'
+import { newEnv } from '../render/material'
+import { Motion } from '../render/motion'
+import { CameraRig } from './CameraRig'
+import { StageContext, type Stage } from './context'
+import { Environment } from './Environment'
+import { Incidents } from './Incidents'
+import { Labels } from './Labels'
+import { LaneOverlay } from './Overlay'
+import { Picker } from './Picker'
+import { Vehicles } from './Vehicles'
+
+/** `twin` marks the read-only baseline viewport in Parallel Universes; cameras stay linked. */
+export type InterstateSceneProps = SceneProps & { twin?: boolean }
+const NO_EVENTS: never[] = []
+
+export default function InterstateScene({
+  scene, snapshot, selectedLaneId, selectedVehicleId, xray, onLaneClick, onVehicleClick, twin = false,
+}: InterstateSceneProps) {
+  const [host, setHost] = useState<HTMLDivElement | null>(null)
+  const [dpr, setDpr] = useState(() => Math.min(devicePixelRatio, twin ? 1.25 : 1.75))
+  const stage = useMemo<Stage>(() => {
+    const world = worldOf(scene)
+    return {
+      world, motion: new Motion(world.index), env: newEnv(), light: newDaylight(), twin,
+      live: { snapshot: null, selectedLaneId: null, selectedVehicleId: null, hoverLaneId: null, xray: false },
+    }
+  }, [scene, twin])
+  useLayoutEffect(() => {
+    Object.assign(stage.live, { snapshot, selectedLaneId, selectedVehicleId, xray })
+    if (snapshot) stage.motion.ingest(snapshot, performance.now())
+  }, [stage, snapshot, selectedLaneId, selectedVehicleId, xray])
+
+  return <div ref={setHost} tabIndex={0} role="application" style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
+    aria-label={`${twin ? 'Baseline' : 'Traffic'} map. Arrow keys pan.`}>
+    <Canvas shadows={{ type: PCFShadowMap }} dpr={dpr} camera={{ fov: 34, near: 20, far: 12000, position: [300, 800, 900] }}
+      gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.12 }}>
+      <PerformanceMonitor onDecline={() => setDpr(d => Math.max(1, d - .25))} />
+      <StageContext.Provider value={stage}>
+        <Sight stage={stage} />
+        <CameraRig host={host} />
+        <Environment />
+        <LaneOverlay />
+        <Vehicles />
+        <Incidents events={snapshot?.events ?? NO_EVENTS} />
+        <Labels scene={scene} />
+        <Picker onLaneClick={onLaneClick} onVehicleClick={onVehicleClick} />
+      </StageContext.Provider>
+    </Canvas>
+  </div>
+}
+
+/** Development probe for the render benchmark: window.__interstate. */
+function Sight({ stage }: { stage: Stage }) {
+  useFrame(({ gl, camera, size }) => {
+    if (!import.meta.env.DEV || stage.twin) return
+    const w = window as unknown as { __interstate?: { frames: number } }
+    w.__interstate = Object.assign(w.__interstate ?? { frames: 0 }, {
+      frames: (w.__interstate?.frames ?? 0) + 1, calls: gl.info.render.calls, triangles: gl.info.render.triangles, vehicles: stage.motion.tracks.size, stage, camera, size,
+    })
+  })
+  return null
+}

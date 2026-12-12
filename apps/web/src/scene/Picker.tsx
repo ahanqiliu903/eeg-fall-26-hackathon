@@ -1,0 +1,72 @@
+import { useEffect } from 'react'
+import { useThree } from '@react-three/fiber'
+import { Raycaster, Vector2, Vector3, Mesh } from 'three'
+import { releaseOnPan } from './CameraRig'
+import { useStage } from './context'
+
+const VEHICLE_PX = 13
+
+/** Click and hover handling. Cars win over the lane beneath them, with a forgiving hit area. */
+export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string): void; onVehicleClick(id: string): void }) {
+  const { world, motion, live, twin } = useStage()
+  const gl = useThree(s => s.gl), camera = useThree(s => s.camera)
+  useEffect(() => {
+    const el = gl.domElement, ray = new Raycaster(), v = new Vector3(), road = new Mesh(world.roads.asphalt)
+    ;(road.material as { side?: number }).side = 2
+    let down: { x: number; y: number; moved: boolean; button: number } | null = null, queued = 0
+    const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height } }
+    const laneAt = (p: ReturnType<typeof at>) => {
+      ray.setFromCamera(new Vector2(p.x / p.w * 2 - 1, 1 - p.y / p.h * 2), camera)
+      const hit = ray.intersectObject(road)[0]
+      if (!hit?.face) return null
+      return world.index.list[Math.round(world.roads.asphalt.attributes.aLane!.getX(hit.face.a))]?.id ?? null
+    }
+    const vehicleAt = (p: ReturnType<typeof at>) => {
+      let best: string | null = null, d = VEHICLE_PX
+      for (const t of motion.tracks.values()) {
+        if (t.leaving) continue
+        v.set((t.pos.x + t.rear.x) / 2, t.pos.y + 1, (t.pos.z + t.rear.z) / 2).project(camera)
+        if (v.z > 1) continue
+        const q = Math.hypot((v.x + 1) / 2 * p.w - p.x, (1 - v.y) / 2 * p.h - p.y)
+        if (q < d) { d = q; best = t.id }
+      }
+      return best
+    }
+    const onDown = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY, moved: false, button: e.button } }
+    const onMove = (e: PointerEvent) => {
+      if (down) {
+        if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) {
+          down.moved = true; live.hoverLaneId = null; el.style.cursor = 'grabbing'
+          releaseOnPan(down.button, e.shiftKey || e.ctrlKey || e.metaKey)
+        }
+        return
+      }
+      if (queued || e.pointerType === 'touch') return
+      queued = requestAnimationFrame(() => {
+        queued = 0
+        const p = at(e), car = twin ? null : vehicleAt(p)
+        live.hoverLaneId = car ? null : laneAt(p)
+        el.style.cursor = car || live.hoverLaneId ? 'pointer' : 'grab'
+      })
+    }
+    const onUp = (e: PointerEvent) => {
+      const click = down && !down.moved && down.button === 0
+      down = null; el.style.cursor = 'grab'
+      if (!click) return
+      const p = at(e), car = twin ? null : vehicleAt(p)
+      if (car) return onVehicleClick(car)
+      const lane = laneAt(p)
+      if (lane) onLaneClick(lane)
+    }
+    const onLeave = () => { live.hoverLaneId = null }
+    el.style.cursor = 'grab'
+    el.addEventListener('pointerdown', onDown); el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointerup', onUp); el.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(queued)
+      el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerup', onUp); el.removeEventListener('pointerleave', onLeave)
+    }
+  }, [gl, camera, world, motion, live, twin, onLaneClick, onVehicleClick])
+  return null
+}

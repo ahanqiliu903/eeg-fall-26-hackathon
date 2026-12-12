@@ -1,0 +1,50 @@
+{
+  "toll": {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2019 Tue–Thu average, 07:00 and 17:00",
+    "location": "I-78 NB-HCE 14–14A",
+    "quality": "observed",
+    "assumptions": ["NJTA Table 7-4. Historical toll OD aggregates, not direct observations of vehicles on the cropped edges. Comparison only."]
+  },
+  "stations": {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "June, July and September 2021",
+    "location": "Interchange 14 ramps and I-78 approaches",
+    "quality": "observed",
+    "assumptions": ["NJTA Table 4-3 lists sites by roadway and ramp rather than sensor ID. Seven days per directional survey. Individual dates and hourly class breakdowns unavailable here."]
+  },
+  "balanced": {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2021 weekday peaks",
+    "location": "I-78 NB-HCE 14–14A",
+    "quality": "estimated",
+    "assumptions": ["Table 7-4, balanced field network. Applied balanced/base ratios to associated ramp movements by peak and direction. No inference of I-95 through volumes."]
+  },
+  "base": {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-impact-statement-14-to-14a/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2021 adjusted weekday peaks",
+    "location": "I-78 NB-HCE 14–14A",
+    "quality": "estimated",
+    "assumptions": ["EIS 3.7-8. Appendix B describes adjustment of balanced volumes for pandemic and season. These values are not raw counter readings."]
+  },
+  "peak_flows": {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "2021 base year, reported 2025",
+    "location": "Interchange 14",
+    "quality": "estimated",
+    "assumptions": ["See sources.csv IDs hours, fleet, merge and west. OD allocation within aggregate movements and class reassignment for inner carriageways are estimates. See calibration_report.md for arithmetic and limitations.", "Portal references from data/roads. © OpenStreetMap contributors https://www.openstreetmap.org/copyright ODbL 1.0. See ../provenance/road_sources.json."]
+  },
+  "synthetic": {
+    "sourceUrl": null,
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "Scenario assumptions",
+    "location": "Exit 14 model",
+    "quality": "synthetic",
+    "assumptions": ["I-95 through rates and outer fleet mix, off-peak factors, weekend curve, hour blending, within-hour spacing and random draws are illustrative. No holiday or weather model."]
+  }
+}

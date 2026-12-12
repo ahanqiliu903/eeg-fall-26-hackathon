@@ -1,0 +1,13 @@
+source_id,year,direction,hour_local,veh_per_hour,quality
+toll,2019,EB,7,3761,observed
+toll,2019,EB,17,3480,observed
+toll,2019,WB,7,2917,observed
+toll,2019,WB,17,3062,observed
+balanced,2021,EB,7,3238,estimated
+balanced,2021,EB,17,3211,estimated
+balanced,2021,WB,7,2600,estimated
+balanced,2021,WB,17,2975,estimated
+base,2021,EB,7,4533,estimated
+base,2021,EB,17,3852,estimated
+base,2021,WB,7,3640,estimated
+base,2021,WB,17,3569,estimated

@@ -223,12 +223,16 @@ class SessionRequest(Wire):
     seed: Seed
     startTimeISO: Instant
     speedTarget: Speed
+    compare: bool = Field(default=False, exclude_if=lambda v: not v)
 
 
 class SessionInfo(Wire):
     scenarioId: Id
     sceneId: Id
     sceneVersion: Id
+    baselineId: Id | None = Field(default=None, exclude_if=lambda v: v is None)
+    odScheduleHash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$", exclude_if=lambda v: v is None)
+    demandQuality: Quality | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class CommandAck(Wire):
@@ -237,6 +241,7 @@ class CommandAck(Wire):
 
 
 class TripRelease(Wire):
+    model_config = ConfigDict(frozen=True)
     id: Id
     departSec: UInt
     vehicleClass: VehicleClass = Field(alias="class")

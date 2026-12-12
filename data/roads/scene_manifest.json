@@ -1,0 +1,41 @@
+{
+  "sceneId": "turnpike14",
+  "version": "exit14-c6d161d1f280",
+  "boundsWgs84WestSouthEastNorth": [
+    -74.17129996770637,
+    40.68967765244731,
+    -74.13040303629543,
+    40.715506548667825
+  ],
+  "sourceQueryBounds": {
+    "minlat": 40.692,
+    "minlon": -74.165,
+    "maxlat": 40.719,
+    "maxlon": -74.135
+  },
+  "originLatLon": [
+    40.706,
+    -74.151
+  ],
+  "metersPerUnit": 1,
+  "sourceCrs": "EPSG:4326",
+  "projectedCrs": "EPSG:32618",
+  "originEastingNorthingM": [
+    571718.9263182775,
+    4506467.662456499
+  ],
+  "sumoNetOffsetM": [
+    0,
+    0
+  ],
+  "transform": "Project longitude, latitude to UTM 18N and subtract originEastingNorthingM. SUMO and scene XY are identical. Z is estimated elevation relative to ground.",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "provenance": "../provenance/road_sources.json",
+  "sha256": {
+    "turnpike14.net.xml": "cb4b25e898df3ec4126753100f7c81da5b2b0ee0621eac65886090ad7e9f84e9",
+    "road_scene.json": "ebca06a914e9130aeb879cc245cb6639435b35dcd23838f9fa103db1977eeff0",
+    "lane_mapping.json": "912b9f31132804f188692ef78bdda39c82e85cc0b741e3eb70b992887012a7f6",
+    "source/exit14.osm.json": "9af122e1341702cd22887799fb749122fc782a2ae738170db6855d40c5879b39"
+  }
+}

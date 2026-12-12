@@ -1,0 +1,38 @@
+[
+  {
+    "sourceUrl": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-74.165,40.692,-74.135,40.719",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "OSM v0.6 extract, latest included way edit 2026-12-07",
+    "location": "Newark, New Jersey, I-95 Exit 14, I-78, NB-HCE and EWR",
+    "quality": "estimated",
+    "assumptions": [
+      "© OpenStreetMap contributors. ODbL 1.0. https://www.openstreetmap.org/copyright",
+      "100 source ways retained with ordered nodes, tags, version and timestamp. Complete ways extend beyond request bounds. Names, tags and centerlines may lag construction.",
+      "ASSUMPTION: Northern boundary precedes the spur split. Separate exit/entrance collectors remain disconnected from through carriageways inside the crop. No access to US 1&9 beyond the portals.",
+      "ASSUMPTION: Inner approaches and dedicated links allow passenger vehicles only. Outer lanes also admit trucks and buses. HOV rules omitted. Short lane additions, tapers and ambiguous tags are aggregated by movement.",
+      "ASSUMPTION: 3.5 m lanes, representative speeds per edge, smoothed ramp gores, explicit lane connections and zipper merges. Elevations are synthetic, inferred from crossings and bridge tags. The vertical ordering among stacked ramps is approximate."
+    ]
+  },
+  {
+    "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "NJTA Appendix B, existing conditions, sections 3.2.1 and 3.2.2, figures 3-1 and 3-2, pp. 15–18",
+    "location": "Exit 14 toll plaza and approaches",
+    "quality": "estimated",
+    "assumptions": [
+      "Eastbound feeders use three express, two US 1&9 and Port Street, three local lanes. TH, TN and TS use two, two and one lanes respectively.",
+      "Westbound LTA, LTW and XTW departure edges have one, three and two lanes respectively. Short downstream tapers and plaza weaving are generalized.",
+      "ASSUMPTION: Five effective through lanes per modeled plaza section aggregate payment lanes. No individual booths, payment delay or proposed future widening. Express movements from HXT use the express branch and local movements use HLT."
+    ]
+  },
+  {
+    "sourceUrl": null,
+    "dateRetrieved": "2026-12-12",
+    "sourcePeriod": "Illustrative scenery",
+    "location": "EWR, Port Newark, rail and Newark Bay",
+    "quality": "synthetic",
+    "assumptions": [
+      "Airport runway axes come from OSM. Other scenery uses procedural placement, including simplified shoreline, terminals, surrounding development and cargo. No scenic feature is routable."
+    ]
+  }
+]

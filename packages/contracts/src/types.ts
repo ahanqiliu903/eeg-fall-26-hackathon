@@ -97,10 +97,13 @@ export type CommandInput = Input<SimulationCommand>
 export const SceneSummary = z.strictObject({ id, name: id, version: id, quality })
 export type SceneSummary = z.infer<typeof SceneSummary>
 export const SessionRequest = z.strictObject({
-  sceneId: id, seed, startTimeISO: instant, speedTarget: speed,
+  sceneId: id, seed, startTimeISO: instant, speedTarget: speed, compare: z.boolean().optional(),
 })
 export type SessionRequest = z.infer<typeof SessionRequest>
-export const SessionInfo = z.strictObject({ scenarioId: id, sceneId: id, sceneVersion: id })
+export const SessionInfo = z.strictObject({
+  scenarioId: id, sceneId: id, sceneVersion: id, baselineId: id.optional(),
+  odScheduleHash: z.string().regex(/^[a-f0-9]{64}$/).optional(), demandQuality: quality.optional(),
+})
 export type SessionInfo = z.infer<typeof SessionInfo>
 export const CommandAck = z.strictObject({ commandId: id, appliedAtSimSec: uint })
 export type CommandAck = z.infer<typeof CommandAck>

@@ -21,7 +21,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   vi.stubGlobal('WebSocket', TestSocket)
   vi.stubGlobal('fetch', http)
-  http.mockReset().mockResolvedValueOnce(Response.json(scene)).mockResolvedValueOnce(Response.json(session.info))
+  http.mockReset().mockResolvedValue(new Response()).mockResolvedValueOnce(Response.json(scene)).mockResolvedValueOnce(Response.json(session.info))
 })
 
 afterEach(() => {
@@ -85,4 +85,6 @@ it('reconnects on silence and ignores old sockets after disconnect', async () =>
   socket.emit(frames[1])
   expect(state().snapshot).toBeNull()
   expect(vi.getTimerCount()).toBe(0)
+  expect(http).toHaveBeenCalledWith(expect.stringMatching(/sessions\/test-only$/),
+    expect.objectContaining({method:'DELETE'}))
 })

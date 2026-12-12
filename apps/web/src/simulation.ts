@@ -65,6 +65,14 @@ export const useSimulationStore = create<SimulationState>((set, get) => {
   let watchdog: ReturnType<typeof setTimeout> | undefined
   let lanes = new Set<string>()
 
+  function release(session: SessionInfo) {
+    // The server also expires abandoned sessions if the browser disappears.
+    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(session.scenarioId)) return
+    void fetch(base + '/api/sessions/' + pathId(session.scenarioId), {
+      method: 'DELETE', credentials: 'omit', keepalive: true,
+    }).catch(() => {})
+  }
+
   function disconnect() {
     generation++
     clearTimeout(retry)
@@ -72,6 +80,8 @@ export const useSimulationStore = create<SimulationState>((set, get) => {
     const old = socket
     socket = undefined
     old?.close()
+    const previous = get().session
+    if (previous) release(previous)
     lanes.clear()
     set({ ...blank, status: 'idle' })
   }
@@ -147,8 +157,11 @@ export const useSimulationStore = create<SimulationState>((set, get) => {
         const scene = await request('/api/scenes/' + pathId(body.sceneId), RoadScene)
         if (token !== generation) return
         const session = await request('/api/sessions', SessionInfo, body)
-        if (token !== generation) return
-        if (scene.version !== session.sceneVersion || body.sceneId !== session.sceneId) throw new Error()
+        if (token !== generation) return release(session)
+        if (scene.version !== session.sceneVersion || body.sceneId !== session.sceneId) {
+          release(session)
+          throw new Error()
+        }
         lanes = new Set(scene.lanes.map(l => l.id))
         set({ scene, session, status: 'connecting' })
         connect(session)

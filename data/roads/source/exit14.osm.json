@@ -1,0 +1,10568 @@
+{
+ "bounds": {
+  "minlat": 40.692,
+  "minlon": -74.165,
+  "maxlat": 40.719,
+  "maxlon": -74.135
+ },
+ "copyright": "OpenStreetMap and contributors",
+ "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "http://www.openstreetmap.org/copyright",
+ "ways": [
+  {
+   "id": 5789285,
+   "nodes": [
+    5028921963,
+    45451609,
+    45451005,
+    3961798055,
+    45450788,
+    45447048,
+    45447232,
+    3656165910,
+    46593106,
+    3739340167,
+    45450410,
+    4698658798,
+    45439010,
+    5028921958
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "2138",
+    "ref": "04R/22L",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 16,
+   "timestamp": "2026-02-19T15:50:02Z"
+  },
+  {
+   "id": 5789289,
+   "nodes": [
+    5028921962,
+    4698676177,
+    14077099775,
+    45434400,
+    14077099777,
+    4698512776,
+    4698669324,
+    14077125446,
+    45438406,
+    45438031,
+    45438434,
+    4698676184,
+    45436169,
+    4698676178,
+    45436095,
+    45429344,
+    4698676500,
+    4698676511,
+    45428348,
+    4698676490,
+    45426487,
+    45424849,
+    5028921955
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "1982",
+    "ref": "11/29",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 15,
+   "timestamp": "2026-08-06T15:31:19Z"
+  },
+  {
+   "id": 5825012,
+   "nodes": [
+    5028921956,
+    12754254320,
+    3739340154,
+    45450405,
+    46592159,
+    45447541,
+    46591505,
+    4697130799,
+    12754254342,
+    4697130793,
+    46591045,
+    12754254343,
+    45445636,
+    45442539,
+    45450829,
+    5028921965
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "2140",
+    "ref": "04L/22R",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 19,
+   "timestamp": "2026-02-19T15:50:02Z"
+  },
+  {
+   "id": 11617681,
+   "nodes": [
+    298249291,
+    3248152795,
+    9198711852,
+    9198711853,
+    103703161,
+    9198711854,
+    9198711856,
+    206582981
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 31,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 11675243,
+   "nodes": [
+    703581472,
+    12032300194,
+    13783968827,
+    12073793466,
+    13783968828,
+    9198708853,
+    13783968829,
+    1032800853,
+    13783968830,
+    254150336,
+    13783968831,
+    13783968832,
+    1032800856,
+    13783968833,
+    9198708854,
+    13783968834,
+    13783968835,
+    1032799533,
+    13783968836,
+    13783968837,
+    254150337,
+    13783968838,
+    9198708855
+   ],
+   "tags": {
+    "destination": "Trenton",
+    "destination:ref": "I 95 South;NJTP South",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxheight:signed": "no",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 37,
+   "timestamp": "2026-05-01T18:31:05Z"
+  },
+  {
+   "id": 19810975,
+   "nodes": [
+    206582981,
+    9198711877,
+    9198711875,
+    9198711873,
+    9198711871,
+    9198711869,
+    9198711859,
+    9198711862,
+    9198711864,
+    9198711866,
+    9198711868,
+    9198711858,
+    206585788
+   ],
+   "tags": {
+    "bridge": "yes",
+    "bridge:name": "Newark Bay Bridge",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 25,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 26831894,
+   "nodes": [
+    294592023,
+    294592025,
+    9198711855,
+    254149867,
+    9198711851,
+    9198711850,
+    298250857
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 25,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 27035192,
+   "nodes": [
+    7138430993,
+    13784024314,
+    4349338118,
+    4349338132,
+    4349338133,
+    103703143,
+    4349366298,
+    4349366290,
+    4349366307,
+    4349366308,
+    4349366300,
+    103703138,
+    4349366322,
+    4349366323,
+    4349366334,
+    4349366293,
+    103703136,
+    4349366305,
+    4349366306,
+    4349366309,
+    4349366317,
+    103703134,
+    4349366310,
+    4349366321,
+    4349366304,
+    4349366338,
+    103703132,
+    4349366315,
+    296350377,
+    4349366313,
+    4349366325,
+    103703130,
+    4349366312,
+    4349366302,
+    4349366329,
+    4349366335,
+    4349366333,
+    4349366318,
+    4349366324,
+    295526862
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "destination": "Clinton;Express",
+    "destination:ref": "I 78 West",
+    "destination:ref:to": "GSP",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed": "65 mph",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78 EXPR",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 38,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 27258025,
+   "nodes": [
+    206584347,
+    9198711857,
+    9198711867,
+    9198711865,
+    9198711863,
+    9198711861,
+    9198711860,
+    9198711870,
+    9198711872,
+    9198711874,
+    9198711876,
+    9198711878,
+    294592023
+   ],
+   "tags": {
+    "bridge": "yes",
+    "bridge:name": "Newark Bay Bridge",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 20,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 39250298,
+   "nodes": [
+    103673129,
+    4346646891,
+    4346646900,
+    295526851,
+    703581498,
+    4349339791,
+    4349339793,
+    4349339794,
+    703581455,
+    4349339792,
+    13784024307,
+    254150991
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "oneway": "yes",
+    "tiger:cfcc": "A63",
+    "tiger:county": "Essex, NJ",
+    "toll": "yes"
+   },
+   "version": 19,
+   "timestamp": "2026-05-01T03:30:13Z"
+  },
+  {
+   "id": 39257217,
+   "nodes": [
+    254148532,
+    13782982524,
+    13782982525,
+    13782982526,
+    13782982527,
+    1038155682,
+    13782982528,
+    13782982529,
+    254148531,
+    13782982531,
+    13782982532,
+    13782982533,
+    254148529,
+    13782982534,
+    13782982535,
+    254148528,
+    13782982536,
+    13782982537,
+    1038155628,
+    13782982538,
+    13782982539,
+    13782982540,
+    1038155629,
+    13782982541,
+    13782982542,
+    13782982543,
+    1038155630,
+    13782982544,
+    13782982545,
+    254148527,
+    13782982546,
+    13782982547,
+    13782982548,
+    1038155631,
+    13782982549,
+    13782982550,
+    1038155632,
+    13782982715,
+    13782982551,
+    13782982552,
+    13782982553,
+    254148526
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 13,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 39257218,
+   "nodes": [
+    254158374,
+    13785866578,
+    13785866577,
+    13785866576,
+    1038156094,
+    13785866575,
+    13785866574,
+    1038156095,
+    13785866573,
+    13785866572,
+    254158375,
+    13785866571,
+    13785866570,
+    1038156096,
+    13785866569,
+    13785866568,
+    254158376,
+    13785866567,
+    13785866566,
+    13785866565,
+    254158377,
+    13785866564,
+    13785866563,
+    1038156097,
+    13785866562,
+    13785866560,
+    13785866559,
+    254158378,
+    13785866558,
+    13785866557,
+    254158379,
+    13785866556,
+    13785866555,
+    254158380,
+    13785866554,
+    13785866553,
+    1038156148,
+    13785866552,
+    470341797
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 20,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 39257219,
+   "nodes": [
+    462725671,
+    10141168979,
+    1038156225,
+    462725673,
+    10141168982,
+    462725675,
+    462725677,
+    10141168981,
+    462725678,
+    10141168983,
+    13785866551,
+    1038156382,
+    13785866550,
+    462725682,
+    13785866549,
+    10141168984,
+    462725684,
+    1038156791,
+    10141168980,
+    1038156792,
+    10141168978,
+    1038156793,
+    462725686
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 22,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 39257221,
+   "nodes": [
+    470341794,
+    13785799810,
+    13785799809,
+    1050797828,
+    13785799808,
+    13785799807,
+    1050797833,
+    13785799806,
+    13785799805,
+    13785799804,
+    13785799803,
+    12378165603,
+    295512770
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right|slight_right"
+   },
+   "version": 23,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 39257222,
+   "nodes": [
+    470341796,
+    13783970041,
+    13783970042,
+    13783970043,
+    1050798957,
+    13783970038,
+    13783970044,
+    13783970045,
+    1050798959,
+    13783970046,
+    13783970047,
+    462725702,
+    13783970048,
+    13783970049,
+    13783970050,
+    1050798964,
+    13783970051,
+    13783970052,
+    13783970053,
+    1050798967,
+    13783970054,
+    13783970055,
+    13783970056,
+    462725703
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 8,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 39257223,
+   "nodes": [
+    254148524,
+    1032793022,
+    13782982566,
+    9198712011,
+    13782982598,
+    254148523,
+    4349343617,
+    9198712012,
+    254148522,
+    1038173068,
+    4349343609,
+    13782982599,
+    4349343612,
+    703581466,
+    703581468,
+    9198712016,
+    9198712013,
+    7024813611,
+    9198712015,
+    9198712014,
+    7024813612,
+    13784024319,
+    4349353295
+   ],
+   "tags": {
+    "destination": "Newark Airport",
+    "destination:ref": "I 78 West;US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref": "14",
+    "lanes": "2",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 25,
+   "timestamp": "2026-05-01T03:30:13Z"
+  },
+  {
+   "id": 39257224,
+   "nodes": [
+    470341797,
+    9198711992,
+    254158381,
+    1032792943,
+    9198711993,
+    9198711994,
+    254158382,
+    1032792944,
+    9198711995,
+    254158383,
+    9198711996,
+    254158384,
+    9198711997,
+    9198711998,
+    254158386,
+    9198711999,
+    1032774974,
+    1032775232,
+    9198712000,
+    254158387,
+    9198712001,
+    254158388,
+    1032775383,
+    254158390
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 37,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 39257225,
+   "nodes": [
+    462725686,
+    1032793688,
+    9198711991,
+    1032793689,
+    462725687,
+    9198711990,
+    1032793450,
+    462725689,
+    9198711989,
+    462725691,
+    9198711988,
+    9198711987,
+    9198711984,
+    9198711986,
+    9198711985,
+    1032774583,
+    9198711983,
+    1032774584,
+    9198711982,
+    9198711981,
+    1032774585,
+    1032774586,
+    462725693,
+    1032775450,
+    9198711977,
+    9198711978,
+    9198711979,
+    9198711980,
+    9198711965,
+    254150470,
+    9198711968,
+    9198711966,
+    533803797
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95",
+    "surface": "asphalt",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 38,
+   "timestamp": "2026-01-03T13:16:54Z"
+  },
+  {
+   "id": 39257226,
+   "nodes": [
+    103661030,
+    10141169288,
+    1038159672,
+    1038159677,
+    103700363,
+    10141169290,
+    103700365,
+    10141169293,
+    1038159142,
+    103700369,
+    10141169287,
+    1038158202,
+    10141169289,
+    1038158203,
+    10141169291,
+    103700373,
+    103700375,
+    10141169292,
+    1038157675,
+    103700377
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "destination:lanes": "Lincoln Tunnel|Lincoln Tunnel;George Washington Bridge|George Washington Bridge",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right|slight_right"
+   },
+   "version": 23,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 39257227,
+   "nodes": [
+    295512764,
+    10141190698,
+    1038162909,
+    295512765,
+    10141190697,
+    295512766,
+    10141190704,
+    1038162105,
+    10141190702,
+    295512767,
+    10141190701,
+    1038163247,
+    10141190709,
+    1038163248,
+    1038163583,
+    1038163584,
+    295512768,
+    1038163585,
+    10141190705,
+    1038153515
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 23,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 39257228,
+   "nodes": [
+    295512774,
+    13783970009,
+    10141190706,
+    13783970010,
+    1038162998,
+    13783970011,
+    10141190700,
+    13783970012,
+    462725694,
+    13783970013,
+    1038163389,
+    13783970017,
+    462725695,
+    13783970015,
+    10141190707,
+    13783970014,
+    1038162279,
+    13783970018,
+    1038163395,
+    13783970019,
+    462725696,
+    13783970020,
+    1038163400,
+    13783970021,
+    10141190703,
+    13783970024,
+    1038163403,
+    13783970025,
+    462725698,
+    13783970026,
+    10141190708,
+    13783970027,
+    1038163408,
+    13783970028,
+    1038163409,
+    13783970029,
+    10141190699,
+    13783970030,
+    13783970031,
+    13783970032,
+    1038153684
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 14,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 39257229,
+   "nodes": [
+    1032796867,
+    13782982572,
+    9198712006,
+    13782982573,
+    254149074,
+    13782982574,
+    1032796872,
+    13782982575,
+    5091732437,
+    13782982576,
+    254149073,
+    13782982577,
+    5091732442,
+    13782982578,
+    254149072,
+    13782982579,
+    5091732430,
+    13782982580,
+    254149071,
+    13782982581,
+    5091732439,
+    254149070,
+    13782982582,
+    5091732449,
+    1032796878,
+    5091732425,
+    254149069,
+    5091732447,
+    1032796886,
+    5091732441,
+    254149068,
+    9198712003,
+    254149067,
+    13782982583,
+    13782982584,
+    1032796893,
+    9198712005,
+    1032796895,
+    254149066,
+    13782982586,
+    13782982585,
+    9198712004,
+    9198708883,
+    13782982587,
+    13782982588,
+    12073793444,
+    13782982595,
+    13782982596,
+    13782982597
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 10,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 39257230,
+   "nodes": [
+    13782982798,
+    12032286625,
+    13782982794,
+    12032286624,
+    13782982795,
+    12032286623,
+    13782982796,
+    12032286622,
+    13782982793,
+    12032286621,
+    13782982791,
+    5091732422,
+    13782982792,
+    1038172704,
+    13782982790,
+    1038172708,
+    5091732436,
+    13782982789,
+    1038172709,
+    5091732432,
+    1038172712,
+    13782982788,
+    5091732428,
+    1038172714,
+    9198708869,
+    13782982787,
+    1038172715,
+    5091732429,
+    13782982786,
+    1038172718,
+    13782982785,
+    9198708868,
+    13782982784,
+    1038172720,
+    5091732448,
+    13782982783,
+    1038172721,
+    13782982782,
+    9198708867,
+    13782982781,
+    1038172724,
+    13782982780,
+    9198708866,
+    13782982779,
+    1038172726,
+    13782982778,
+    9198708865,
+    13782982777,
+    1038172728,
+    13782982776,
+    9198708864,
+    13782982775,
+    1038172730,
+    13782982774,
+    9198708863,
+    13782982773,
+    1038172732,
+    13782982772,
+    9198708862,
+    13782982771,
+    1038172735,
+    13782982770,
+    9198708861,
+    1038172736,
+    13782982769,
+    254153636,
+    13782982768,
+    9198708860,
+    13782982767,
+    13782982766,
+    4999748758,
+    13782982800,
+    9198708859,
+    13782982802,
+    13782982803,
+    13782982805,
+    13782982804,
+    1032801087,
+    254153270
+   ],
+   "tags": {
+    "destination": "Trenton",
+    "destination:ref": "I 95 South;NJTP South",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxheight:signed": "no",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "20 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 22,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 39257231,
+   "nodes": [
+    9198708880,
+    4349343608,
+    103661062,
+    4349343611,
+    4349343596,
+    4349343618,
+    4349343605,
+    13784024310,
+    13784024311,
+    12032286657,
+    13784024312,
+    13784024326,
+    13784024313,
+    7138430993
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "toll": "yes"
+   },
+   "version": 28,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 39257232,
+   "nodes": [
+    470341804,
+    9198708882,
+    12073793443,
+    254149477,
+    13782982597,
+    9198708884,
+    254153048,
+    13782982590,
+    9198708893,
+    9198708894
+   ],
+   "tags": {
+    "bridge": "yes",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 23,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 39257233,
+   "nodes": [
+    12073793440,
+    9198708877,
+    9198708876,
+    298249254,
+    9198708875,
+    103703154,
+    9198708874,
+    9198708873,
+    9198708872,
+    254153286,
+    9198708871
+   ],
+   "tags": {
+    "bridge": "yes",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 23,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 39257234,
+   "nodes": [
+    254149936,
+    13783970086,
+    9198711824,
+    13783970085,
+    1038189949,
+    13783970084,
+    9198711825,
+    13783970007,
+    254149937,
+    13783970006,
+    9198711826,
+    13783970005,
+    1038189954,
+    13783970004,
+    9198711827,
+    13783970003,
+    254149938,
+    13783970002,
+    13783970001,
+    13783968900,
+    9198711828,
+    13783968899,
+    13783968898,
+    254149939,
+    295512774
+   ],
+   "tags": {
+    "destination": "New York",
+    "destination:ref": "I 95 North;NJTP North",
+    "highway": "motorway_link",
+    "junction:noref": "yes",
+    "lane_markings": "yes",
+    "lanes": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "15 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 10,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 39257235,
+   "nodes": [
+    298250839,
+    9198711830,
+    298250840,
+    9198711831,
+    298250865,
+    295512772,
+    13783970123,
+    9198711832,
+    9198711833,
+    13783970124,
+    13783970125,
+    462682687,
+    9198711834,
+    13783970126,
+    462682688,
+    13783970127,
+    9198711835,
+    1038169800,
+    13783970128,
+    9198711836,
+    462682689,
+    13783970129,
+    9198711909,
+    13783970130,
+    462682690,
+    9198711910,
+    1038169805,
+    9198711911,
+    13783970131,
+    1038169806,
+    13783970132,
+    9198711908,
+    13783970133,
+    462682693,
+    13783970134,
+    9198711907,
+    1038169815,
+    9198711906,
+    13783970135,
+    1038169819,
+    13783970136,
+    9198711912,
+    13783970137,
+    462682694,
+    9198711913,
+    1038168180,
+    4349353303,
+    4349353340,
+    1038168183,
+    4349353309,
+    462682695,
+    9198711920,
+    462682696,
+    462682697,
+    4349353285,
+    4349353324,
+    9198711933,
+    703581431,
+    4349353300,
+    1038168192,
+    4349353356,
+    703581432,
+    4349353334,
+    703581433,
+    4349353336,
+    1038168211,
+    4349353286,
+    4349353289,
+    4349353311,
+    703581434,
+    13784024318,
+    13784024320,
+    13784024321,
+    4349353295
+   ],
+   "tags": {
+    "destination": "Newark Airport",
+    "destination:ref": "US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref": "14",
+    "lane_markings": "yes",
+    "lanes": "1",
+    "maxheight:signed": "no",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "35 mph",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 22,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 39257238,
+   "nodes": [
+    5091732426,
+    13782982614,
+    254151682,
+    13782982615,
+    5091732431,
+    254151683,
+    13782982616,
+    13782982617,
+    13782982618,
+    13782982619,
+    13782982620,
+    13782982621,
+    13782982622,
+    254151866
+   ],
+   "tags": {
+    "bridge": "yes",
+    "destination:lanes": "Newark Airport|Bayonne;Jersey City;Holland Tunnel",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes",
+    "turn:lanes": "none|slight_right"
+   },
+   "version": 11,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 39257239,
+   "nodes": [
+    254151866,
+    9198711881,
+    13782982664,
+    13782982665,
+    9198711879,
+    254151687
+   ],
+   "tags": {
+    "destination": "Bayonne;Jersey City;Holland Tunnel",
+    "destination:ref": "I 78 East",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "junction:ref": "14A-C",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 9,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 39257240,
+   "nodes": [
+    254151866,
+    9198711899,
+    13782982623,
+    13782982624,
+    13782982625,
+    13782982626,
+    9198711900,
+    13782982627,
+    13782982628,
+    13782982629,
+    13782982630,
+    13782982631,
+    13782982633,
+    13782982632,
+    13782982634,
+    254151864,
+    13782982636,
+    13782982635,
+    13782982637,
+    13782982638,
+    254151862,
+    13782982639,
+    9198711902,
+    13782982640,
+    254151861,
+    13782982641,
+    254151860,
+    13782982642,
+    9198711903,
+    13782982643,
+    1038164743,
+    13782982644,
+    9198711904,
+    13782982645,
+    254151859,
+    13782982646,
+    9198711905,
+    13782982647,
+    254151858,
+    13782982648,
+    9198711915,
+    254151857,
+    13782982649,
+    9198711916,
+    13782982650,
+    1038164744,
+    13782982651,
+    9198711917,
+    13782982652,
+    1038164745,
+    13782982653,
+    9198711918,
+    13782982654,
+    254151856,
+    13782982655,
+    9198711914,
+    13782982656,
+    254153649,
+    9198711919,
+    254151855,
+    4349353297,
+    254151854,
+    254151853,
+    13782982657,
+    9198711921,
+    13782982658,
+    4349353325,
+    254151852,
+    13782982659,
+    4349353314,
+    13782982660,
+    254151851,
+    13782982661,
+    4349353357,
+    13782982662,
+    1038164746,
+    4349353350,
+    13782982663,
+    1038164747,
+    254151850,
+    254152683
+   ],
+   "tags": {
+    "destination": "Newark Airport",
+    "destination:ref": "I 78 West;US 1;US 9",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "junction:ref": "14",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 20,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 39257244,
+   "nodes": [
+    1032797973,
+    13783968888,
+    1032798915,
+    13783968890,
+    9198708852,
+    13783968889,
+    1032798913,
+    1032798912,
+    13783968891,
+    1032798911,
+    13783968892,
+    13783970008,
+    1032798910,
+    13783968893,
+    1032798906,
+    13783968894,
+    1032798901,
+    13783968895,
+    1032798897,
+    13783968896,
+    1032798891,
+    1032798886,
+    13783968897,
+    295512774
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 11,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 39257245,
+   "nodes": [
+    298250583,
+    9198708904,
+    13783970107,
+    9198708906,
+    13783970108,
+    13783970109,
+    13783970110,
+    298250831,
+    13783970111,
+    9198708909,
+    298250861,
+    9198708910,
+    298250833,
+    13783970112,
+    9198708911,
+    13783970113,
+    298250834,
+    9198711818,
+    13783970114,
+    298250862,
+    13783970115,
+    9198711819,
+    13783970116,
+    298250863,
+    13783970117,
+    9198711820,
+    13783970118,
+    298250837,
+    13783970119,
+    9198711821,
+    13783970120,
+    298250864,
+    13783970121,
+    9198711829,
+    13783970122,
+    298250839
+   ],
+   "tags": {
+    "bridge": "yes",
+    "destination": "Newark Airport",
+    "destination:ref": "US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref": "14",
+    "lane_markings": "yes",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "35 mph",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 12,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 42686633,
+   "nodes": [
+    254146912,
+    10134708818,
+    10134708822,
+    10134708821,
+    1032776673,
+    10134708829,
+    10134708825,
+    10134708823,
+    10134708830,
+    10134708828,
+    10134708831,
+    462682681,
+    10134708819,
+    10134708820,
+    10134708824,
+    10134708827,
+    10134708826,
+    1032774479,
+    254152238,
+    9198712002,
+    8897959413
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "hov:lanes": "designated|||",
+    "lanes": "4",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 31,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 42686635,
+   "nodes": [
+    103700353,
+    9198711967,
+    9198711969,
+    13703809380,
+    13785775007,
+    13785775008,
+    13785775009,
+    9198711970,
+    13785775010,
+    13785775011,
+    13785775012,
+    13785775013,
+    1032776748,
+    13785775014,
+    13785775015,
+    13785775016,
+    8962126962
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 42,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 42686775,
+   "nodes": [
+    254150468,
+    9198711964,
+    9198711963,
+    13782982759,
+    1032775446,
+    1032775447,
+    254150470
+   ],
+   "tags": {
+    "hgv": "no",
+    "highway": "motorway_link",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 11,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 42686776,
+   "nodes": [
+    254150348,
+    13782982750,
+    1032775429,
+    13782982751,
+    13782982749,
+    1032775430,
+    13782982748,
+    13782982747,
+    5091732427,
+    13782982746,
+    1032775431,
+    13782982752,
+    13782982753,
+    5091732434,
+    13782982754,
+    1032775432,
+    254150350,
+    13782982755,
+    5091732440,
+    13782982756,
+    1032775433,
+    5091732443,
+    13782982757,
+    1032775434,
+    13782982758,
+    254150468
+   ],
+   "tags": {
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 12,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 42779973,
+   "nodes": [
+    254148537,
+    13782982502,
+    13782982503,
+    1050801604,
+    13782982504,
+    13782982505,
+    13782982506,
+    254148536,
+    13782982507,
+    13782982508,
+    1050801607,
+    13782982509,
+    13782982510,
+    1050801609,
+    13782982511,
+    13782982512,
+    13782982513,
+    1050801611,
+    13782982514,
+    13782982515,
+    254148535
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 9,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 60136256,
+   "nodes": [
+    13785799906,
+    13785799905,
+    13785799904,
+    13785799903,
+    13785799902,
+    254158370,
+    13785799908,
+    13785866604,
+    1050802150,
+    13785866603,
+    13785866602,
+    13785866601,
+    254158372
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 15,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 89935739,
+   "nodes": [
+    295526853,
+    4349338194,
+    4349338198,
+    703581487,
+    4349338193,
+    4349338192,
+    4349338191,
+    703581458,
+    254150991
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 24,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 122095957,
+   "nodes": [
+    12412501715,
+    13785866520,
+    13785866521,
+    462725664,
+    13785866522,
+    13785866523,
+    462725666,
+    13785866524,
+    13785866525,
+    1050795904,
+    13785866526,
+    13785866542,
+    1050795905,
+    13785866541,
+    13785866540,
+    1050795906,
+    13785866539,
+    13785866538,
+    462725667,
+    13785866537,
+    13785866536,
+    470341792
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 11,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 124369995,
+   "nodes": [
+    296350372,
+    4349362945,
+    299021469,
+    4349362933,
+    4349362930,
+    4349362961,
+    296350373,
+    4349362904,
+    4349362960,
+    299021470,
+    4349362908,
+    4349362910,
+    4349362940,
+    296350374,
+    4349362931,
+    3248151593,
+    4349362915,
+    4349362934,
+    296350376,
+    4349362946,
+    4349362919,
+    4349362954,
+    703581491,
+    4349343600,
+    4349343602,
+    4349343592,
+    4349343613,
+    703581493,
+    4349343615,
+    4349343598,
+    4349343594,
+    4349343614,
+    13784024308,
+    254150991
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78 EXPR",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 21,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 124370012,
+   "nodes": [
+    703575331,
+    4349353323,
+    4349353298,
+    4349353341,
+    4349353307,
+    295526814,
+    4349353282,
+    4349353352,
+    4349353292,
+    295526817,
+    4349353310,
+    103659050,
+    4349353329,
+    4349353354,
+    295526825,
+    4349353322,
+    4349353291,
+    4349353346,
+    4349353288,
+    4349353316,
+    13785310051,
+    295526854,
+    4346642924,
+    4346642925,
+    4349353312,
+    4349353330,
+    703581486,
+    4349338196,
+    295526853
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "destination:lanes": "||none;Frontage Road",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "no",
+    "turn:lanes": "none|none|through;right"
+   },
+   "version": 16,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 124801532,
+   "nodes": [
+    1387832644,
+    295512757,
+    1032777402,
+    254154173,
+    13703809371,
+    1032777884,
+    295512759,
+    1032794796,
+    295512763,
+    1032794390,
+    1032794391,
+    295512764
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 16,
+   "timestamp": "2026-04-03T15:49:58Z"
+  },
+  {
+   "id": 124801537,
+   "nodes": [
+    254158391,
+    1032776669,
+    103700290,
+    533803972
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "hov:lanes": "designated|||",
+    "lanes": "4",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 7,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 124801541,
+   "nodes": [
+    254152242,
+    9198711942,
+    1032777398,
+    1032777399,
+    9198711943,
+    295512756,
+    1387832644
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "4",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 13,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 167887108,
+   "nodes": [
+    254152245,
+    13782982686,
+    1032777084,
+    1032777085,
+    9198711882,
+    13782982705,
+    254151436,
+    13782982704,
+    13782982702,
+    254151437,
+    13782982703,
+    13782982706,
+    254151438,
+    13782982707,
+    9198711880,
+    254151687
+   ],
+   "tags": {
+    "destination": "Bayonne;Jersey City;Holland Tunnel",
+    "destination:ref": "I 78 East",
+    "highway": "motorway_link",
+    "junction:ref": "14A-C",
+    "lanes": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "source": "survey; dashcam",
+    "toll": "yes"
+   },
+   "version": 7,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 167887109,
+   "nodes": [
+    103657432,
+    254151676,
+    13782982603,
+    9198711936,
+    13782982604,
+    254151679,
+    13782982605,
+    254151680,
+    13782982606,
+    13782982607,
+    13782982608,
+    13782982609,
+    13782982610,
+    1792315005,
+    13782982611,
+    13782982612,
+    13782982613,
+    5091732426
+   ],
+   "tags": {
+    "destination": "Newark Airport;Holland Tunnel",
+    "destination:ref": "I 78;US 1;US 9",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "junction:ref": "14-14C",
+    "lanes": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 9,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 167887110,
+   "nodes": [
+    298250583,
+    9198708905,
+    13783970095,
+    298250584,
+    298250337,
+    9198708912,
+    1038190189,
+    13783970094,
+    9198708913,
+    254149932,
+    9198708914,
+    1038190191,
+    9198708915,
+    13783970093,
+    1038189944,
+    9198708916,
+    13783970092,
+    254149933,
+    9198711817,
+    13783970091,
+    254149934,
+    9198711822,
+    13783970089,
+    254149935,
+    13783970088,
+    9198711823,
+    13783970087,
+    254149936
+   ],
+   "tags": {
+    "bridge": "yes",
+    "destination": "New York",
+    "destination:ref": "I 95 North;NJTP North",
+    "highway": "motorway_link",
+    "junction:noref": "yes",
+    "lane_markings": "yes",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "15 mph",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 9,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 167887120,
+   "nodes": [
+    254152245,
+    13782982687,
+    1032781715,
+    13782982688,
+    13782982689,
+    9198711885,
+    13782982690,
+    1032781716,
+    13782982691,
+    13782982692,
+    254152469,
+    13782982693,
+    9198711886,
+    13782982694,
+    13782982695,
+    13782982696,
+    1032781699,
+    13782982697,
+    9198711887,
+    13782982698,
+    9198711888,
+    13782982699,
+    13782982700,
+    13782982701,
+    9198711889,
+    9198711890,
+    9198711891,
+    13783970090,
+    9198711892,
+    254152464,
+    1038165521,
+    9198711893,
+    1038165522,
+    9198711894,
+    254152463,
+    9198711895,
+    13782982723,
+    1038165523,
+    13782982722,
+    9198711896,
+    13782982721,
+    254152462,
+    13782982720,
+    9198711897,
+    13782982719,
+    1038165524,
+    9198711898,
+    254152460,
+    9198711928,
+    254152459,
+    9198711927,
+    254152458,
+    9198711926,
+    9198711925,
+    1038165566,
+    9198711924,
+    254152457,
+    9198711923,
+    13782982718,
+    1038165567,
+    13782982717,
+    9198711929,
+    13782982716,
+    254152456,
+    13782982714,
+    9198711930,
+    13782982713,
+    254152455,
+    13782982712,
+    9198711931,
+    13782982711,
+    254152454,
+    13782982710,
+    1038165076,
+    13782982709,
+    9198711932,
+    4349353345,
+    254152453,
+    4349353344,
+    254152452,
+    4349353294,
+    13782982724,
+    254152451,
+    13782982725,
+    4349353287,
+    254152450,
+    9198711922,
+    254152683
+   ],
+   "tags": {
+    "destination": "Newark Airport",
+    "destination:ref": "I 78 West;US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref": "14",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 12,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 167887126,
+   "nodes": [
+    254148524,
+    9198712010,
+    13782982556,
+    254149077,
+    13782982557,
+    13782982558,
+    13782982567,
+    9198712009,
+    254149076,
+    13782982568,
+    254149075,
+    13782982569,
+    9198712008,
+    13782982570,
+    1032796865,
+    9198712007,
+    13782982571,
+    1032796867
+   ],
+   "tags": {
+    "destination": "Bayonne;Jersey City;Holland Tunnel",
+    "destination:ref": "I 78 East",
+    "highway": "motorway_link",
+    "junction:ref": "14A-C",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 10,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 514833226,
+   "nodes": [
+    5028921957,
+    14077099772,
+    4698669324,
+    13905898955,
+    14077099773,
+    12754254321,
+    4698669323,
+    12754254322,
+    5028921956
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "439",
+    "ref": "04L/22R",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 7,
+   "timestamp": "2026-08-06T15:31:19Z"
+  },
+  {
+   "id": 514833227,
+   "nodes": [
+    45430055,
+    3739340180,
+    45430491,
+    5028921957
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "ref": "04L/22R",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 6,
+   "timestamp": "2026-06-02T21:05:04Z"
+  },
+  {
+   "id": 514833230,
+   "nodes": [
+    5028921958,
+    4698566090,
+    45428060,
+    14077099776,
+    4698676177,
+    4698566093,
+    14077099774,
+    5028921959
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "547",
+    "ref": "04R/22L",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 5,
+   "timestamp": "2026-08-06T15:31:19Z"
+  },
+  {
+   "id": 514833232,
+   "nodes": [
+    5028921961,
+    4698568541,
+    4698568539,
+    5028921962
+   ],
+   "tags": {
+    "aeroway": "runway",
+    "length": "68",
+    "ref": "11/29",
+    "runway": "displaced_threshold",
+    "surface": "asphalt",
+    "width": "46"
+   },
+   "version": 5,
+   "timestamp": "2022-10-27T07:36:58Z"
+  },
+  {
+   "id": 579899472,
+   "nodes": [
+    254150345,
+    9198711952,
+    9198711958,
+    254150348
+   ],
+   "tags": {
+    "destination": "Cars Only",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 6,
+   "timestamp": "2026-05-01T02:10:55Z"
+  },
+  {
+   "id": 579899473,
+   "nodes": [
+    254158390,
+    254158391
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 751442779,
+   "nodes": [
+    254152683,
+    13782982726,
+    4349353301,
+    4349353331,
+    4349353355,
+    4349353318,
+    4349353304,
+    703581478,
+    4349353313,
+    1038168641,
+    4349353358,
+    9198711934,
+    13784024316,
+    13784024317,
+    4349353295
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 7,
+   "timestamp": "2026-05-01T03:30:13Z"
+  },
+  {
+   "id": 907219492,
+   "nodes": [
+    254153270,
+    13782982729,
+    13782982730,
+    13782982731,
+    13782982732,
+    13782982733,
+    13782982734,
+    13782982735,
+    13782982736,
+    9198711957,
+    13782982738,
+    13782982737,
+    9198711956,
+    13782982739,
+    13782982740,
+    9198711955,
+    13782982741,
+    13782982742,
+    9198711954,
+    13782982743,
+    13782982744,
+    9198711953,
+    13782982745,
+    254150345
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|slight_right"
+   },
+   "version": 7,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 907219493,
+   "nodes": [
+    254150345,
+    9198711951,
+    1032775242,
+    9198711959,
+    13782982761,
+    13782982760,
+    1032775326,
+    1032775329,
+    533806169,
+    9198711960,
+    13782982763,
+    533806171,
+    13782982762,
+    9198711961,
+    9198711962,
+    13782982765,
+    533806177,
+    13782982764,
+    1032775456,
+    254158390
+   ],
+   "tags": {
+    "destination": "Trucks - Buses;And Cars",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-01T02:10:55Z"
+  },
+  {
+   "id": 907219494,
+   "nodes": [
+    12073793442,
+    298250827,
+    13783970102,
+    13783970101,
+    9198711845,
+    298250858,
+    13783970100,
+    9198711840,
+    13783970106,
+    13783970099,
+    13783970105,
+    13783970104,
+    13783970098,
+    13783970103,
+    13783970097,
+    13783970096,
+    298250583
+   ],
+   "tags": {
+    "bridge": "yes",
+    "destination:lanes": "New York|Newark Airport",
+    "destination:ref:lanes": "I 95 North;NJTP North|US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref:lanes": "|14",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "oneway": "yes",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right"
+   },
+   "version": 7,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 907219495,
+   "nodes": [
+    254148526,
+    13782982562,
+    13782982554,
+    13782982559,
+    1032792965,
+    13782982560,
+    254148525,
+    13782982561,
+    13782982555,
+    13782982563,
+    13782982564,
+    13782982565,
+    254148524
+   ],
+   "tags": {
+    "destination:lanes": "Bayonne;Jersey City;Holland Tunnel|Newark Airport|Newark Airport",
+    "highway": "motorway_link",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes",
+    "turn:lanes": "slight_left|through|through"
+   },
+   "version": 5,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 907219496,
+   "nodes": [
+    254151687,
+    13782982708,
+    254151439
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed:advisory": "25 mph",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 7,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 907219497,
+   "nodes": [
+    254152242,
+    9198711938,
+    9198711941,
+    13782982679,
+    9198711940,
+    9198711939,
+    13782982680,
+    254152243,
+    13782982681,
+    13782982684,
+    9198711937,
+    13782982683,
+    254152244,
+    13782982685,
+    13782982682,
+    254152245
+   ],
+   "tags": {
+    "destination": "Newark Airport;Holland Tunnel",
+    "destination:lanes": "Bayonne;Jersey City;Holland Tunnel|Newark Airport",
+    "destination:ref": "I 78;US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref": "14-14C",
+    "lanes": "2",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes",
+    "turn:lanes": "none|slight_right"
+   },
+   "version": 7,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 961916543,
+   "nodes": [
+    8897959413,
+    254152242
+   ],
+   "tags": {
+    "bicycle": "no",
+    "destination:lanes": "George Washington Bridge|George Washington Bridge|George Washington Bridge|George Washington Bridge|Newark Airport;Holland Tunnel|Newark Airport;Holland Tunnel",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "hov:lanes": "designated|||||",
+    "lanes": "6",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|none|none|none|slight_right|slight_right"
+   },
+   "version": 7,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 962165736,
+   "nodes": [
+    103680069,
+    703575236
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "destination:lanes": "Port Newark;North Area;South Area;Economy Parking|Newark|Newark Airport",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "65 mph",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes",
+    "turn:lanes": "slight_left|none|none"
+   },
+   "version": 9,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 962165737,
+   "nodes": [
+    13784024315,
+    4349338122,
+    9198712018,
+    9198712020,
+    703581512,
+    4349332489,
+    3248151591,
+    3248151594,
+    4349332490,
+    703581513,
+    103680069
+   ],
+   "tags": {
+    "alt_name": "Phillipsburg–Newark Expressway",
+    "destination:lanes": "none|none|none;Frontage Road",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "65 mph",
+    "NJDOT_SRI": "00000078",
+    "noname": "yes",
+    "oneway": "yes",
+    "ref": "I 78",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes",
+    "turn:lanes": "none|none|through;slight_right"
+   },
+   "version": 12,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 968688227,
+   "nodes": [
+    103657432,
+    13785775023,
+    13785775024,
+    9198711971,
+    13785775025,
+    13785775026,
+    13785775027,
+    13785775028,
+    13785775029,
+    13785775030,
+    13785775031,
+    1032775092,
+    103700355,
+    1032777400,
+    1032777401,
+    9198711972,
+    103700357,
+    9198711973,
+    9198711976,
+    1032794074,
+    103700361,
+    9198711975,
+    1032793870,
+    9198711974,
+    1032793702,
+    103661030
+   ],
+   "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxheight:signed": "no",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 9,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 968688228,
+   "nodes": [
+    8962126962,
+    13785775017,
+    13785775018,
+    13785775019,
+    13785775020,
+    13785775021,
+    13785775022,
+    13782982602,
+    13782982601,
+    13782982600,
+    103657432
+   ],
+   "tags": {
+    "bicycle": "no",
+    "destination:lanes": "George Washington Bridge|George Washington Bridge|George Washington Bridge|Newark Airport;Holland Tunnel",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "4",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|none|none|slight_right"
+   },
+   "version": 7,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 982777949,
+   "nodes": [
+    703581472,
+    13783968854,
+    254150989,
+    13783968855,
+    1032795203,
+    9198708841,
+    1032795204,
+    13783968887,
+    254150988,
+    13783968886,
+    254150987,
+    13783968882,
+    9198708842,
+    13783968883,
+    254150986,
+    13783968884,
+    9198708843,
+    12773348241,
+    470341806
+   ],
+   "tags": {
+    "destination:ref": "I 95 North;NJTP North",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed:advisory": "20 mph",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 10,
+   "timestamp": "2026-05-01T18:31:05Z"
+  },
+  {
+   "id": 996188179,
+   "nodes": [
+    9198708871,
+    13783944128
+   ],
+   "tags": {
+    "destination:lanes": "none|none;Trenton",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes",
+    "turn:lanes": "none|through;right"
+   },
+   "version": 4,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 996188180,
+   "nodes": [
+    13783944128,
+    9198708870,
+    103677441,
+    9198708879,
+    9198708881,
+    9198708880
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed": "50 mph",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 996188181,
+   "nodes": [
+    9198708895,
+    298249291
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 6,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 1086735366,
+   "nodes": [
+    462725700,
+    13783970035,
+    13783970036,
+    13783970037,
+    470341796
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 3,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 1086735367,
+   "nodes": [
+    1038153684,
+    13703809375,
+    13783970040,
+    13783970033,
+    13783970034,
+    462725700
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 4,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 1086735368,
+   "nodes": [
+    1038153515,
+    13703809381,
+    298253474
+   ],
+   "tags": {
+    "bicycle": "no",
+    "embankment": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 6,
+   "timestamp": "2026-04-03T15:49:58Z"
+  },
+  {
+   "id": 1086735369,
+   "nodes": [
+    298253474,
+    470341794
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A11:A15",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2025-10-03T00:59:14Z"
+  },
+  {
+   "id": 1086735370,
+   "nodes": [
+    103700381,
+    13785799784,
+    13785799783,
+    470341793
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "destination:lanes": "Lincoln Tunnel|Lincoln Tunnel;George Washington Bridge|George Washington Bridge",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right|slight_right"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 1086735371,
+   "nodes": [
+    103700377,
+    13785799785,
+    103700381
+   ],
+   "tags": {
+    "bicycle": "no",
+    "destination:lanes": "Lincoln Tunnel|Lincoln Tunnel;George Washington Bridge|George Washington Bridge",
+    "embankment": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right|slight_right"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T00:23:05Z"
+  },
+  {
+   "id": 1086735372,
+   "nodes": [
+    462725668,
+    13785866533,
+    13785866532,
+    13785866531,
+    13785866530,
+    13785866529,
+    13785866528,
+    13785866527,
+    462725671
+   ],
+   "tags": {
+    "bicycle": "no",
+    "embankment": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 1086735373,
+   "nodes": [
+    470341792,
+    1050801762,
+    13785866534,
+    462725668
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 1086735374,
+   "nodes": [
+    254158372,
+    13785866600,
+    13785866599,
+    13785866598,
+    254158373
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 1086735375,
+   "nodes": [
+    254158373,
+    13785866597,
+    13785866596,
+    13785866595,
+    13785866594,
+    13785866593,
+    13785866592,
+    13785866591,
+    13785866590,
+    13785866589,
+    13785866588,
+    13785866587,
+    13785866586,
+    13785866585,
+    13785866584,
+    13785866583,
+    13785866582,
+    13785866581,
+    13785866580,
+    13785866579,
+    254158374
+   ],
+   "tags": {
+    "bicycle": "no",
+    "embankment": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 1086735376,
+   "nodes": [
+    1038153420,
+    13782982519,
+    13782982520,
+    13782982521,
+    13782982522,
+    13782982523,
+    254148532
+   ],
+   "tags": {
+    "highway": "motorway_link",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 3,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 1086735377,
+   "nodes": [
+    254148535,
+    13782982516,
+    13782982517,
+    13782982518,
+    1038153420
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "tiger:cfcc": "A15",
+    "tiger:county": "Essex, NJ:Hudson, NJ",
+    "tiger:name_base": "I-95",
+    "tiger:name_base_1": "New Jersey",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 3,
+   "timestamp": "2026-04-30T20:51:16Z"
+  },
+  {
+   "id": 1303731630,
+   "nodes": [
+    298250857,
+    12073793440
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 1303731631,
+   "nodes": [
+    298250857,
+    12073793439,
+    12073793442
+   ],
+   "tags": {
+    "destination": "New York;Newark Airport",
+    "destination:lanes": "New York|Newark Airport",
+    "destination:ref": "I 95 North;NJTP North;US 1;US 9",
+    "destination:ref:lanes": "I 95 North;NJTP North|US 1;US 9",
+    "highway": "motorway_link",
+    "junction:ref:lanes": "|14",
+    "lanes": "2",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "oneway": "yes",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right"
+   },
+   "version": 3,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 1341791368,
+   "nodes": [
+    534901796,
+    13785866518,
+    13785866519,
+    12412501715
+   ],
+   "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "tiger:cfcc": "A11:A15:A19:A63",
+    "tiger:county": "Hudson, NJ:Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-495:I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 5,
+   "timestamp": "2026-05-02T01:57:53Z"
+  },
+  {
+   "id": 1370384477,
+   "nodes": [
+    9198708894,
+    13782982591,
+    9198708899,
+    9198708900,
+    13782982589,
+    9198708902,
+    13782982592,
+    9198708895
+   ],
+   "tags": {
+    "bridge": "yes",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "maxspeed:source": "https://www.nj.gov/transportation/refdata/sldiag/pdf/00000078__-.pdf",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 4,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 1379447737,
+   "nodes": [
+    9198708855,
+    13783968839,
+    1032799536,
+    13783968840,
+    254150338,
+    13783968841,
+    254150339,
+    13783968842,
+    13783968845,
+    9198708856,
+    13783968843,
+    13783968844,
+    254153363,
+    13783968846,
+    9198708857,
+    13783968847,
+    254150340,
+    13783968848,
+    1032800860,
+    13783968849,
+    9198708858,
+    13783968850,
+    254150341,
+    13783968851,
+    13783968852,
+    1032800869,
+    254153270
+   ],
+   "tags": {
+    "destination": "Trenton",
+    "destination:ref": "I 95 South;NJTP South",
+    "hazard": "curve",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxheight:signed": "no",
+    "maxspeed:advisory": "25 mph",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 2,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 1380198199,
+   "nodes": [
+    703581472,
+    13784024306,
+    12777900546,
+    9198708839,
+    9198708838,
+    1038173487,
+    470341804
+   ],
+   "tags": {
+    "destination": "Holland Tunnel",
+    "destination:ref": "I 78 East;NJTP",
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed": "50 mph",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 6,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 1507164981,
+   "nodes": [
+    254151439,
+    254151440,
+    13782982666,
+    5091732435,
+    254151441,
+    5091732438,
+    1032803698,
+    5091732424,
+    13782982673,
+    254151442,
+    13782982674,
+    254151444,
+    13782982675,
+    1032803702,
+    13782982676,
+    5091732423,
+    13782982677,
+    254151445,
+    13782982678,
+    254151447,
+    254151448,
+    13782982667,
+    13782982668,
+    13782982669,
+    13782982670,
+    13782982671,
+    1792315008,
+    13782982672,
+    9198708894
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed:advisory": "25 mph",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "version": 2,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 1507164982,
+   "nodes": [
+    254153286,
+    13782982797,
+    13782982798
+   ],
+   "tags": {
+    "bridge": "yes",
+    "destination": "Trenton",
+    "destination:ref": "I 95 South;NJTP South",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxheight:signed": "no",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "20 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tiger:cfcc": "A15:A19",
+    "tiger:county": "Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:New Jersey",
+    "tiger:name_base_1": "I-95:New Jersey",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes"
+   },
+   "version": 3,
+   "timestamp": "2026-07-05T02:28:25Z"
+  },
+  {
+   "id": 1507370671,
+   "nodes": [
+    470341806,
+    13783968856,
+    13783968857,
+    13783968880,
+    13783968858,
+    13783968879,
+    13783968859,
+    13783968878,
+    13783968860,
+    13783968877,
+    13783968861,
+    13783968862,
+    13783968876,
+    13783968863,
+    13783968875,
+    13783968864,
+    13783968874,
+    13783968865,
+    13783968873,
+    13783968866,
+    13783968872,
+    13783968867,
+    13783968871,
+    13783968868,
+    13783968870,
+    13783968869,
+    1032797973
+   ],
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "55 mph",
+    "maxspeed:advisory": "20 mph",
+    "maxspeed:variable": "yes",
+    "oneway": "yes",
+    "surface": "concrete:plates",
+    "toll": "yes"
+   },
+   "version": 1,
+   "timestamp": "2026-05-01T01:55:47Z"
+  },
+  {
+   "id": 1507378269,
+   "nodes": [
+    254150991,
+    13784024328,
+    12032300211,
+    14181817176,
+    703581472
+   ],
+   "tags": {
+    "HFCS": "Urban Interstate",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "name": "New Jersey Turnpike Newark Bay Extension",
+    "NJDOT_SRI": "00000078",
+    "oneway": "yes",
+    "ref": "I 78;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "toll": "yes"
+   },
+   "version": 6,
+   "timestamp": "2026-12-07T23:37:23Z"
+  },
+  {
+   "id": 1507378270,
+   "nodes": [
+    13784024322,
+    13784024315
+   ],
+   "tags": {
+    "destination": "Newark;Newark Airport;Local Exits",
+    "destination:ref": "US 1-9 South;I 78 West",
+    "destination:ref:to": "NJ 21;US 22",
+    "highway": "motorway_link",
+    "oneway": "yes"
+   },
+   "version": 3,
+   "timestamp": "2026-05-01T18:31:05Z"
+  },
+  {
+   "id": 1507378271,
+   "nodes": [
+    13784024322,
+    13784024325,
+    13784024324,
+    13784024323,
+    703581502,
+    4349334199,
+    703581504,
+    4346624334,
+    4346624317,
+    4346624325,
+    4346624333,
+    299019603,
+    4346624340,
+    4346624342,
+    4346624350,
+    703575273,
+    4346624307,
+    4346624324,
+    4346624308,
+    703575274,
+    4346624330,
+    703575275,
+    4346624299,
+    4346624302,
+    4346624345,
+    703575055
+   ],
+   "tags": {
+    "destination:ref": "US 1-9 North",
+    "highway": "motorway_link",
+    "maxheight": "14'5\"",
+    "maxheight:signed": "no",
+    "oneway": "yes",
+    "tiger:cfcc": "A63",
+    "tiger:county": "Essex, NJ",
+    "tiger:reviewed": "no",
+    "toll": "yes"
+   },
+   "version": 2,
+   "timestamp": "2026-05-02T13:18:47Z"
+  },
+  {
+   "id": 1507518283,
+   "nodes": [
+    13784024322,
+    7138430993
+   ],
+   "tags": {
+    "destination": "Clinton;Express",
+    "destination:ref": "I 78 West",
+    "highway": "motorway_link",
+    "oneway": "yes"
+   },
+   "version": 1,
+   "timestamp": "2026-05-01T18:17:10Z"
+  },
+  {
+   "id": 1507520776,
+   "nodes": [
+    4349353295,
+    13784024327,
+    12032300172,
+    13784024322
+   ],
+   "tags": {
+    "destination:ref:to": "NJ 21;US 22",
+    "highway": "motorway_link",
+    "oneway": "yes"
+   },
+   "version": 1,
+   "timestamp": "2026-05-01T18:31:05Z"
+  },
+  {
+   "id": 1507577562,
+   "nodes": [
+    470341793,
+    13785799782,
+    13785799781,
+    13785799780
+   ],
+   "tags": {
+    "bicycle": "no",
+    "destination:lanes": "Lincoln Tunnel|Lincoln Tunnel;George Washington Bridge|George Washington Bridge",
+    "foot": "no",
+    "HFCS": "Urban Interstate",
+    "hgv": "no",
+    "highway": "motorway",
+    "horse": "no",
+    "lanes": "3",
+    "maxspeed": "55 mph",
+    "maxspeed:variable": "yes",
+    "name": "New Jersey Turnpike",
+    "NJDOT_SRI": "00000095",
+    "oneway": "yes",
+    "ref": "I 95;NJTP",
+    "source:hgv:national_network": "NJDOT http://www.state.nj.us/transportation/about/rules/pdf/chapter32truckaccess.pdf",
+    "tiger:cfcc": "A15:A15;A11:A19",
+    "tiger:county": "Bergen, NJ:Essex, NJ:Hudson, NJ:Mercer, NJ:Mercer, NJ;Middlesex, NJ:Union, NJ",
+    "tiger:name_base": "I-95:I-95;New Jersey",
+    "tiger:name_base_1": "New Jersey:New Jersey;I-95",
+    "tiger:name_type": "Tpke",
+    "tiger:name_type_1": "Tpke",
+    "toll": "yes",
+    "turn:lanes": "none|through;slight_right|slight_right"
+   },
+   "version": 1,
+   "timestamp": "2026-05-02T00:23:05Z"
+  }
+ ],
+ "nodes": {
+  "45424849": [
+   -74.1799172,
+   40.7027455
+  ],
+  "45426487": [
+   -74.1754201,
+   40.7024476
+  ],
+  "45428060": [
+   -74.1601341,
+   40.6997927
+  ],
+  "45428348": [
+   -74.1734755,
+   40.7023187
+  ],
+  "45429344": [
+   -74.1691327,
+   40.702031
+  ],
+  "45430055": [
+   -74.1617737,
+   40.7031986
+  ],
+  "45430491": [
+   -74.1621124,
+   40.7026754
+  ],
+  "45434400": [
+   -74.161253,
+   40.7015019
+  ],
+  "45436095": [
+   -74.1687464,
+   40.7020054
+  ],
+  "45436169": [
+   -74.1672871,
+   40.7019087
+  ],
+  "45438031": [
+   -74.1655579,
+   40.7017942
+  ],
+  "45438406": [
+   -74.1646863,
+   40.7017366
+  ],
+  "45438434": [
+   -74.1660253,
+   40.7018251
+  ],
+  "45439010": [
+   -74.1614285,
+   40.6977606
+  ],
+  "45442539": [
+   -74.1734428,
+   40.6848282
+  ],
+  "45445636": [
+   -74.1723463,
+   40.6865562
+  ],
+  "45447048": [
+   -74.1667209,
+   40.6894362
+  ],
+  "45447232": [
+   -74.1663313,
+   40.6900523
+  ],
+  "45447541": [
+   -74.1673571,
+   40.6944182
+  ],
+  "45450405": [
+   -74.1660847,
+   40.6964231
+  ],
+  "45450410": [
+   -74.1630002,
+   40.695287
+  ],
+  "45450788": [
+   -74.167029,
+   40.6889546
+  ],
+  "45450829": [
+   -74.1753837,
+   40.6817908
+  ],
+  "45451005": [
+   -74.1701958,
+   40.6839706
+  ],
+  "45451609": [
+   -74.1722945,
+   40.6806688
+  ],
+  "46591045": [
+   -74.1709502,
+   40.6887563
+  ],
+  "46591505": [
+   -74.169073,
+   40.6917144
+  ],
+  "46592159": [
+   -74.1672165,
+   40.6946397
+  ],
+  "46593106": [
+   -74.1633727,
+   40.6947017
+  ],
+  "103657432": [
+   -74.1559509,
+   40.69894
+  ],
+  "103659050": [
+   -74.1650927,
+   40.7102092
+  ],
+  "103661030": [
+   -74.1500123,
+   40.708656
+  ],
+  "103661062": [
+   -74.1545491,
+   40.7076135
+  ],
+  "103673129": [
+   -74.1621384,
+   40.7099797
+  ],
+  "103677441": [
+   -74.1531487,
+   40.7071074
+  ],
+  "103680069": [
+   -74.160993,
+   40.7103536
+  ],
+  "103700290": [
+   -74.1622555,
+   40.690779
+  ],
+  "103700353": [
+   -74.1624247,
+   40.6897938
+  ],
+  "103700355": [
+   -74.1548322,
+   40.7008612
+  ],
+  "103700357": [
+   -74.152581,
+   40.7049449
+  ],
+  "103700361": [
+   -74.1509434,
+   40.7074769
+  ],
+  "103700363": [
+   -74.1491623,
+   40.7094842
+  ],
+  "103700365": [
+   -74.1486751,
+   40.7098851
+  ],
+  "103700369": [
+   -74.1478901,
+   40.7104474
+  ],
+  "103700373": [
+   -74.1461321,
+   40.7114179
+  ],
+  "103700375": [
+   -74.145821,
+   40.7115572
+  ],
+  "103700377": [
+   -74.1448214,
+   40.7119574
+  ],
+  "103700381": [
+   -74.1415994,
+   40.7131907
+  ],
+  "103703130": [
+   -74.1678269,
+   40.7109105
+  ],
+  "103703132": [
+   -74.1652319,
+   40.710731
+  ],
+  "103703134": [
+   -74.1637907,
+   40.7105668
+  ],
+  "103703136": [
+   -74.1623753,
+   40.7103287
+  ],
+  "103703138": [
+   -74.1609938,
+   40.7099977
+  ],
+  "103703143": [
+   -74.1597497,
+   40.7095964
+  ],
+  "103703154": [
+   -74.1477517,
+   40.7052207
+  ],
+  "103703161": [
+   -74.1431124,
+   40.7029657
+  ],
+  "206582981": [
+   -74.1398976,
+   40.7018487
+  ],
+  "206584347": [
+   -74.10542,
+   40.6914096
+  ],
+  "206585788": [
+   -74.1054715,
+   40.6913315
+  ],
+  "254146912": [
+   -74.1621888,
+   40.6896998
+  ],
+  "254148522": [
+   -74.152752,
+   40.708127
+  ],
+  "254148523": [
+   -74.1521911,
+   40.7082487
+  ],
+  "254148524": [
+   -74.1514576,
+   40.7084482
+  ],
+  "254148525": [
+   -74.1509901,
+   40.7086996
+  ],
+  "254148526": [
+   -74.1505699,
+   40.7090379
+  ],
+  "254148527": [
+   -74.149316,
+   40.7101261
+  ],
+  "254148528": [
+   -74.1475079,
+   40.7113067
+  ],
+  "254148529": [
+   -74.1470934,
+   40.7115275
+  ],
+  "254148531": [
+   -74.1465077,
+   40.7118106
+  ],
+  "254148532": [
+   -74.1453619,
+   40.7122861
+  ],
+  "254148535": [
+   -74.1417586,
+   40.7136845
+  ],
+  "254148536": [
+   -74.1398201,
+   40.7146697
+  ],
+  "254148537": [
+   -74.1389105,
+   40.7153012
+  ],
+  "254149066": [
+   -74.1517952,
+   40.7064255
+  ],
+  "254149067": [
+   -74.15284,
+   40.7066092
+  ],
+  "254149068": [
+   -74.153046,
+   40.7066519
+  ],
+  "254149069": [
+   -74.1534061,
+   40.7067899
+  ],
+  "254149070": [
+   -74.1536256,
+   40.7069814
+  ],
+  "254149071": [
+   -74.1536769,
+   40.70707
+  ],
+  "254149072": [
+   -74.1537116,
+   40.7071898
+  ],
+  "254149073": [
+   -74.1537061,
+   40.7073145
+  ],
+  "254149074": [
+   -74.1536219,
+   40.7075027
+  ],
+  "254149075": [
+   -74.1531271,
+   40.7078424
+  ],
+  "254149076": [
+   -74.1529929,
+   40.7078929
+  ],
+  "254149077": [
+   -74.152101,
+   40.708199
+  ],
+  "254149477": [
+   -74.1497666,
+   40.7058528
+  ],
+  "254149867": [
+   -74.1429535,
+   40.7030401
+  ],
+  "254149932": [
+   -74.1496813,
+   40.7060858
+  ],
+  "254149933": [
+   -74.150102,
+   40.7063715
+  ],
+  "254149934": [
+   -74.1502225,
+   40.70651
+  ],
+  "254149935": [
+   -74.1503088,
+   40.7066506
+  ],
+  "254149936": [
+   -74.1503795,
+   40.7068171
+  ],
+  "254149937": [
+   -74.1503809,
+   40.7071301
+  ],
+  "254149938": [
+   -74.1502421,
+   40.7074699
+  ],
+  "254149939": [
+   -74.1497883,
+   40.7082054
+  ],
+  "254150336": [
+   -74.1543557,
+   40.7070565
+  ],
+  "254150337": [
+   -74.1534934,
+   40.7063778
+  ],
+  "254150338": [
+   -74.1531595,
+   40.7060432
+  ],
+  "254150339": [
+   -74.1530959,
+   40.7059586
+  ],
+  "254150340": [
+   -74.1529923,
+   40.7056935
+  ],
+  "254150341": [
+   -74.1530149,
+   40.7054828
+  ],
+  "254150345": [
+   -74.1556251,
+   40.7007828
+  ],
+  "254150348": [
+   -74.1569071,
+   40.6987885
+  ],
+  "254150350": [
+   -74.1576495,
+   40.6971619
+  ],
+  "254150468": [
+   -74.1578352,
+   40.6967147
+  ],
+  "254150470": [
+   -74.1602453,
+   40.6931675
+  ],
+  "254150986": [
+   -74.1535424,
+   40.7066533
+  ],
+  "254150987": [
+   -74.1537675,
+   40.7068618
+  ],
+  "254150988": [
+   -74.1538872,
+   40.7069529
+  ],
+  "254150989": [
+   -74.1546077,
+   40.7073391
+  ],
+  "254150991": [
+   -74.1579419,
+   40.708601
+  ],
+  "254151436": [
+   -74.1531251,
+   40.7025824
+  ],
+  "254151437": [
+   -74.1530188,
+   40.7027341
+  ],
+  "254151438": [
+   -74.1523397,
+   40.7036792
+  ],
+  "254151439": [
+   -74.1514488,
+   40.7049518
+  ],
+  "254151440": [
+   -74.1511368,
+   40.7053828
+  ],
+  "254151441": [
+   -74.1509926,
+   40.7055483
+  ],
+  "254151442": [
+   -74.1506285,
+   40.7057662
+  ],
+  "254151444": [
+   -74.15045,
+   40.7058042
+  ],
+  "254151445": [
+   -74.1499201,
+   40.705757
+  ],
+  "254151447": [
+   -74.1497488,
+   40.7057113
+  ],
+  "254151448": [
+   -74.1495196,
+   40.7056431
+  ],
+  "254151676": [
+   -74.1556845,
+   40.6992219
+  ],
+  "254151679": [
+   -74.1549547,
+   40.7003151
+  ],
+  "254151680": [
+   -74.1548641,
+   40.7004645
+  ],
+  "254151682": [
+   -74.153643,
+   40.7026131
+  ],
+  "254151683": [
+   -74.1534514,
+   40.7028065
+  ],
+  "254151687": [
+   -74.1517964,
+   40.7044715
+  ],
+  "254151850": [
+   -74.1517802,
+   40.7089881
+  ],
+  "254151851": [
+   -74.1512003,
+   40.7091935
+  ],
+  "254151852": [
+   -74.1509358,
+   40.7092501
+  ],
+  "254151853": [
+   -74.1506077,
+   40.7092887
+  ],
+  "254151854": [
+   -74.1504993,
+   40.7092899
+  ],
+  "254151855": [
+   -74.1503138,
+   40.7092745
+  ],
+  "254151856": [
+   -74.1498797,
+   40.7091401
+  ],
+  "254151857": [
+   -74.1494727,
+   40.7087673
+  ],
+  "254151858": [
+   -74.1494035,
+   40.7086137
+  ],
+  "254151859": [
+   -74.1493676,
+   40.708469
+  ],
+  "254151860": [
+   -74.1493841,
+   40.7081868
+  ],
+  "254151861": [
+   -74.1494166,
+   40.7081007
+  ],
+  "254151862": [
+   -74.1494929,
+   40.7079574
+  ],
+  "254151864": [
+   -74.1509775,
+   40.7058109
+  ],
+  "254151866": [
+   -74.1524762,
+   40.7037328
+  ],
+  "254152238": [
+   -74.1574414,
+   40.6962767
+  ],
+  "254152242": [
+   -74.1555483,
+   40.6989023
+  ],
+  "254152243": [
+   -74.1548192,
+   40.6997586
+  ],
+  "254152244": [
+   -74.1546369,
+   40.7000145
+  ],
+  "254152245": [
+   -74.1535965,
+   40.7017362
+  ],
+  "254152450": [
+   -74.1516832,
+   40.7090914
+  ],
+  "254152451": [
+   -74.1514946,
+   40.7091927
+  ],
+  "254152452": [
+   -74.1513096,
+   40.7092709
+  ],
+  "254152453": [
+   -74.1510858,
+   40.7093416
+  ],
+  "254152454": [
+   -74.1506158,
+   40.7094187
+  ],
+  "254152455": [
+   -74.150372,
+   40.7094251
+  ],
+  "254152456": [
+   -74.1501658,
+   40.7094129
+  ],
+  "254152457": [
+   -74.1497377,
+   40.7093064
+  ],
+  "254152458": [
+   -74.1493622,
+   40.7090788
+  ],
+  "254152459": [
+   -74.1492502,
+   40.7089679
+  ],
+  "254152460": [
+   -74.1491283,
+   40.7087742
+  ],
+  "254152462": [
+   -74.1490383,
+   40.7084442
+  ],
+  "254152463": [
+   -74.1490562,
+   40.7081878
+  ],
+  "254152464": [
+   -74.1492124,
+   40.7078422
+  ],
+  "254152469": [
+   -74.1529605,
+   40.7026659
+  ],
+  "254152683": [
+   -74.1520673,
+   40.7088529
+  ],
+  "254153048": [
+   -74.148468,
+   40.7054061
+  ],
+  "254153270": [
+   -74.153094,
+   40.7052629
+  ],
+  "254153286": [
+   -74.152124,
+   40.7067512
+  ],
+  "254153363": [
+   -74.1530239,
+   40.7058317
+  ],
+  "254153636": [
+   -74.1521864,
+   40.7072185
+  ],
+  "254153649": [
+   -74.1500952,
+   40.7092228
+  ],
+  "254154173": [
+   -74.1526505,
+   40.7040134
+  ],
+  "254158370": [
+   -74.1405689,
+   40.7140307
+  ],
+  "254158372": [
+   -74.1415988,
+   40.7135591
+  ],
+  "254158373": [
+   -74.1421717,
+   40.7133324
+  ],
+  "254158374": [
+   -74.1453058,
+   40.7121308
+  ],
+  "254158375": [
+   -74.1468053,
+   40.7114781
+  ],
+  "254158376": [
+   -74.1477134,
+   40.7109891
+  ],
+  "254158377": [
+   -74.1482762,
+   40.7106432
+  ],
+  "254158378": [
+   -74.149172,
+   40.7100095
+  ],
+  "254158379": [
+   -74.1495408,
+   40.7097147
+  ],
+  "254158380": [
+   -74.149886,
+   40.7094186
+  ],
+  "254158381": [
+   -74.1508697,
+   40.7084354
+  ],
+  "254158382": [
+   -74.1515155,
+   40.7076285
+  ],
+  "254158383": [
+   -74.151928,
+   40.7070114
+  ],
+  "254158384": [
+   -74.1522695,
+   40.7064108
+  ],
+  "254158386": [
+   -74.1549042,
+   40.7015536
+  ],
+  "254158387": [
+   -74.1560129,
+   40.699739
+  ],
+  "254158388": [
+   -74.1565042,
+   40.699025
+  ],
+  "254158390": [
+   -74.1595161,
+   40.6947174
+  ],
+  "254158391": [
+   -74.1605081,
+   40.6932868
+  ],
+  "294592023": [
+   -74.139856,
+   40.701958
+  ],
+  "294592025": [
+   -74.1422974,
+   40.7027975
+  ],
+  "295512756": [
+   -74.1544198,
+   40.7007156
+  ],
+  "295512757": [
+   -74.1534069,
+   40.7025839
+  ],
+  "295512759": [
+   -74.1514409,
+   40.7060711
+  ],
+  "295512763": [
+   -74.1505329,
+   40.7075717
+  ],
+  "295512764": [
+   -74.1498187,
+   40.7085384
+  ],
+  "295512765": [
+   -74.1491728,
+   40.7092123
+  ],
+  "295512766": [
+   -74.1487134,
+   40.7096087
+  ],
+  "295512767": [
+   -74.1476774,
+   40.7103631
+  ],
+  "295512768": [
+   -74.1455925,
+   40.7114613
+  ],
+  "295512770": [
+   -74.138631,
+   40.714397
+  ],
+  "295512772": [
+   -74.1501361,
+   40.7073734
+  ],
+  "295512774": [
+   -74.1496647,
+   40.7084259
+  ],
+  "295526814": [
+   -74.1668148,
+   40.7103885
+  ],
+  "295526817": [
+   -74.165671,
+   40.7102759
+  ],
+  "295526825": [
+   -74.1642317,
+   40.7100991
+  ],
+  "295526851": [
+   -74.1613024,
+   40.7097806
+  ],
+  "295526853": [
+   -74.1602678,
+   40.7093182
+  ],
+  "295526854": [
+   -74.1619659,
+   40.7097223
+  ],
+  "295526862": [
+   -74.1712993,
+   40.7110388
+  ],
+  "296350372": [
+   -74.1671,
+   40.710728
+  ],
+  "296350373": [
+   -74.1645872,
+   40.7105259
+  ],
+  "296350374": [
+   -74.1625717,
+   40.7102299
+  ],
+  "296350376": [
+   -74.1611799,
+   40.7099088
+  ],
+  "296350377": [
+   -74.1660997,
+   40.7108003
+  ],
+  "298249254": [
+   -74.1471177,
+   40.7049594
+  ],
+  "298249291": [
+   -74.1443212,
+   40.7035239
+  ],
+  "298250337": [
+   -74.1491314,
+   40.7058644
+  ],
+  "298250583": [
+   -74.1473215,
+   40.7051831
+  ],
+  "298250584": [
+   -74.148462,
+   40.7056126
+  ],
+  "298250827": [
+   -74.1455723,
+   40.7043397
+  ],
+  "298250831": [
+   -74.1490588,
+   40.7059353
+  ],
+  "298250833": [
+   -74.1496812,
+   40.7062202
+  ],
+  "298250834": [
+   -74.1499018,
+   40.7063692
+  ],
+  "298250837": [
+   -74.1501846,
+   40.7067584
+  ],
+  "298250839": [
+   -74.150229,
+   40.7070377
+  ],
+  "298250840": [
+   -74.1502111,
+   40.7071851
+  ],
+  "298250857": [
+   -74.1441776,
+   40.7035642
+  ],
+  "298250858": [
+   -74.1459973,
+   40.7045611
+  ],
+  "298250861": [
+   -74.1494335,
+   40.7061001
+  ],
+  "298250862": [
+   -74.1500218,
+   40.7064887
+  ],
+  "298250863": [
+   -74.1501144,
+   40.7066156
+  ],
+  "298250864": [
+   -74.1502205,
+   40.7069033
+  ],
+  "298250865": [
+   -74.1501692,
+   40.7073109
+  ],
+  "298253474": [
+   -74.1413957,
+   40.713079
+  ],
+  "299019603": [
+   -74.1589362,
+   40.7098673
+  ],
+  "299021469": [
+   -74.1658161,
+   40.7106338
+  ],
+  "299021470": [
+   -74.1637293,
+   40.7104188
+  ],
+  "462682681": [
+   -74.160224,
+   40.6924419
+  ],
+  "462682687": [
+   -74.1495852,
+   40.7080783
+  ],
+  "462682688": [
+   -74.1495255,
+   40.7081795
+  ],
+  "462682689": [
+   -74.1494871,
+   40.7084138
+  ],
+  "462682690": [
+   -74.1495206,
+   40.7085758
+  ],
+  "462682693": [
+   -74.1498208,
+   40.7089841
+  ],
+  "462682694": [
+   -74.1503976,
+   40.7091608
+  ],
+  "462682695": [
+   -74.1511287,
+   40.7090327
+  ],
+  "462682696": [
+   -74.1513224,
+   40.7089564
+  ],
+  "462682697": [
+   -74.1520867,
+   40.7086224
+  ],
+  "462725664": [
+   -74.1387085,
+   40.7149179
+  ],
+  "462725666": [
+   -74.1391117,
+   40.7146482
+  ],
+  "462725667": [
+   -74.1408553,
+   40.7136911
+  ],
+  "462725668": [
+   -74.1417991,
+   40.7132811
+  ],
+  "462725671": [
+   -74.1450753,
+   40.7120289
+  ],
+  "462725673": [
+   -74.1460275,
+   40.7116422
+  ],
+  "462725675": [
+   -74.146651,
+   40.7113499
+  ],
+  "462725677": [
+   -74.1469511,
+   40.7111958
+  ],
+  "462725678": [
+   -74.1475438,
+   40.7108624
+  ],
+  "462725682": [
+   -74.1483915,
+   40.7103104
+  ],
+  "462725684": [
+   -74.1489194,
+   40.7099138
+  ],
+  "462725686": [
+   -74.1501733,
+   40.7087541
+  ],
+  "462725687": [
+   -74.1509576,
+   40.7077909
+  ],
+  "462725689": [
+   -74.1523728,
+   40.7056233
+  ],
+  "462725691": [
+   -74.1528383,
+   40.7048859
+  ],
+  "462725693": [
+   -74.1569508,
+   40.6977578
+  ],
+  "462725694": [
+   -74.1488043,
+   40.7092941
+  ],
+  "462725695": [
+   -74.148355,
+   40.7096681
+  ],
+  "462725696": [
+   -74.1473799,
+   40.7103464
+  ],
+  "462725698": [
+   -74.1462262,
+   40.7109838
+  ],
+  "462725700": [
+   -74.1411334,
+   40.7129921
+  ],
+  "462725702": [
+   -74.1389354,
+   40.7140185
+  ],
+  "462725703": [
+   -74.1373038,
+   40.7149674
+  ],
+  "470341792": [
+   -74.141319,
+   40.7134821
+  ],
+  "470341793": [
+   -74.1411265,
+   40.7133835
+  ],
+  "470341794": [
+   -74.1407205,
+   40.7133495
+  ],
+  "470341796": [
+   -74.140521,
+   40.7132424
+  ],
+  "470341797": [
+   -74.1504269,
+   40.7089072
+  ],
+  "470341804": [
+   -74.15254,
+   40.7068029
+  ],
+  "470341806": [
+   -74.1532734,
+   40.706364
+  ],
+  "533803797": [
+   -74.1626055,
+   40.6898682
+  ],
+  "533803972": [
+   -74.1628419,
+   40.6899647
+  ],
+  "533806169": [
+   -74.1572764,
+   40.6984382
+  ],
+  "533806171": [
+   -74.1577002,
+   40.6977563
+  ],
+  "533806177": [
+   -74.1584995,
+   40.6964249
+  ],
+  "534901796": [
+   -74.1379542,
+   40.7154847
+  ],
+  "703575055": [
+   -74.1579978,
+   40.7109747
+  ],
+  "703575236": [
+   -74.1619568,
+   40.7108547
+  ],
+  "703575273": [
+   -74.1589539,
+   40.7100556
+  ],
+  "703575274": [
+   -74.1588633,
+   40.7102379
+  ],
+  "703575275": [
+   -74.1586787,
+   40.7104213
+  ],
+  "703575331": [
+   -74.1689892,
+   40.7105324
+  ],
+  "703581431": [
+   -74.1525242,
+   40.7084485
+  ],
+  "703581432": [
+   -74.1530427,
+   40.7082943
+  ],
+  "703581433": [
+   -74.1533175,
+   40.7082309
+  ],
+  "703581434": [
+   -74.154021,
+   40.7081854
+  ],
+  "703581455": [
+   -74.1595862,
+   40.7092273
+  ],
+  "703581458": [
+   -74.1590403,
+   40.7088735
+  ],
+  "703581466": [
+   -74.1536323,
+   40.7080115
+  ],
+  "703581468": [
+   -74.1538121,
+   40.7080012
+  ],
+  "703581472": [
+   -74.1555131,
+   40.707744
+  ],
+  "703581478": [
+   -74.1529674,
+   40.7084575
+  ],
+  "703581486": [
+   -74.1604755,
+   40.7093776
+  ],
+  "703581487": [
+   -74.159892,
+   40.709195
+  ],
+  "703581491": [
+   -74.1600521,
+   40.7095589
+  ],
+  "703581493": [
+   -74.1594551,
+   40.7093416
+  ],
+  "703581498": [
+   -74.1602166,
+   40.7094434
+  ],
+  "703581502": [
+   -74.1586536,
+   40.7095559
+  ],
+  "703581504": [
+   -74.1587824,
+   40.7096606
+  ],
+  "703581512": [
+   -74.1596092,
+   40.7097327
+  ],
+  "703581513": [
+   -74.1607786,
+   40.7102473
+  ],
+  "1032774479": [
+   -74.1578654,
+   40.6956743
+  ],
+  "1032774583": [
+   -74.1553766,
+   40.7002933
+  ],
+  "1032774584": [
+   -74.1557994,
+   40.6995703
+  ],
+  "1032774585": [
+   -74.1564749,
+   40.6984789
+  ],
+  "1032774586": [
+   -74.1567089,
+   40.6981242
+  ],
+  "1032774974": [
+   -74.1553291,
+   40.7008137
+  ],
+  "1032775092": [
+   -74.1551672,
+   40.7002543
+  ],
+  "1032775232": [
+   -74.1556006,
+   40.7003694
+  ],
+  "1032775242": [
+   -74.1565117,
+   40.6995789
+  ],
+  "1032775326": [
+   -74.156886,
+   40.6990444
+  ],
+  "1032775329": [
+   -74.1570786,
+   40.698751
+  ],
+  "1032775383": [
+   -74.1567577,
+   40.698663
+  ],
+  "1032775429": [
+   -74.1573713,
+   40.6980858
+  ],
+  "1032775430": [
+   -74.1574306,
+   40.6979881
+  ],
+  "1032775431": [
+   -74.1575112,
+   40.69781
+  ],
+  "1032775432": [
+   -74.1575608,
+   40.697638
+  ],
+  "1032775433": [
+   -74.1577005,
+   40.6969744
+  ],
+  "1032775434": [
+   -74.1577699,
+   40.6968243
+  ],
+  "1032775446": [
+   -74.1593014,
+   40.6946723
+  ],
+  "1032775447": [
+   -74.1600865,
+   40.6935232
+  ],
+  "1032775450": [
+   -74.1571909,
+   40.697391
+  ],
+  "1032775456": [
+   -74.1593685,
+   40.6950774
+  ],
+  "1032776669": [
+   -74.1609506,
+   40.6926322
+  ],
+  "1032776673": [
+   -74.1614471,
+   40.6907591
+  ],
+  "1032776748": [
+   -74.1570991,
+   40.6971845
+  ],
+  "1032777084": [
+   -74.1533881,
+   40.7021498
+  ],
+  "1032777085": [
+   -74.1532768,
+   40.7023396
+  ],
+  "1032777398": [
+   -74.1550955,
+   40.6996002
+  ],
+  "1032777399": [
+   -74.1548611,
+   40.6999807
+  ],
+  "1032777400": [
+   -74.1533235,
+   40.703653
+  ],
+  "1032777401": [
+   -74.1530505,
+   40.7041435
+  ],
+  "1032777402": [
+   -74.1529027,
+   40.7035478
+  ],
+  "1032777884": [
+   -74.1521999,
+   40.7048105
+  ],
+  "1032781699": [
+   -74.1523746,
+   40.7034081
+  ],
+  "1032781715": [
+   -74.1533346,
+   40.7021321
+  ],
+  "1032781716": [
+   -74.153111,
+   40.7024711
+  ],
+  "1032792943": [
+   -74.1510583,
+   40.7082136
+  ],
+  "1032792944": [
+   -74.151596,
+   40.7075067
+  ],
+  "1032792965": [
+   -74.150837,
+   40.7088072
+  ],
+  "1032793022": [
+   -74.1517268,
+   40.7083755
+  ],
+  "1032793450": [
+   -74.1512887,
+   40.7073053
+  ],
+  "1032793688": [
+   -74.1504192,
+   40.708477
+  ],
+  "1032793689": [
+   -74.1507876,
+   40.7080224
+  ],
+  "1032793702": [
+   -74.1502226,
+   40.7084176
+  ],
+  "1032793870": [
+   -74.1505929,
+   40.7079638
+  ],
+  "1032794074": [
+   -74.1510977,
+   40.7072393
+  ],
+  "1032794390": [
+   -74.1503052,
+   40.7079112
+  ],
+  "1032794391": [
+   -74.1500667,
+   40.7082337
+  ],
+  "1032794796": [
+   -74.1507778,
+   40.7071793
+  ],
+  "1032795203": [
+   -74.1543045,
+   40.7072018
+  ],
+  "1032795204": [
+   -74.1540223,
+   40.7070437
+  ],
+  "1032796865": [
+   -74.1533288,
+   40.7077438
+  ],
+  "1032796867": [
+   -74.1534882,
+   40.7076386
+  ],
+  "1032796872": [
+   -74.1536618,
+   40.7074376
+  ],
+  "1032796878": [
+   -74.1535233,
+   40.7068717
+  ],
+  "1032796886": [
+   -74.1532431,
+   40.7067116
+  ],
+  "1032796893": [
+   -74.1522369,
+   40.706515
+  ],
+  "1032796895": [
+   -74.1519415,
+   40.7064601
+  ],
+  "1032797973": [
+   -74.1512157,
+   40.7057995
+  ],
+  "1032798886": [
+   -74.1499655,
+   40.7080893
+  ],
+  "1032798891": [
+   -74.1500619,
+   40.7079628
+  ],
+  "1032798897": [
+   -74.1502373,
+   40.707721
+  ],
+  "1032798901": [
+   -74.1504051,
+   40.7074662
+  ],
+  "1032798906": [
+   -74.1505406,
+   40.7072115
+  ],
+  "1032798910": [
+   -74.1506619,
+   40.7069389
+  ],
+  "1032798911": [
+   -74.1507663,
+   40.7066838
+  ],
+  "1032798912": [
+   -74.1508742,
+   40.7064246
+  ],
+  "1032798913": [
+   -74.151005,
+   40.7061422
+  ],
+  "1032798915": [
+   -74.1511306,
+   40.7059188
+  ],
+  "1032799533": [
+   -74.153692,
+   40.7065499
+  ],
+  "1032799536": [
+   -74.1532437,
+   40.7061369
+  ],
+  "1032800853": [
+   -74.1544894,
+   40.7071451
+  ],
+  "1032800856": [
+   -74.1541086,
+   40.7068804
+  ],
+  "1032800860": [
+   -74.1529927,
+   40.7056167
+  ],
+  "1032800869": [
+   -74.1530535,
+   40.705386
+  ],
+  "1032801087": [
+   -74.1530133,
+   40.7053729
+  ],
+  "1032803698": [
+   -74.1508741,
+   40.7056459
+  ],
+  "1032803702": [
+   -74.1502654,
+   40.70581
+  ],
+  "1038153420": [
+   -74.1423827,
+   40.7134347
+  ],
+  "1038153515": [
+   -74.1445324,
+   40.7118781
+  ],
+  "1038153684": [
+   -74.1442505,
+   40.711796
+  ],
+  "1038155628": [
+   -74.1479154,
+   40.7110742
+  ],
+  "1038155629": [
+   -74.1484428,
+   40.7107457
+  ],
+  "1038155630": [
+   -74.1489473,
+   40.7104007
+  ],
+  "1038155631": [
+   -74.1497825,
+   40.7097501
+  ],
+  "1038155632": [
+   -74.1501167,
+   40.7094577
+  ],
+  "1038155682": [
+   -74.1460683,
+   40.7120031
+  ],
+  "1038156094": [
+   -74.1458876,
+   40.7118969
+  ],
+  "1038156095": [
+   -74.1463384,
+   40.7116984
+  ],
+  "1038156096": [
+   -74.1472567,
+   40.7112458
+  ],
+  "1038156097": [
+   -74.148661,
+   40.7103864
+  ],
+  "1038156148": [
+   -74.1502445,
+   40.7090863
+  ],
+  "1038156225": [
+   -74.145645,
+   40.7118023
+  ],
+  "1038156382": [
+   -74.1481147,
+   40.7105004
+  ],
+  "1038156791": [
+   -74.1491647,
+   40.7097128
+  ],
+  "1038156792": [
+   -74.1496202,
+   40.7093085
+  ],
+  "1038156793": [
+   -74.1500266,
+   40.7089083
+  ],
+  "1038157675": [
+   -74.1451796,
+   40.7118193
+  ],
+  "1038158202": [
+   -74.1473175,
+   40.7108017
+  ],
+  "1038158203": [
+   -74.1467363,
+   40.7111221
+  ],
+  "1038159142": [
+   -74.1481565,
+   40.7102678
+  ],
+  "1038159672": [
+   -74.1496224,
+   40.7090606
+  ],
+  "1038159677": [
+   -74.1493984,
+   40.7092734
+  ],
+  "1038162105": [
+   -74.1482082,
+   40.7099976
+  ],
+  "1038162279": [
+   -74.1479055,
+   40.7100004
+  ],
+  "1038162909": [
+   -74.1494016,
+   40.7089894
+  ],
+  "1038162998": [
+   -74.1492382,
+   40.7088878
+  ],
+  "1038163247": [
+   -74.1471025,
+   40.7107124
+  ],
+  "1038163248": [
+   -74.1465201,
+   40.7110303
+  ],
+  "1038163389": [
+   -74.1485692,
+   40.7094968
+  ],
+  "1038163395": [
+   -74.1476429,
+   40.7101763
+  ],
+  "1038163400": [
+   -74.1471018,
+   40.7105146
+  ],
+  "1038163403": [
+   -74.146525,
+   40.7108342
+  ],
+  "1038163408": [
+   -74.1456097,
+   40.7112639
+  ],
+  "1038163409": [
+   -74.1452904,
+   40.7113955
+  ],
+  "1038163583": [
+   -74.1462232,
+   40.7111789
+  ],
+  "1038163584": [
+   -74.1459127,
+   40.7113223
+  ],
+  "1038163585": [
+   -74.1452762,
+   40.7115917
+  ],
+  "1038164743": [
+   -74.1493591,
+   40.7083285
+  ],
+  "1038164744": [
+   -74.1495818,
+   40.7089164
+  ],
+  "1038164745": [
+   -74.1497217,
+   40.7090402
+  ],
+  "1038164746": [
+   -74.151469,
+   40.7091123
+  ],
+  "1038164747": [
+   -74.1516885,
+   40.7090277
+  ],
+  "1038165076": [
+   -74.1507316,
+   40.7094085
+  ],
+  "1038165521": [
+   -74.1491591,
+   40.7079232
+  ],
+  "1038165522": [
+   -74.1490948,
+   40.7080594
+  ],
+  "1038165523": [
+   -74.1490389,
+   40.708314
+  ],
+  "1038165524": [
+   -74.1490708,
+   40.7086223
+  ],
+  "1038165566": [
+   -74.1495798,
+   40.709233
+  ],
+  "1038165567": [
+   -74.1499419,
+   40.7093744
+  ],
+  "1038168180": [
+   -74.1506158,
+   40.7091478
+  ],
+  "1038168183": [
+   -74.1509347,
+   40.7090899
+  ],
+  "1038168192": [
+   -74.1527792,
+   40.7083697
+  ],
+  "1038168211": [
+   -74.1535753,
+   40.7081913
+  ],
+  "1038168641": [
+   -74.1532344,
+   40.7083942
+  ],
+  "1038169800": [
+   -74.1494925,
+   40.708282
+  ],
+  "1038169805": [
+   -74.149586,
+   40.7087222
+  ],
+  "1038169806": [
+   -74.149684,
+   40.7088623
+  ],
+  "1038169815": [
+   -74.1499795,
+   40.7090729
+  ],
+  "1038169819": [
+   -74.1501939,
+   40.7091398
+  ],
+  "1038172704": [
+   -74.1530629,
+   40.7072739
+  ],
+  "1038172708": [
+   -74.1531047,
+   40.7073378
+  ],
+  "1038172709": [
+   -74.153134,
+   40.7074493
+  ],
+  "1038172712": [
+   -74.15313,
+   40.7075093
+  ],
+  "1038172714": [
+   -74.1530862,
+   40.7076189
+  ],
+  "1038172715": [
+   -74.1530029,
+   40.7077105
+  ],
+  "1038172718": [
+   -74.1529013,
+   40.7077697
+  ],
+  "1038172720": [
+   -74.1527498,
+   40.707815
+  ],
+  "1038172721": [
+   -74.1526475,
+   40.7078235
+  ],
+  "1038172724": [
+   -74.1525068,
+   40.7078066
+  ],
+  "1038172726": [
+   -74.1523805,
+   40.70776
+  ],
+  "1038172728": [
+   -74.1522803,
+   40.7076925
+  ],
+  "1038172730": [
+   -74.1522134,
+   40.7076074
+  ],
+  "1038172732": [
+   -74.1521743,
+   40.7075076
+  ],
+  "1038172735": [
+   -74.1521595,
+   40.7073849
+  ],
+  "1038172736": [
+   -74.1521698,
+   40.7072913
+  ],
+  "1038173068": [
+   -74.1529277,
+   40.7080957
+  ],
+  "1038173487": [
+   -74.1528055,
+   40.7068904
+  ],
+  "1038189944": [
+   -74.1499815,
+   40.7062691
+  ],
+  "1038189949": [
+   -74.1503994,
+   40.7069717
+  ],
+  "1038189954": [
+   -74.1503312,
+   40.7072863
+  ],
+  "1038190189": [
+   -74.1494408,
+   40.70598
+  ],
+  "1038190191": [
+   -74.1498356,
+   40.7061686
+  ],
+  "1050795904": [
+   -74.1395376,
+   40.7143872
+  ],
+  "1050795905": [
+   -74.1399701,
+   40.7141417
+  ],
+  "1050795906": [
+   -74.1404082,
+   40.7139086
+  ],
+  "1050797828": [
+   -74.1402427,
+   40.7135578
+  ],
+  "1050797833": [
+   -74.1398048,
+   40.7137673
+  ],
+  "1050798957": [
+   -74.1399267,
+   40.7135152
+  ],
+  "1050798959": [
+   -74.1393544,
+   40.7138
+  ],
+  "1050798964": [
+   -74.1383805,
+   40.7143255
+  ],
+  "1050798967": [
+   -74.137836,
+   40.7146372
+  ],
+  "1050801604": [
+   -74.1392902,
+   40.7150165
+  ],
+  "1050801607": [
+   -74.1402395,
+   40.7144204
+  ],
+  "1050801609": [
+   -74.1406719,
+   40.7141845
+  ],
+  "1050801611": [
+   -74.1412653,
+   40.7138971
+  ],
+  "1050801762": [
+   -74.1414727,
+   40.7134162
+  ],
+  "1050802150": [
+   -74.1410489,
+   40.7137986
+  ],
+  "1387832644": [
+   -74.1542887,
+   40.7009444
+  ],
+  "1792315005": [
+   -74.1539544,
+   40.7021148
+  ],
+  "1792315008": [
+   -74.1485316,
+   40.7053216
+  ],
+  "3248151591": [
+   -74.1600908,
+   40.7099344
+  ],
+  "3248151593": [
+   -74.162014,
+   40.7101174
+  ],
+  "3248151594": [
+   -74.1603438,
+   40.7100455
+  ],
+  "3248152795": [
+   -74.1440504,
+   40.7033891
+  ],
+  "3656165910": [
+   -74.1647095,
+   40.6926027
+  ],
+  "3739340154": [
+   -74.1652852,
+   40.6976829
+  ],
+  "3739340167": [
+   -74.1630783,
+   40.6951653
+  ],
+  "3739340180": [
+   -74.1620462,
+   40.702786
+  ],
+  "3961798055": [
+   -74.1687465,
+   40.6862488
+  ],
+  "4346624299": [
+   -74.1585875,
+   40.7105042
+  ],
+  "4346624302": [
+   -74.1584786,
+   40.7105974
+  ],
+  "4346624307": [
+   -74.1589417,
+   40.7101043
+  ],
+  "4346624308": [
+   -74.1588958,
+   40.7101937
+  ],
+  "4346624317": [
+   -74.1588596,
+   40.7097446
+  ],
+  "4346624324": [
+   -74.1589218,
+   40.7101496
+  ],
+  "4346624325": [
+   -74.1588924,
+   40.7097862
+  ],
+  "4346624330": [
+   -74.1587838,
+   40.7103222
+  ],
+  "4346624333": [
+   -74.1589184,
+   40.709827
+  ],
+  "4346624334": [
+   -74.158827,
+   40.709704
+  ],
+  "4346624340": [
+   -74.1589479,
+   40.7099067
+  ],
+  "4346624342": [
+   -74.1589549,
+   40.7099523
+  ],
+  "4346624345": [
+   -74.1583126,
+   40.7107316
+  ],
+  "4346624350": [
+   -74.1589558,
+   40.7100071
+  ],
+  "4346642924": [
+   -74.1616806,
+   40.709666
+  ],
+  "4346642925": [
+   -74.161438,
+   40.7096134
+  ],
+  "4346646891": [
+   -74.1618521,
+   40.7099182
+  ],
+  "4346646900": [
+   -74.1615823,
+   40.7098527
+  ],
+  "4349332489": [
+   -74.1598449,
+   40.7098302
+  ],
+  "4349332490": [
+   -74.1605669,
+   40.7101476
+  ],
+  "4349334199": [
+   -74.1587207,
+   40.7096082
+  ],
+  "4349338118": [
+   -74.1591712,
+   40.7093808
+  ],
+  "4349338122": [
+   -74.1588724,
+   40.7094595
+  ],
+  "4349338132": [
+   -74.1593482,
+   40.7094488
+  ],
+  "4349338133": [
+   -74.1595462,
+   40.7095237
+  ],
+  "4349338191": [
+   -74.1594425,
+   40.7090284
+  ],
+  "4349338192": [
+   -74.1596456,
+   40.7091054
+  ],
+  "4349338193": [
+   -74.1597777,
+   40.7091547
+  ],
+  "4349338194": [
+   -74.1601464,
+   40.7092801
+  ],
+  "4349338196": [
+   -74.1602929,
+   40.7093261
+  ],
+  "4349338198": [
+   -74.1600149,
+   40.7092369
+  ],
+  "4349339791": [
+   -74.1600823,
+   40.7093984
+  ],
+  "4349339792": [
+   -74.1594067,
+   40.7091587
+  ],
+  "4349339793": [
+   -74.1599228,
+   40.7093437
+  ],
+  "4349339794": [
+   -74.159744,
+   40.7092835
+  ],
+  "4349343592": [
+   -74.1597126,
+   40.7094396
+  ],
+  "4349343594": [
+   -74.1590686,
+   40.7091868
+  ],
+  "4349343596": [
+   -74.1548633,
+   40.7077426
+  ],
+  "4349343598": [
+   -74.1591901,
+   40.7092378
+  ],
+  "4349343600": [
+   -74.1599463,
+   40.7095226
+  ],
+  "4349343602": [
+   -74.1598366,
+   40.7094838
+  ],
+  "4349343605": [
+   -74.1553432,
+   40.7079732
+  ],
+  "4349343608": [
+   -74.1544019,
+   40.7075593
+  ],
+  "4349343609": [
+   -74.1531017,
+   40.7080699
+  ],
+  "4349343611": [
+   -74.1547097,
+   40.7076766
+  ],
+  "4349343612": [
+   -74.1534614,
+   40.7080257
+  ],
+  "4349343613": [
+   -74.159585,
+   40.7093923
+  ],
+  "4349343614": [
+   -74.1589456,
+   40.7091344
+  ],
+  "4349343615": [
+   -74.1593276,
+   40.7092928
+  ],
+  "4349343617": [
+   -74.1523728,
+   40.7082073
+  ],
+  "4349343618": [
+   -74.155023,
+   40.7078191
+  ],
+  "4349353282": [
+   -74.1665181,
+   40.7103608
+  ],
+  "4349353285": [
+   -74.1522007,
+   40.7085736
+  ],
+  "4349353286": [
+   -74.1536985,
+   40.7081805
+  ],
+  "4349353287": [
+   -74.1515869,
+   40.7091441
+  ],
+  "4349353288": [
+   -74.1631031,
+   40.7099292
+  ],
+  "4349353289": [
+   -74.1538074,
+   40.7081778
+  ],
+  "4349353291": [
+   -74.1636726,
+   40.7100168
+  ],
+  "4349353292": [
+   -74.1659613,
+   40.7103059
+  ],
+  "4349353294": [
+   -74.1514025,
+   40.7092354
+  ],
+  "4349353295": [
+   -74.155388,
+   40.7084392
+  ],
+  "4349353297": [
+   -74.1504077,
+   40.7092856
+  ],
+  "4349353298": [
+   -74.167704,
+   40.7104565
+  ],
+  "4349353300": [
+   -74.1526573,
+   40.7084045
+  ],
+  "4349353301": [
+   -74.1522772,
+   40.7087383
+  ],
+  "4349353303": [
+   -74.1507286,
+   40.7091321
+  ],
+  "4349353304": [
+   -74.1528464,
+   40.708495
+  ],
+  "4349353307": [
+   -74.1671129,
+   40.7104121
+  ],
+  "4349353309": [
+   -74.1510304,
+   40.7090619
+  ],
+  "4349353310": [
+   -74.1653859,
+   40.7102437
+  ],
+  "4349353311": [
+   -74.1539116,
+   40.7081794
+  ],
+  "4349353312": [
+   -74.1611672,
+   40.7095482
+  ],
+  "4349353313": [
+   -74.1530911,
+   40.7084276
+  ],
+  "4349353314": [
+   -74.1510708,
+   40.7092236
+  ],
+  "4349353316": [
+   -74.1628173,
+   40.709883
+  ],
+  "4349353318": [
+   -74.1526716,
+   40.7085611
+  ],
+  "4349353322": [
+   -74.1639587,
+   40.7100592
+  ],
+  "4349353323": [
+   -74.1679966,
+   40.7104758
+  ],
+  "4349353324": [
+   -74.1523146,
+   40.7085264
+  ],
+  "4349353325": [
+   -74.1508559,
+   40.7092631
+  ],
+  "4349353329": [
+   -74.1648121,
+   40.7101749
+  ],
+  "4349353330": [
+   -74.1608279,
+   40.7094659
+  ],
+  "4349353331": [
+   -74.1523843,
+   40.7086866
+  ],
+  "4349353334": [
+   -74.1531889,
+   40.7082577
+  ],
+  "4349353336": [
+   -74.1534592,
+   40.7082053
+  ],
+  "4349353340": [
+   -74.150829,
+   40.7091156
+  ],
+  "4349353341": [
+   -74.1674055,
+   40.7104344
+  ],
+  "4349353344": [
+   -74.1511922,
+   40.7093098
+  ],
+  "4349353345": [
+   -74.1509662,
+   40.7093685
+  ],
+  "4349353346": [
+   -74.1633848,
+   40.7099731
+  ],
+  "4349353350": [
+   -74.1515461,
+   40.7090836
+  ],
+  "4349353352": [
+   -74.1662356,
+   40.7103331
+  ],
+  "4349353354": [
+   -74.1645292,
+   40.7101394
+  ],
+  "4349353355": [
+   -74.1525127,
+   40.708628
+  ],
+  "4349353356": [
+   -74.1529177,
+   40.7083292
+  ],
+  "4349353357": [
+   -74.151333,
+   40.7091567
+  ],
+  "4349353358": [
+   -74.1533556,
+   40.708371
+  ],
+  "4349362904": [
+   -74.1642918,
+   40.710491
+  ],
+  "4349362908": [
+   -74.1634514,
+   40.710379
+  ],
+  "4349362910": [
+   -74.1631616,
+   40.7103341
+  ],
+  "4349362915": [
+   -74.1617425,
+   40.7100535
+  ],
+  "4349362919": [
+   -74.1606229,
+   40.7097465
+  ],
+  "4349362930": [
+   -74.1651363,
+   40.7105799
+  ],
+  "4349362931": [
+   -74.1622854,
+   40.7101749
+  ],
+  "4349362933": [
+   -74.1654172,
+   40.710604
+  ],
+  "4349362934": [
+   -74.1614757,
+   40.7099866
+  ],
+  "4349362940": [
+   -74.1628593,
+   40.7102833
+  ],
+  "4349362945": [
+   -74.1659749,
+   40.7106487
+  ],
+  "4349362946": [
+   -74.1609095,
+   40.7098337
+  ],
+  "4349362954": [
+   -74.1603548,
+   40.7096604
+  ],
+  "4349362960": [
+   -74.1639994,
+   40.7104554
+  ],
+  "4349362961": [
+   -74.1648628,
+   40.710554
+  ],
+  "4349366290": [
+   -74.1601094,
+   40.7097239
+  ],
+  "4349366293": [
+   -74.1620977,
+   40.7102726
+  ],
+  "4349366298": [
+   -74.1599505,
+   40.7096693
+  ],
+  "4349366300": [
+   -74.160717,
+   40.709918
+  ],
+  "4349366302": [
+   -74.1689828,
+   40.7109671
+  ],
+  "4349366304": [
+   -74.1646544,
+   40.7106736
+  ],
+  "4349366305": [
+   -74.1626577,
+   40.7103832
+  ],
+  "4349366306": [
+   -74.1629505,
+   40.7104355
+  ],
+  "4349366307": [
+   -74.1604101,
+   40.7098232
+  ],
+  "4349366308": [
+   -74.1605607,
+   40.709871
+  ],
+  "4349366309": [
+   -74.1632165,
+   40.7104791
+  ],
+  "4349366310": [
+   -74.1640767,
+   40.710604
+  ],
+  "4349366312": [
+   -74.1684115,
+   40.7109415
+  ],
+  "4349366313": [
+   -74.1666911,
+   40.710841
+  ],
+  "4349366315": [
+   -74.1655258,
+   40.7107555
+  ],
+  "4349366317": [
+   -74.1635128,
+   40.7105259
+  ],
+  "4349366318": [
+   -74.1707104,
+   40.711026
+  ],
+  "4349366321": [
+   -74.1643756,
+   40.7106416
+  ],
+  "4349366322": [
+   -74.1612619,
+   40.7100722
+  ],
+  "4349366323": [
+   -74.1615419,
+   40.7101441
+  ],
+  "4349366324": [
+   -74.1710041,
+   40.7110322
+  ],
+  "4349366325": [
+   -74.1672409,
+   40.7108766
+  ],
+  "4349366329": [
+   -74.1695844,
+   40.7109913
+  ],
+  "4349366333": [
+   -74.1704204,
+   40.7110177
+  ],
+  "4349366334": [
+   -74.161811,
+   40.7102083
+  ],
+  "4349366335": [
+   -74.1701382,
+   40.7110105
+  ],
+  "4349366338": [
+   -74.1649491,
+   40.7107047
+  ],
+  "4697130793": [
+   -74.1700794,
+   40.6901285
+  ],
+  "4697130799": [
+   -74.1694474,
+   40.6911244
+  ],
+  "4698512776": [
+   -74.1621737,
+   40.7015699
+  ],
+  "4698566090": [
+   -74.1605536,
+   40.6991365
+  ],
+  "4698566093": [
+   -74.1587584,
+   40.7019595
+  ],
+  "4698568539": [
+   -74.1572185,
+   40.7012532
+  ],
+  "4698568541": [
+   -74.1568923,
+   40.7012314
+  ],
+  "4698658798": [
+   -74.1618747,
+   40.6970579
+  ],
+  "4698669323": [
+   -74.1639238,
+   40.6998278
+  ],
+  "4698669324": [
+   -74.1627941,
+   40.701611
+  ],
+  "4698676177": [
+   -74.1591404,
+   40.7013649
+  ],
+  "4698676178": [
+   -74.1680811,
+   40.7019613
+  ],
+  "4698676184": [
+   -74.1665658,
+   40.7018609
+  ],
+  "4698676490": [
+   -74.1741347,
+   40.7023624
+  ],
+  "4698676500": [
+   -74.1727592,
+   40.7022712
+  ],
+  "4698676511": [
+   -74.1728916,
+   40.70228
+  ],
+  "4999748758": [
+   -74.1524507,
+   40.7065885
+  ],
+  "5028921955": [
+   -74.1807013,
+   40.7027989
+  ],
+  "5028921956": [
+   -74.1644534,
+   40.6989933
+  ],
+  "5028921957": [
+   -74.1621827,
+   40.7025715
+  ],
+  "5028921958": [
+   -74.1613718,
+   40.6978485
+  ],
+  "5028921959": [
+   -74.1585382,
+   40.7023019
+  ],
+  "5028921961": [
+   -74.1565496,
+   40.7012084
+  ],
+  "5028921962": [
+   -74.1573909,
+   40.7012648
+  ],
+  "5028921963": [
+   -74.1723765,
+   40.6805354
+  ],
+  "5028921965": [
+   -74.175458,
+   40.6816764
+  ],
+  "5091732422": [
+   -74.1530131,
+   40.7072172
+  ],
+  "5091732423": [
+   -74.150087,
+   40.7057931
+  ],
+  "5091732424": [
+   -74.1507905,
+   40.7056966
+  ],
+  "5091732425": [
+   -74.1534696,
+   40.7068315
+  ],
+  "5091732426": [
+   -74.1537309,
+   40.7024988
+  ],
+  "5091732427": [
+   -74.157477,
+   40.6978933
+  ],
+  "5091732428": [
+   -74.153109,
+   40.7075792
+  ],
+  "5091732429": [
+   -74.1529679,
+   40.7077344
+  ],
+  "5091732430": [
+   -74.1536982,
+   40.7071295
+  ],
+  "5091732431": [
+   -74.1535359,
+   40.7027269
+  ],
+  "5091732432": [
+   -74.1531338,
+   40.7074809
+  ],
+  "5091732434": [
+   -74.1575424,
+   40.6977135
+  ],
+  "5091732435": [
+   -74.1510441,
+   40.7054972
+  ],
+  "5091732436": [
+   -74.153119,
+   40.7073727
+  ],
+  "5091732437": [
+   -74.1536927,
+   40.7073674
+  ],
+  "5091732438": [
+   -74.1509337,
+   40.7056017
+  ],
+  "5091732439": [
+   -74.1536486,
+   40.7070152
+  ],
+  "5091732440": [
+   -74.15767,
+   40.6970714
+  ],
+  "5091732441": [
+   -74.153145,
+   40.706679
+  ],
+  "5091732442": [
+   -74.1537148,
+   40.707249
+  ],
+  "5091732443": [
+   -74.1577223,
+   40.6969185
+  ],
+  "5091732447": [
+   -74.1533249,
+   40.7067467
+  ],
+  "5091732448": [
+   -74.1527114,
+   40.7078199
+  ],
+  "5091732449": [
+   -74.1535598,
+   40.7069046
+  ],
+  "7024813611": [
+   -74.154205,
+   40.708012
+  ],
+  "7024813612": [
+   -74.1545836,
+   40.7080852
+  ],
+  "7138430993": [
+   -74.1573321,
+   40.7088168
+  ],
+  "8897959413": [
+   -74.1562459,
+   40.6978869
+  ],
+  "8962126962": [
+   -74.1567446,
+   40.6977074
+  ],
+  "9198708838": [
+   -74.153064,
+   40.7069804
+  ],
+  "9198708839": [
+   -74.1540482,
+   40.7073133
+  ],
+  "9198708841": [
+   -74.1541582,
+   40.7071246
+  ],
+  "9198708842": [
+   -74.15365,
+   40.7067581
+  ],
+  "9198708843": [
+   -74.1534418,
+   40.706548
+  ],
+  "9198708852": [
+   -74.1510508,
+   40.7060494
+  ],
+  "9198708853": [
+   -74.1546222,
+   40.7072255
+  ],
+  "9198708854": [
+   -74.1539246,
+   40.7067386
+  ],
+  "9198708855": [
+   -74.1533652,
+   40.7062599
+  ],
+  "9198708856": [
+   -74.1530539,
+   40.7058922
+  ],
+  "9198708857": [
+   -74.1530034,
+   40.7057689
+  ],
+  "9198708858": [
+   -74.1529979,
+   40.7055557
+  ],
+  "9198708859": [
+   -74.152667,
+   40.7061074
+  ],
+  "9198708860": [
+   -74.1522134,
+   40.7071402
+  ],
+  "9198708861": [
+   -74.1521642,
+   40.7073215
+  ],
+  "9198708862": [
+   -74.1521624,
+   40.7074473
+  ],
+  "9198708863": [
+   -74.1521898,
+   40.7075573
+  ],
+  "9198708864": [
+   -74.1522416,
+   40.7076504
+  ],
+  "9198708865": [
+   -74.1523284,
+   40.7077299
+  ],
+  "9198708866": [
+   -74.1524413,
+   40.7077859
+  ],
+  "9198708867": [
+   -74.1525803,
+   40.7078206
+  ],
+  "9198708868": [
+   -74.1528258,
+   40.7077981
+  ],
+  "9198708869": [
+   -74.1530631,
+   40.7076509
+  ],
+  "9198708870": [
+   -74.1529265,
+   40.7070253
+  ],
+  "9198708871": [
+   -74.1524881,
+   40.7068765
+  ],
+  "9198708872": [
+   -74.1487295,
+   40.7055827
+  ],
+  "9198708873": [
+   -74.1484085,
+   40.7054652
+  ],
+  "9198708874": [
+   -74.1480802,
+   40.7053446
+  ],
+  "9198708875": [
+   -74.1474276,
+   40.7050879
+  ],
+  "9198708876": [
+   -74.1467775,
+   40.7048175
+  ],
+  "9198708877": [
+   -74.1461567,
+   40.7045156
+  ],
+  "9198708879": [
+   -74.1534504,
+   40.7072112
+  ],
+  "9198708880": [
+   -74.153963,
+   40.7073949
+  ],
+  "9198708881": [
+   -74.1536469,
+   40.7072829
+  ],
+  "9198708882": [
+   -74.1511772,
+   40.7063361
+  ],
+  "9198708883": [
+   -74.1512364,
+   40.7062591
+  ],
+  "9198708884": [
+   -74.1488166,
+   40.7055252
+  ],
+  "9198708893": [
+   -74.1479983,
+   40.7052325
+  ],
+  "9198708894": [
+   -74.1478197,
+   40.7051626
+  ],
+  "9198708895": [
+   -74.1450498,
+   40.7038756
+  ],
+  "9198708899": [
+   -74.1470389,
+   40.7048388
+  ],
+  "9198708900": [
+   -74.146419,
+   40.7045559
+  ],
+  "9198708902": [
+   -74.145666,
+   40.7041814
+  ],
+  "9198708904": [
+   -74.147568,
+   40.7053107
+  ],
+  "9198708905": [
+   -74.1475918,
+   40.705276
+  ],
+  "9198708906": [
+   -74.1483844,
+   40.7056548
+  ],
+  "9198708909": [
+   -74.1492705,
+   40.7060255
+  ],
+  "9198708910": [
+   -74.1496226,
+   40.7061907
+  ],
+  "9198708911": [
+   -74.1497905,
+   40.7062864
+  ],
+  "9198708912": [
+   -74.1493497,
+   40.7059458
+  ],
+  "9198708913": [
+   -74.1495911,
+   40.7060428
+  ],
+  "9198708914": [
+   -74.1497502,
+   40.7061198
+  ],
+  "9198708915": [
+   -74.1498953,
+   40.7062068
+  ],
+  "9198708916": [
+   -74.1500333,
+   40.7063098
+  ],
+  "9198711817": [
+   -74.1501476,
+   40.7064196
+  ],
+  "9198711818": [
+   -74.1499517,
+   40.7064144
+  ],
+  "9198711819": [
+   -74.1500637,
+   40.7065412
+  ],
+  "9198711820": [
+   -74.1501531,
+   40.706686
+  ],
+  "9198711821": [
+   -74.1502045,
+   40.7068255
+  ],
+  "9198711822": [
+   -74.1502577,
+   40.7065621
+  ],
+  "9198711823": [
+   -74.150351,
+   40.7067372
+  ],
+  "9198711824": [
+   -74.1503948,
+   40.7068953
+  ],
+  "9198711825": [
+   -74.1503946,
+   40.7070498
+  ],
+  "9198711826": [
+   -74.1503605,
+   40.7072048
+  ],
+  "9198711827": [
+   -74.1502928,
+   40.7073746
+  ],
+  "9198711828": [
+   -74.1499653,
+   40.7079393
+  ],
+  "9198711829": [
+   -74.150227,
+   40.7069609
+  ],
+  "9198711830": [
+   -74.1502244,
+   40.7071111
+  ],
+  "9198711831": [
+   -74.1501924,
+   40.7072507
+  ],
+  "9198711832": [
+   -74.1500791,
+   40.707461
+  ],
+  "9198711833": [
+   -74.1500345,
+   40.7075191
+  ],
+  "9198711834": [
+   -74.1495576,
+   40.7081192
+  ],
+  "9198711835": [
+   -74.1495017,
+   40.7082448
+  ],
+  "9198711836": [
+   -74.1494844,
+   40.7083586
+  ],
+  "9198711840": [
+   -74.1463284,
+   40.7047248
+  ],
+  "9198711845": [
+   -74.1458266,
+   40.7044718
+  ],
+  "9198711850": [
+   -74.1435277,
+   40.7032732
+  ],
+  "9198711851": [
+   -74.1432642,
+   40.7031616
+  ],
+  "9198711852": [
+   -74.1437346,
+   40.7032398
+  ],
+  "9198711853": [
+   -74.1434577,
+   40.7031167
+  ],
+  "9198711854": [
+   -74.1427923,
+   40.7028452
+  ],
+  "9198711855": [
+   -74.1426252,
+   40.7029174
+  ],
+  "9198711856": [
+   -74.1424657,
+   40.7027308
+  ],
+  "9198711857": [
+   -74.1236334,
+   40.6969689
+  ],
+  "9198711858": [
+   -74.1236618,
+   40.6968951
+  ],
+  "9198711859": [
+   -74.1304453,
+   40.6989271
+  ],
+  "9198711860": [
+   -74.1304109,
+   40.6989867
+  ],
+  "9198711861": [
+   -74.1289735,
+   40.6985545
+  ],
+  "9198711862": [
+   -74.1290022,
+   40.6984895
+  ],
+  "9198711863": [
+   -74.1280167,
+   40.6982685
+  ],
+  "9198711864": [
+   -74.1280488,
+   40.6982028
+  ],
+  "9198711865": [
+   -74.1270621,
+   40.6979832
+  ],
+  "9198711866": [
+   -74.1270957,
+   40.6979165
+  ],
+  "9198711867": [
+   -74.1247727,
+   40.697306
+  ],
+  "9198711868": [
+   -74.1248008,
+   40.6972339
+  ],
+  "9198711869": [
+   -74.1373424,
+   40.7010342
+  ],
+  "9198711870": [
+   -74.137299,
+   40.701142
+  ],
+  "9198711871": [
+   -74.1379024,
+   40.701203
+  ],
+  "9198711872": [
+   -74.1378245,
+   40.7012999
+  ],
+  "9198711873": [
+   -74.1384012,
+   40.7013568
+  ],
+  "9198711874": [
+   -74.1383422,
+   40.7014626
+  ],
+  "9198711875": [
+   -74.1389141,
+   40.7015167
+  ],
+  "9198711876": [
+   -74.1388584,
+   40.7016213
+  ],
+  "9198711877": [
+   -74.1394004,
+   40.7016789
+  ],
+  "9198711878": [
+   -74.1393354,
+   40.7017798
+  ],
+  "9198711879": [
+   -74.1519129,
+   40.7043431
+  ],
+  "9198711880": [
+   -74.151877,
+   40.7043245
+  ],
+  "9198711881": [
+   -74.1522997,
+   40.7038815
+  ],
+  "9198711882": [
+   -74.1531987,
+   40.7024677
+  ],
+  "9198711885": [
+   -74.1532031,
+   40.702342
+  ],
+  "9198711886": [
+   -74.1528002,
+   40.7028644
+  ],
+  "9198711887": [
+   -74.1522015,
+   40.7036427
+  ],
+  "9198711888": [
+   -74.1520097,
+   40.7039092
+  ],
+  "9198711889": [
+   -74.1510381,
+   40.7052875
+  ],
+  "9198711890": [
+   -74.1506828,
+   40.7057594
+  ],
+  "9198711891": [
+   -74.1503228,
+   40.7062385
+  ],
+  "9198711892": [
+   -74.1499607,
+   40.7067609
+  ],
+  "9198711893": [
+   -74.1491228,
+   40.7079925
+  ],
+  "9198711894": [
+   -74.1490737,
+   40.7081222
+  ],
+  "9198711895": [
+   -74.1490446,
+   40.7082491
+  ],
+  "9198711896": [
+   -74.1490372,
+   40.7083802
+  ],
+  "9198711897": [
+   -74.1490482,
+   40.7085268
+  ],
+  "9198711898": [
+   -74.1490949,
+   40.7086918
+  ],
+  "9198711899": [
+   -74.1523406,
+   40.703907
+  ],
+  "9198711900": [
+   -74.1521372,
+   40.7041893
+  ],
+  "9198711902": [
+   -74.1494515,
+   40.7080289
+  ],
+  "9198711903": [
+   -74.1493666,
+   40.7082573
+  ],
+  "9198711904": [
+   -74.1493602,
+   40.7083997
+  ],
+  "9198711905": [
+   -74.149381,
+   40.7085382
+  ],
+  "9198711906": [
+   -74.1500656,
+   40.7091053
+  ],
+  "9198711907": [
+   -74.1499025,
+   40.7090365
+  ],
+  "9198711908": [
+   -74.1497581,
+   40.708937
+  ],
+  "9198711909": [
+   -74.1495023,
+   40.7085036
+  ],
+  "9198711910": [
+   -74.1495479,
+   40.7086438
+  ],
+  "9198711911": [
+   -74.149634,
+   40.7087949
+  ],
+  "9198711912": [
+   -74.1502897,
+   40.7091552
+  ],
+  "9198711913": [
+   -74.1505079,
+   40.7091567
+  ],
+  "9198711914": [
+   -74.1499666,
+   40.7091802
+  ],
+  "9198711915": [
+   -74.1494451,
+   40.7087165
+  ],
+  "9198711916": [
+   -74.1495307,
+   40.7088547
+  ],
+  "9198711917": [
+   -74.1496501,
+   40.7089819
+  ],
+  "9198711918": [
+   -74.1497933,
+   40.7090906
+  ],
+  "9198711919": [
+   -74.1502009,
+   40.7092504
+  ],
+  "9198711920": [
+   -74.1512276,
+   40.7089967
+  ],
+  "9198711921": [
+   -74.1507316,
+   40.7092797
+  ],
+  "9198711922": [
+   -74.1518123,
+   40.7090172
+  ],
+  "9198711923": [
+   -74.149824,
+   40.7093391
+  ],
+  "9198711924": [
+   -74.1496621,
+   40.7092736
+  ],
+  "9198711925": [
+   -74.1495011,
+   40.7091842
+  ],
+  "9198711926": [
+   -74.1494229,
+   40.7091279
+  ],
+  "9198711927": [
+   -74.1492915,
+   40.7090116
+  ],
+  "9198711928": [
+   -74.1491886,
+   40.708877
+  ],
+  "9198711929": [
+   -74.1500521,
+   40.709396
+  ],
+  "9198711930": [
+   -74.1502666,
+   40.7094212
+  ],
+  "9198711931": [
+   -74.1504857,
+   40.7094243
+  ],
+  "9198711932": [
+   -74.1508521,
+   40.70939
+  ],
+  "9198711933": [
+   -74.1524196,
+   40.7084873
+  ],
+  "9198711934": [
+   -74.1534585,
+   40.7083578
+  ],
+  "9198711936": [
+   -74.1550449,
+   40.7001726
+  ],
+  "9198711937": [
+   -74.1546997,
+   40.6999222
+  ],
+  "9198711938": [
+   -74.1552316,
+   40.6992044
+  ],
+  "9198711939": [
+   -74.1549666,
+   40.6995628
+  ],
+  "9198711940": [
+   -74.1550581,
+   40.6994448
+  ],
+  "9198711941": [
+   -74.15516,
+   40.699307
+  ],
+  "9198711942": [
+   -74.155329,
+   40.6992359
+  ],
+  "9198711943": [
+   -74.1546398,
+   40.7003409
+  ],
+  "9198711951": [
+   -74.1558257,
+   40.7005323
+  ],
+  "9198711952": [
+   -74.1557767,
+   40.700512
+  ],
+  "9198711953": [
+   -74.1553931,
+   40.7011488
+  ],
+  "9198711954": [
+   -74.1551516,
+   40.7015482
+  ],
+  "9198711955": [
+   -74.1549367,
+   40.7019201
+  ],
+  "9198711956": [
+   -74.1547098,
+   40.7023123
+  ],
+  "9198711957": [
+   -74.154505,
+   40.7026759
+  ],
+  "9198711958": [
+   -74.1564203,
+   40.6995293
+  ],
+  "9198711959": [
+   -74.1566784,
+   40.699343
+  ],
+  "9198711960": [
+   -74.157508,
+   40.6980667
+  ],
+  "9198711961": [
+   -74.1579358,
+   40.6973578
+  ],
+  "9198711962": [
+   -74.1581601,
+   40.6969791
+  ],
+  "9198711963": [
+   -74.1589206,
+   40.6952255
+  ],
+  "9198711964": [
+   -74.1586594,
+   40.6955905
+  ],
+  "9198711965": [
+   -74.1599981,
+   40.6935057
+  ],
+  "9198711966": [
+   -74.1621115,
+   40.6905787
+  ],
+  "9198711967": [
+   -74.161921,
+   40.6905135
+  ],
+  "9198711968": [
+   -74.1612832,
+   40.6917361
+  ],
+  "9198711969": [
+   -74.1610955,
+   40.6916748
+  ],
+  "9198711970": [
+   -74.157587,
+   40.6964868
+  ],
+  "9198711971": [
+   -74.1557331,
+   40.6992951
+  ],
+  "9198711972": [
+   -74.1528472,
+   40.7044901
+  ],
+  "9198711973": [
+   -74.1522098,
+   40.7055222
+  ],
+  "9198711974": [
+   -74.150417,
+   40.7081899
+  ],
+  "9198711975": [
+   -74.1507663,
+   40.7077284
+  ],
+  "9198711976": [
+   -74.1512577,
+   40.7069996
+  ],
+  "9198711977": [
+   -74.1574397,
+   40.6970323
+  ],
+  "9198711978": [
+   -74.1576922,
+   40.6966747
+  ],
+  "9198711979": [
+   -74.1579398,
+   40.6963273
+  ],
+  "9198711980": [
+   -74.1581985,
+   40.6959697
+  ],
+  "9198711981": [
+   -74.1562361,
+   40.6988556
+  ],
+  "9198711982": [
+   -74.1560273,
+   40.6991979
+  ],
+  "9198711983": [
+   -74.1555771,
+   40.6999393
+  ],
+  "9198711984": [
+   -74.1534679,
+   40.7037841
+  ],
+  "9198711985": [
+   -74.1551537,
+   40.7006756
+  ],
+  "9198711986": [
+   -74.1549551,
+   40.7010378
+  ],
+  "9198711987": [
+   -74.1532702,
+   40.7041453
+  ],
+  "9198711988": [
+   -74.1530501,
+   40.704526
+  ],
+  "9198711989": [
+   -74.1526047,
+   40.7052635
+  ],
+  "9198711990": [
+   -74.1511269,
+   40.7075479
+  ],
+  "9198711991": [
+   -74.1506073,
+   40.708254
+  ],
+  "9198711992": [
+   -74.1506762,
+   40.7086489
+  ],
+  "9198711993": [
+   -74.1512484,
+   40.7079775
+  ],
+  "9198711994": [
+   -74.1514278,
+   40.7077477
+  ],
+  "9198711995": [
+   -74.1517674,
+   40.7072572
+  ],
+  "9198711996": [
+   -74.1520682,
+   40.7067737
+  ],
+  "9198711997": [
+   -74.154506,
+   40.7022818
+  ],
+  "9198711998": [
+   -74.1546929,
+   40.7019286
+  ],
+  "9198711999": [
+   -74.1551018,
+   40.7011956
+  ],
+  "9198712000": [
+   -74.1557796,
+   40.7000891
+  ],
+  "9198712001": [
+   -74.1562547,
+   40.6993813
+  ],
+  "9198712002": [
+   -74.1566885,
+   40.6972855
+  ],
+  "9198712003": [
+   -74.1529532,
+   40.7066294
+  ],
+  "9198712004": [
+   -74.1514872,
+   40.7063379
+  ],
+  "9198712005": [
+   -74.1520879,
+   40.7064912
+  ],
+  "9198712006": [
+   -74.1535606,
+   40.7075744
+  ],
+  "9198712007": [
+   -74.1533784,
+   40.7077143
+  ],
+  "9198712008": [
+   -74.1532223,
+   40.7078001
+  ],
+  "9198712009": [
+   -74.1528864,
+   40.7079292
+  ],
+  "9198712010": [
+   -74.1516944,
+   40.7083295
+  ],
+  "9198712011": [
+   -74.151937,
+   40.7083135
+  ],
+  "9198712012": [
+   -74.1525621,
+   40.7081652
+  ],
+  "9198712013": [
+   -74.1540819,
+   40.7080016
+  ],
+  "9198712014": [
+   -74.154462,
+   40.7080572
+  ],
+  "9198712015": [
+   -74.1543393,
+   40.7080339
+  ],
+  "9198712016": [
+   -74.1539635,
+   40.7079965
+  ],
+  "9198712018": [
+   -74.1591499,
+   40.7095555
+  ],
+  "9198712020": [
+   -74.159382,
+   40.7096431
+  ],
+  "10134708818": [
+   -74.161959,
+   40.6900302
+  ],
+  "10134708819": [
+   -74.160045,
+   40.6926865
+  ],
+  "10134708820": [
+   -74.1598701,
+   40.6929257
+  ],
+  "10134708821": [
+   -74.1616215,
+   40.6905125
+  ],
+  "10134708822": [
+   -74.1617933,
+   40.6902688
+  ],
+  "10134708823": [
+   -74.1609245,
+   40.6914857
+  ],
+  "10134708824": [
+   -74.1596901,
+   40.6931719
+  ],
+  "10134708825": [
+   -74.161102,
+   40.6912423
+  ],
+  "10134708826": [
+   -74.1593405,
+   40.6936528
+  ],
+  "10134708827": [
+   -74.1595163,
+   40.6934105
+  ],
+  "10134708828": [
+   -74.1605729,
+   40.6919678
+  ],
+  "10134708829": [
+   -74.1612754,
+   40.6909986
+  ],
+  "10134708830": [
+   -74.1607489,
+   40.6917261
+  ],
+  "10134708831": [
+   -74.1603968,
+   40.6922073
+  ],
+  "10141168978": [
+   -74.1498397,
+   40.7090979
+  ],
+  "10141168979": [
+   -74.1453277,
+   40.7119297
+  ],
+  "10141168980": [
+   -74.1493907,
+   40.7095188
+  ],
+  "10141168981": [
+   -74.1472608,
+   40.7110267
+  ],
+  "10141168982": [
+   -74.1463446,
+   40.7114973
+  ],
+  "10141168983": [
+   -74.1478355,
+   40.7106829
+  ],
+  "10141168984": [
+   -74.1486583,
+   40.710116
+  ],
+  "10141169287": [
+   -74.1476151,
+   40.7106227
+  ],
+  "10141169288": [
+   -74.1498362,
+   40.7088442
+  ],
+  "10141169289": [
+   -74.1470314,
+   40.7109637
+  ],
+  "10141169290": [
+   -74.1489237,
+   40.7096857
+  ],
+  "10141169291": [
+   -74.1464392,
+   40.7112718
+  ],
+  "10141169292": [
+   -74.1455036,
+   40.7116909
+  ],
+  "10141169293": [
+   -74.1484238,
+   40.7100765
+  ],
+  "10141190697": [
+   -74.148956,
+   40.7094066
+  ],
+  "10141190698": [
+   -74.1496406,
+   40.7087379
+  ],
+  "10141190699": [
+   -74.1449694,
+   40.7115225
+  ],
+  "10141190700": [
+   -74.1490366,
+   40.7090829
+  ],
+  "10141190701": [
+   -74.1474018,
+   40.7105368
+  ],
+  "10141190702": [
+   -74.1479406,
+   40.7101868
+  ],
+  "10141190703": [
+   -74.146816,
+   40.710678
+  ],
+  "10141190704": [
+   -74.1484675,
+   40.7098031
+  ],
+  "10141190705": [
+   -74.1449575,
+   40.7117154
+  ],
+  "10141190706": [
+   -74.1494584,
+   40.7086609
+  ],
+  "10141190707": [
+   -74.1481553,
+   40.709819
+  ],
+  "10141190708": [
+   -74.1459257,
+   40.7111239
+  ],
+  "10141190709": [
+   -74.1468207,
+   40.71087
+  ],
+  "12032286621": [
+   -74.1529476,
+   40.7071571
+  ],
+  "12032286622": [
+   -74.1528683,
+   40.7071019
+  ],
+  "12032286623": [
+   -74.1527923,
+   40.7070578
+  ],
+  "12032286624": [
+   -74.152719,
+   40.707021
+  ],
+  "12032286625": [
+   -74.1526259,
+   40.7069834
+  ],
+  "12032286657": [
+   -74.156334,
+   40.7084699
+  ],
+  "12032300172": [
+   -74.1561955,
+   40.7086965
+  ],
+  "12032300194": [
+   -74.1552496,
+   40.7075393
+  ],
+  "12032300211": [
+   -74.1565152,
+   40.7081309
+  ],
+  "12073793439": [
+   -74.1445978,
+   40.7038321
+  ],
+  "12073793440": [
+   -74.1449887,
+   40.7039407
+  ],
+  "12073793442": [
+   -74.1451114,
+   40.7040974
+  ],
+  "12073793443": [
+   -74.1500622,
+   40.7059561
+  ],
+  "12073793444": [
+   -74.1500924,
+   40.7059035
+  ],
+  "12073793466": [
+   -74.1547399,
+   40.7072859
+  ],
+  "12378165603": [
+   -74.1390743,
+   40.714147
+  ],
+  "12412501715": [
+   -74.1383307,
+   40.715195
+  ],
+  "12754254320": [
+   -74.1645115,
+   40.6989017
+  ],
+  "12754254321": [
+   -74.1634606,
+   40.7005589
+  ],
+  "12754254322": [
+   -74.1639683,
+   40.6997577
+  ],
+  "12754254342": [
+   -74.1697942,
+   40.6905779
+  ],
+  "12754254343": [
+   -74.172133,
+   40.6868924
+  ],
+  "12773348241": [
+   -74.1533641,
+   40.7064631
+  ],
+  "12777900546": [
+   -74.1542192,
+   40.7073721
+  ],
+  "13703809371": [
+   -74.152605,
+   40.7040987
+  ],
+  "13703809375": [
+   -74.1426921,
+   40.7123918
+  ],
+  "13703809380": [
+   -74.16099,
+   40.6918195
+  ],
+  "13703809381": [
+   -74.1427909,
+   40.7125376
+  ],
+  "13782982502": [
+   -74.139031,
+   40.7152069
+  ],
+  "13782982503": [
+   -74.1391599,
+   40.7151094
+  ],
+  "13782982504": [
+   -74.1394178,
+   40.7149288
+  ],
+  "13782982505": [
+   -74.1395462,
+   40.7148442
+  ],
+  "13782982506": [
+   -74.1396844,
+   40.7147538
+  ],
+  "13782982507": [
+   -74.1399614,
+   40.7145827
+  ],
+  "13782982508": [
+   -74.1401006,
+   40.7145004
+  ],
+  "13782982509": [
+   -74.1403801,
+   40.7143415
+  ],
+  "13782982510": [
+   -74.1405243,
+   40.7142616
+  ],
+  "13782982511": [
+   -74.1408162,
+   40.7141119
+  ],
+  "13782982512": [
+   -74.140964,
+   40.7140394
+  ],
+  "13782982513": [
+   -74.1411098,
+   40.7139697
+  ],
+  "13782982514": [
+   -74.1414189,
+   40.713829
+  ],
+  "13782982515": [
+   -74.1415689,
+   40.713764
+  ],
+  "13782982516": [
+   -74.141932,
+   40.7136128
+  ],
+  "13782982517": [
+   -74.1420765,
+   40.7135534
+  ],
+  "13782982518": [
+   -74.1422366,
+   40.7134912
+  ],
+  "13782982519": [
+   -74.1425378,
+   40.7133743
+  ],
+  "13782982520": [
+   -74.1426914,
+   40.7133145
+  ],
+  "13782982521": [
+   -74.1428455,
+   40.7132546
+  ],
+  "13782982522": [
+   -74.1434747,
+   40.713012
+  ],
+  "13782982523": [
+   -74.1442567,
+   40.7127121
+  ],
+  "13782982524": [
+   -74.1454795,
+   40.7122409
+  ],
+  "13782982525": [
+   -74.1456212,
+   40.7121852
+  ],
+  "13782982526": [
+   -74.1457741,
+   40.7121252
+  ],
+  "13782982527": [
+   -74.1459223,
+   40.7120649
+  ],
+  "13782982528": [
+   -74.1462155,
+   40.7119403
+  ],
+  "13782982529": [
+   -74.1463722,
+   40.711872
+  ],
+  "13782982531": [
+   -74.1466637,
+   40.7117378
+  ],
+  "13782982532": [
+   -74.1467984,
+   40.7116729
+  ],
+  "13782982533": [
+   -74.146942,
+   40.7116027
+  ],
+  "13782982534": [
+   -74.1472288,
+   40.7114571
+  ],
+  "13782982535": [
+   -74.1473689,
+   40.7113821
+  ],
+  "13782982536": [
+   -74.1476454,
+   40.7112307
+  ],
+  "13782982537": [
+   -74.1477874,
+   40.7111487
+  ],
+  "13782982538": [
+   -74.14805,
+   40.7109928
+  ],
+  "13782982539": [
+   -74.1481829,
+   40.710911
+  ],
+  "13782982540": [
+   -74.1483125,
+   40.7108297
+  ],
+  "13782982541": [
+   -74.1485725,
+   40.7106594
+  ],
+  "13782982542": [
+   -74.1487001,
+   40.710575
+  ],
+  "13782982543": [
+   -74.1488242,
+   40.7104877
+  ],
+  "13782982544": [
+   -74.1490763,
+   40.7103064
+  ],
+  "13782982545": [
+   -74.1491922,
+   40.7102206
+  ],
+  "13782982546": [
+   -74.1494332,
+   40.7100357
+  ],
+  "13782982547": [
+   -74.1495546,
+   40.7099402
+  ],
+  "13782982548": [
+   -74.1496719,
+   40.7098431
+  ],
+  "13782982549": [
+   -74.1498941,
+   40.7096549
+  ],
+  "13782982550": [
+   -74.1500091,
+   40.7095541
+  ],
+  "13782982551": [
+   -74.1502254,
+   40.7093585
+  ],
+  "13782982552": [
+   -74.1503402,
+   40.7092532
+  ],
+  "13782982553": [
+   -74.1504538,
+   40.709148
+  ],
+  "13782982554": [
+   -74.1507029,
+   40.7089163
+  ],
+  "13782982555": [
+   -74.1511346,
+   40.7086125
+  ],
+  "13782982556": [
+   -74.1519804,
+   40.7082384
+  ],
+  "13782982557": [
+   -74.1522074,
+   40.7081627
+  ],
+  "13782982558": [
+   -74.1523493,
+   40.7081134
+  ],
+  "13782982559": [
+   -74.1507727,
+   40.7088582
+  ],
+  "13782982560": [
+   -74.1509168,
+   40.7087486
+  ],
+  "13782982561": [
+   -74.1510621,
+   40.708655
+  ],
+  "13782982562": [
+   -74.1506377,
+   40.7089738
+  ],
+  "13782982563": [
+   -74.1512099,
+   40.708571
+  ],
+  "13782982564": [
+   -74.1512909,
+   40.7085303
+  ],
+  "13782982565": [
+   -74.1513784,
+   40.7084868
+  ],
+  "13782982566": [
+   -74.1518336,
+   40.708342
+  ],
+  "13782982567": [
+   -74.1526775,
+   40.7079991
+  ],
+  "13782982568": [
+   -74.1530763,
+   40.7078615
+  ],
+  "13782982569": [
+   -74.1531747,
+   40.7078233
+  ],
+  "13782982570": [
+   -74.1532755,
+   40.7077736
+  ],
+  "13782982571": [
+   -74.1534421,
+   40.7076726
+  ],
+  "13782982572": [
+   -74.1535274,
+   40.7076063
+  ],
+  "13782982573": [
+   -74.1535929,
+   40.7075401
+  ],
+  "13782982574": [
+   -74.1536421,
+   40.7074717
+  ],
+  "13782982575": [
+   -74.1536779,
+   40.7074049
+  ],
+  "13782982576": [
+   -74.1537002,
+   40.7073396
+  ],
+  "13782982577": [
+   -74.1537118,
+   40.7072847
+  ],
+  "13782982578": [
+   -74.1537145,
+   40.7072202
+  ],
+  "13782982579": [
+   -74.1537057,
+   40.7071585
+  ],
+  "13782982580": [
+   -74.1536886,
+   40.7070998
+  ],
+  "13782982581": [
+   -74.1536625,
+   40.7070405
+  ],
+  "13782982582": [
+   -74.1535933,
+   40.7069416
+  ],
+  "13782982583": [
+   -74.1527231,
+   40.7065908
+  ],
+  "13782982584": [
+   -74.1524308,
+   40.7065456
+  ],
+  "13782982585": [
+   -74.1515964,
+   40.7063698
+  ],
+  "13782982586": [
+   -74.1516902,
+   40.7063976
+  ],
+  "13782982587": [
+   -74.1509322,
+   40.7061671
+  ],
+  "13782982588": [
+   -74.1503858,
+   40.7059964
+  ],
+  "13782982589": [
+   -74.1459068,
+   40.704307
+  ],
+  "13782982590": [
+   -74.1481427,
+   40.7052862
+  ],
+  "13782982591": [
+   -74.1473333,
+   40.7049637
+  ],
+  "13782982592": [
+   -74.1453646,
+   40.7040294
+  ],
+  "13782982595": [
+   -74.149979,
+   40.7058667
+  ],
+  "13782982596": [
+   -74.1497673,
+   40.7057939
+  ],
+  "13782982597": [
+   -74.1492374,
+   40.7056703
+  ],
+  "13782982598": [
+   -74.1520021,
+   40.7082968
+  ],
+  "13782982599": [
+   -74.1532794,
+   40.7080467
+  ],
+  "13782982600": [
+   -74.1560288,
+   40.6988146
+  ],
+  "13782982601": [
+   -74.1561044,
+   40.6986939
+  ],
+  "13782982602": [
+   -74.1561858,
+   40.698564
+  ],
+  "13782982603": [
+   -74.1550876,
+   40.7001091
+  ],
+  "13782982604": [
+   -74.1549945,
+   40.700251
+  ],
+  "13782982605": [
+   -74.1549095,
+   40.7003872
+  ],
+  "13782982606": [
+   -74.1547982,
+   40.7005783
+  ],
+  "13782982607": [
+   -74.1547269,
+   40.7007073
+  ],
+  "13782982608": [
+   -74.1545658,
+   40.7010034
+  ],
+  "13782982609": [
+   -74.1543819,
+   40.7013365
+  ],
+  "13782982610": [
+   -74.154157,
+   40.7017413
+  ],
+  "13782982611": [
+   -74.15387,
+   40.7022709
+  ],
+  "13782982612": [
+   -74.153814,
+   40.7023694
+  ],
+  "13782982613": [
+   -74.1537715,
+   40.7024389
+  ],
+  "13782982614": [
+   -74.1536915,
+   40.7025509
+  ],
+  "13782982615": [
+   -74.1535934,
+   40.7026669
+  ],
+  "13782982616": [
+   -74.1532739,
+   40.7029723
+  ],
+  "13782982617": [
+   -74.1531878,
+   40.7030519
+  ],
+  "13782982618": [
+   -74.1530806,
+   40.7031543
+  ],
+  "13782982619": [
+   -74.1529654,
+   40.7032587
+  ],
+  "13782982620": [
+   -74.1528521,
+   40.7033646
+  ],
+  "13782982621": [
+   -74.1527395,
+   40.703472
+  ],
+  "13782982622": [
+   -74.152622,
+   40.7035883
+  ],
+  "13782982623": [
+   -74.1523111,
+   40.7039455
+  ],
+  "13782982624": [
+   -74.1522762,
+   40.7039951
+  ],
+  "13782982625": [
+   -74.1522057,
+   40.7040949
+  ],
+  "13782982626": [
+   -74.1521683,
+   40.7041459
+  ],
+  "13782982627": [
+   -74.151984,
+   40.7044035
+  ],
+  "13782982628": [
+   -74.1518629,
+   40.7045674
+  ],
+  "13782982629": [
+   -74.151741,
+   40.7047344
+  ],
+  "13782982630": [
+   -74.1515553,
+   40.7049962
+  ],
+  "13782982631": [
+   -74.1512634,
+   40.7054087
+  ],
+  "13782982632": [
+   -74.1511864,
+   40.705516
+  ],
+  "13782982633": [
+   -74.151226,
+   40.705461
+  ],
+  "13782982634": [
+   -74.1511392,
+   40.7055823
+  ],
+  "13782982635": [
+   -74.15004,
+   40.7071546
+  ],
+  "13782982636": [
+   -74.1504396,
+   40.7065818
+  ],
+  "13782982637": [
+   -74.1497884,
+   40.7075231
+  ],
+  "13782982638": [
+   -74.1495301,
+   40.7079027
+  ],
+  "13782982639": [
+   -74.1494701,
+   40.7079944
+  ],
+  "13782982640": [
+   -74.1494336,
+   40.7080636
+  ],
+  "13782982641": [
+   -74.1493985,
+   40.708144
+  ],
+  "13782982642": [
+   -74.1493741,
+   40.7082246
+  ],
+  "13782982643": [
+   -74.1493611,
+   40.7082931
+  ],
+  "13782982644": [
+   -74.1493587,
+   40.7083564
+  ],
+  "13782982645": [
+   -74.1493623,
+   40.7084327
+  ],
+  "13782982646": [
+   -74.149373,
+   40.7085016
+  ],
+  "13782982647": [
+   -74.1493901,
+   40.7085708
+  ],
+  "13782982648": [
+   -74.149419,
+   40.7086576
+  ],
+  "13782982649": [
+   -74.1495061,
+   40.7088197
+  ],
+  "13782982650": [
+   -74.1495566,
+   40.7088866
+  ],
+  "13782982651": [
+   -74.1496174,
+   40.7089514
+  ],
+  "13782982652": [
+   -74.1496887,
+   40.7090142
+  ],
+  "13782982653": [
+   -74.1497582,
+   40.7090666
+  ],
+  "13782982654": [
+   -74.1498398,
+   40.7091183
+  ],
+  "13782982655": [
+   -74.1499239,
+   40.7091624
+  ],
+  "13782982656": [
+   -74.1500126,
+   40.7091969
+  ],
+  "13782982657": [
+   -74.1506632,
+   40.7092851
+  ],
+  "13782982658": [
+   -74.1507961,
+   40.7092719
+  ],
+  "13782982659": [
+   -74.1509998,
+   40.7092383
+  ],
+  "13782982660": [
+   -74.1511275,
+   40.7092109
+  ],
+  "13782982661": [
+   -74.1512672,
+   40.7091756
+  ],
+  "13782982662": [
+   -74.1513988,
+   40.7091366
+  ],
+  "13782982663": [
+   -74.1516118,
+   40.7090583
+  ],
+  "13782982664": [
+   -74.152244,
+   40.7039471
+  ],
+  "13782982665": [
+   -74.1521246,
+   40.7040871
+  ],
+  "13782982666": [
+   -74.151093,
+   40.7054386
+  ],
+  "13782982667": [
+   -74.149356,
+   40.7055905
+  ],
+  "13782982668": [
+   -74.1491898,
+   40.7055378
+  ],
+  "13782982669": [
+   -74.149024,
+   40.7054844
+  ],
+  "13782982670": [
+   -74.1488565,
+   40.705431
+  ],
+  "13782982671": [
+   -74.1486922,
+   40.7053747
+  ],
+  "13782982672": [
+   -74.1484655,
+   40.705299
+  ],
+  "13782982673": [
+   -74.150717,
+   40.7057331
+  ],
+  "13782982674": [
+   -74.1505357,
+   40.7057893
+  ],
+  "13782982675": [
+   -74.1503659,
+   40.7058106
+  ],
+  "13782982676": [
+   -74.1501761,
+   40.7058049
+  ],
+  "13782982677": [
+   -74.1499995,
+   40.7057769
+  ],
+  "13782982678": [
+   -74.149829,
+   40.7057333
+  ],
+  "13782982679": [
+   -74.1551105,
+   40.6993752
+  ],
+  "13782982680": [
+   -74.1548832,
+   40.6996727
+  ],
+  "13782982681": [
+   -74.1547692,
+   40.6998259
+  ],
+  "13782982682": [
+   -74.1545653,
+   40.7001241
+  ],
+  "13782982683": [
+   -74.154669,
+   40.699966
+  ],
+  "13782982684": [
+   -74.1547366,
+   40.6998694
+  ],
+  "13782982685": [
+   -74.1546001,
+   40.7000704
+  ],
+  "13782982686": [
+   -74.1535036,
+   40.7019503
+  ],
+  "13782982687": [
+   -74.1534543,
+   40.7019331
+  ],
+  "13782982688": [
+   -74.1532747,
+   40.702232
+  ],
+  "13782982689": [
+   -74.1532407,
+   40.702286
+  ],
+  "13782982690": [
+   -74.1531583,
+   40.7024065
+  ],
+  "13782982691": [
+   -74.1530689,
+   40.7025283
+  ],
+  "13782982692": [
+   -74.1530171,
+   40.7025945
+  ],
+  "13782982693": [
+   -74.1528775,
+   40.7027698
+  ],
+  "13782982694": [
+   -74.1527253,
+   40.7029589
+  ],
+  "13782982695": [
+   -74.1526426,
+   40.7030618
+  ],
+  "13782982696": [
+   -74.1525443,
+   40.7031888
+  ],
+  "13782982697": [
+   -74.1522898,
+   40.7035216
+  ],
+  "13782982698": [
+   -74.1521078,
+   40.703772
+  ],
+  "13782982699": [
+   -74.1519128,
+   40.7040442
+  ],
+  "13782982700": [
+   -74.1515654,
+   40.7045416
+  ],
+  "13782982701": [
+   -74.1511617,
+   40.7051126
+  ],
+  "13782982702": [
+   -74.1530682,
+   40.7026644
+  ],
+  "13782982703": [
+   -74.152956,
+   40.7028216
+  ],
+  "13782982704": [
+   -74.1530953,
+   40.7026263
+  ],
+  "13782982705": [
+   -74.1531619,
+   40.7025251
+  ],
+  "13782982706": [
+   -74.1524467,
+   40.7035293
+  ],
+  "13782982707": [
+   -74.1521518,
+   40.7039376
+  ],
+  "13782982708": [
+   -74.1517641,
+   40.7045162
+  ],
+  "13782982709": [
+   -74.1507917,
+   40.7093996
+  ],
+  "13782982710": [
+   -74.1506757,
+   40.7094146
+  ],
+  "13782982711": [
+   -74.1505496,
+   40.7094222
+  ],
+  "13782982712": [
+   -74.1504286,
+   40.7094254
+  ],
+  "13782982713": [
+   -74.1503251,
+   40.7094244
+  ],
+  "13782982714": [
+   -74.1502158,
+   40.7094177
+  ],
+  "13782982715": [
+   -74.1501658,
+   40.7094129
+  ],
+  "13782982716": [
+   -74.1501047,
+   40.7094044
+  ],
+  "13782982717": [
+   -74.1499952,
+   40.7093865
+  ],
+  "13782982718": [
+   -74.149864,
+   40.7093517
+  ],
+  "13782982719": [
+   -74.1490584,
+   40.7085753
+  ],
+  "13782982720": [
+   -74.1490434,
+   40.7084913
+  ],
+  "13782982721": [
+   -74.149037,
+   40.7084094
+  ],
+  "13782982722": [
+   -74.1490377,
+   40.7083446
+  ],
+  "13782982723": [
+   -74.1490413,
+   40.7082844
+  ],
+  "13782982724": [
+   -74.1514469,
+   40.709216
+  ],
+  "13782982725": [
+   -74.1515363,
+   40.709171
+  ],
+  "13782982726": [
+   -74.1522221,
+   40.7087672
+  ],
+  "13782982729": [
+   -74.1532611,
+   40.7049522
+  ],
+  "13782982730": [
+   -74.1533927,
+   40.704708
+  ],
+  "13782982731": [
+   -74.1534602,
+   40.7045848
+  ],
+  "13782982732": [
+   -74.1535296,
+   40.7044614
+  ],
+  "13782982733": [
+   -74.1536025,
+   40.7043293
+  ],
+  "13782982734": [
+   -74.1536729,
+   40.7042021
+  ],
+  "13782982735": [
+   -74.1537412,
+   40.7040775
+  ],
+  "13782982736": [
+   -74.1538116,
+   40.7039493
+  ],
+  "13782982737": [
+   -74.1546468,
+   40.7024225
+  ],
+  "13782982738": [
+   -74.1545749,
+   40.702551
+  ],
+  "13782982739": [
+   -74.1547867,
+   40.7021817
+  ],
+  "13782982740": [
+   -74.1548613,
+   40.7020517
+  ],
+  "13782982741": [
+   -74.1550061,
+   40.7017981
+  ],
+  "13782982742": [
+   -74.1550808,
+   40.7016702
+  ],
+  "13782982743": [
+   -74.1552281,
+   40.7014211
+  ],
+  "13782982744": [
+   -74.1553203,
+   40.7012663
+  ],
+  "13782982745": [
+   -74.1555525,
+   40.700896
+  ],
+  "13782982746": [
+   -74.1574939,
+   40.697853
+  ],
+  "13782982747": [
+   -74.1574563,
+   40.697937
+  ],
+  "13782982748": [
+   -74.1574456,
+   40.6979591
+  ],
+  "13782982749": [
+   -74.1574095,
+   40.6980241
+  ],
+  "13782982750": [
+   -74.1573359,
+   40.6981404
+  ],
+  "13782982751": [
+   -74.1573889,
+   40.6980584
+  ],
+  "13782982752": [
+   -74.1575254,
+   40.6977708
+  ],
+  "13782982753": [
+   -74.1575332,
+   40.6977471
+  ],
+  "13782982754": [
+   -74.1575517,
+   40.6976779
+  ],
+  "13782982755": [
+   -74.1576599,
+   40.6971141
+  ],
+  "13782982756": [
+   -74.1576818,
+   40.6970308
+  ],
+  "13782982757": [
+   -74.1577443,
+   40.696873
+  ],
+  "13782982758": [
+   -74.1577964,
+   40.6967762
+  ],
+  "13782982759": [
+   -74.159134,
+   40.6949169
+  ],
+  "13782982760": [
+   -74.1567945,
+   40.6991779
+  ],
+  "13782982761": [
+   -74.1567328,
+   40.6992654
+  ],
+  "13782982762": [
+   -74.1577596,
+   40.6976572
+  ],
+  "13782982763": [
+   -74.1576073,
+   40.6979075
+  ],
+  "13782982764": [
+   -74.158709,
+   40.6960972
+  ],
+  "13782982765": [
+   -74.1583294,
+   40.6967008
+  ],
+  "13782982766": [
+   -74.1522947,
+   40.7069411
+  ],
+  "13782982767": [
+   -74.1522614,
+   40.7070227
+  ],
+  "13782982768": [
+   -74.1522006,
+   40.7071767
+  ],
+  "13782982769": [
+   -74.152177,
+   40.7072565
+  ],
+  "13782982770": [
+   -74.1521604,
+   40.7073558
+  ],
+  "13782982771": [
+   -74.1521604,
+   40.7074176
+  ],
+  "13782982772": [
+   -74.1521676,
+   40.7074779
+  ],
+  "13782982773": [
+   -74.1521821,
+   40.7075373
+  ],
+  "13782982774": [
+   -74.1521996,
+   40.7075811
+  ],
+  "13782982775": [
+   -74.1522273,
+   40.7076304
+  ],
+  "13782982776": [
+   -74.152262,
+   40.7076751
+  ],
+  "13782982777": [
+   -74.1523043,
+   40.7077128
+  ],
+  "13782982778": [
+   -74.1523536,
+   40.7077456
+  ],
+  "13782982779": [
+   -74.1524081,
+   40.7077726
+  ],
+  "13782982780": [
+   -74.1524742,
+   40.7077977
+  ],
+  "13782982781": [
+   -74.1525437,
+   40.7078151
+  ],
+  "13782982782": [
+   -74.152612,
+   40.7078235
+  ],
+  "13782982783": [
+   -74.1526798,
+   40.7078221
+  ],
+  "13782982784": [
+   -74.1527905,
+   40.7078073
+  ],
+  "13782982785": [
+   -74.1528636,
+   40.7077851
+  ],
+  "13782982786": [
+   -74.1529347,
+   40.7077525
+  ],
+  "13782982787": [
+   -74.1530346,
+   40.7076825
+  ],
+  "13782982788": [
+   -74.1531207,
+   40.707546
+  ],
+  "13782982789": [
+   -74.1531298,
+   40.707413
+  ],
+  "13782982790": [
+   -74.1530845,
+   40.7073029
+  ],
+  "13782982791": [
+   -74.1529835,
+   40.7071893
+  ],
+  "13782982792": [
+   -74.1530418,
+   40.7072478
+  ],
+  "13782982793": [
+   -74.1529106,
+   40.7071286
+  ],
+  "13782982794": [
+   -74.1526791,
+   40.7070047
+  ],
+  "13782982795": [
+   -74.15276,
+   40.7070399
+  ],
+  "13782982796": [
+   -74.1528316,
+   40.7070798
+  ],
+  "13782982797": [
+   -74.1524271,
+   40.7069115
+  ],
+  "13782982798": [
+   -74.1524732,
+   40.7069281
+  ],
+  "13782982800": [
+   -74.1525764,
+   40.7063088
+  ],
+  "13782982802": [
+   -74.1527191,
+   40.7059906
+  ],
+  "13782982803": [
+   -74.1527767,
+   40.7058651
+  ],
+  "13782982804": [
+   -74.1529164,
+   40.7055695
+  ],
+  "13782982805": [
+   -74.1528388,
+   40.7057353
+  ],
+  "13783944128": [
+   -74.152579,
+   40.7069044
+  ],
+  "13783968827": [
+   -74.1547898,
+   40.7073084
+  ],
+  "13783968828": [
+   -74.1546753,
+   40.707254
+  ],
+  "13783968829": [
+   -74.1545512,
+   40.7071845
+  ],
+  "13783968830": [
+   -74.1544186,
+   40.7070988
+  ],
+  "13783968831": [
+   -74.154283,
+   40.7070072
+  ],
+  "13783968832": [
+   -74.1541777,
+   40.7069314
+  ],
+  "13783968833": [
+   -74.1540057,
+   40.7068016
+  ],
+  "13783968834": [
+   -74.1538557,
+   40.7066846
+  ],
+  "13783968835": [
+   -74.1537542,
+   40.7066017
+  ],
+  "13783968836": [
+   -74.1536221,
+   40.7064897
+  ],
+  "13783968837": [
+   -74.1535556,
+   40.7064319
+  ],
+  "13783968838": [
+   -74.1534148,
+   40.7063066
+  ],
+  "13783968839": [
+   -74.1533,
+   40.706195
+  ],
+  "13783968840": [
+   -74.1531926,
+   40.7060818
+  ],
+  "13783968841": [
+   -74.1531274,
+   40.7060008
+  ],
+  "13783968842": [
+   -74.153077,
+   40.7059308
+  ],
+  "13783968843": [
+   -74.1530409,
+   40.7058683
+  ],
+  "13783968844": [
+   -74.1530312,
+   40.7058473
+  ],
+  "13783968845": [
+   -74.1530657,
+   40.705913
+  ],
+  "13783968846": [
+   -74.1530136,
+   40.7058051
+  ],
+  "13783968847": [
+   -74.152996,
+   40.7057294
+  ],
+  "13783968848": [
+   -74.152991,
+   40.7056614
+  ],
+  "13783968849": [
+   -74.1529945,
+   40.7055864
+  ],
+  "13783968850": [
+   -74.1530053,
+   40.7055192
+  ],
+  "13783968851": [
+   -74.1530251,
+   40.7054527
+  ],
+  "13783968852": [
+   -74.1530367,
+   40.705425
+  ],
+  "13783968854": [
+   -74.1547498,
+   40.707399
+  ],
+  "13783968855": [
+   -74.154449,
+   40.7072693
+  ],
+  "13783968856": [
+   -74.1528615,
+   40.7058983
+  ],
+  "13783968857": [
+   -74.1527826,
+   40.7058091
+  ],
+  "13783968858": [
+   -74.1526663,
+   40.7056931
+  ],
+  "13783968859": [
+   -74.1525525,
+   40.7055976
+  ],
+  "13783968860": [
+   -74.1524111,
+   40.7055075
+  ],
+  "13783968861": [
+   -74.1523074,
+   40.705462
+  ],
+  "13783968862": [
+   -74.1522249,
+   40.7054357
+  ],
+  "13783968863": [
+   -74.1520721,
+   40.7054099
+  ],
+  "13783968864": [
+   -74.1518895,
+   40.7054097
+  ],
+  "13783968865": [
+   -74.1517607,
+   40.7054311
+  ],
+  "13783968866": [
+   -74.1516594,
+   40.7054595
+  ],
+  "13783968867": [
+   -74.1515359,
+   40.7055109
+  ],
+  "13783968868": [
+   -74.1514044,
+   40.7055986
+  ],
+  "13783968869": [
+   -74.1513069,
+   40.7056913
+  ],
+  "13783968870": [
+   -74.151353,
+   40.7056435
+  ],
+  "13783968871": [
+   -74.1514665,
+   40.705551
+  ],
+  "13783968872": [
+   -74.1515964,
+   40.7054831
+  ],
+  "13783968873": [
+   -74.1517104,
+   40.7054437
+  ],
+  "13783968874": [
+   -74.1518239,
+   40.7054187
+  ],
+  "13783968875": [
+   -74.1519867,
+   40.7054053
+  ],
+  "13783968876": [
+   -74.1521555,
+   40.7054197
+  ],
+  "13783968877": [
+   -74.1523611,
+   40.7054827
+  ],
+  "13783968878": [
+   -74.1524823,
+   40.7055487
+  ],
+  "13783968879": [
+   -74.1526095,
+   40.7056422
+  ],
+  "13783968880": [
+   -74.1527282,
+   40.7057521
+  ],
+  "13783968882": [
+   -74.1537077,
+   40.7068106
+  ],
+  "13783968883": [
+   -74.1535953,
+   40.7067059
+  ],
+  "13783968884": [
+   -74.1534926,
+   40.7066023
+  ],
+  "13783968886": [
+   -74.1538242,
+   40.706906
+  ],
+  "13783968887": [
+   -74.1539568,
+   40.707001
+  ],
+  "13783968888": [
+   -74.1511703,
+   40.7058612
+  ],
+  "13783968889": [
+   -74.1510312,
+   40.7060891
+  ],
+  "13783968890": [
+   -74.1510878,
+   40.705986
+  ],
+  "13783968891": [
+   -74.1508202,
+   40.7065527
+  ],
+  "13783968892": [
+   -74.1507145,
+   40.7068116
+  ],
+  "13783968893": [
+   -74.1505994,
+   40.7070814
+  ],
+  "13783968894": [
+   -74.1504764,
+   40.7073389
+  ],
+  "13783968895": [
+   -74.1503223,
+   40.707595
+  ],
+  "13783968896": [
+   -74.1501501,
+   40.707843
+  ],
+  "13783968897": [
+   -74.1498501,
+   40.7082364
+  ],
+  "13783968898": [
+   -74.1498651,
+   40.7080963
+  ],
+  "13783968899": [
+   -74.1499144,
+   40.7080231
+  ],
+  "13783968900": [
+   -74.1500077,
+   40.7078674
+  ],
+  "13783970001": [
+   -74.1500823,
+   40.7077409
+  ],
+  "13783970002": [
+   -74.150173,
+   40.707587
+  ],
+  "13783970003": [
+   -74.1502693,
+   40.7074214
+  ],
+  "13783970004": [
+   -74.1503121,
+   40.707331
+  ],
+  "13783970005": [
+   -74.1503456,
+   40.7072492
+  ],
+  "13783970006": [
+   -74.1503711,
+   40.7071698
+  ],
+  "13783970007": [
+   -74.1503884,
+   40.7070903
+  ],
+  "13783970008": [
+   -74.1506662,
+   40.7069285
+  ],
+  "13783970009": [
+   -74.1495667,
+   40.7085399
+  ],
+  "13783970010": [
+   -74.1493476,
+   40.7087749
+  ],
+  "13783970011": [
+   -74.1491204,
+   40.7090027
+  ],
+  "13783970012": [
+   -74.1489175,
+   40.7091936
+  ],
+  "13783970013": [
+   -74.1486809,
+   40.7094012
+  ],
+  "13783970014": [
+   -74.1480466,
+   40.7098986
+  ],
+  "13783970015": [
+   -74.1482594,
+   40.7097403
+  ],
+  "13783970017": [
+   -74.1484506,
+   40.7095916
+  ],
+  "13783970018": [
+   -74.1477793,
+   40.7100862
+  ],
+  "13783970019": [
+   -74.1475109,
+   40.7102628
+  ],
+  "13783970020": [
+   -74.1472375,
+   40.710434
+  ],
+  "13783970021": [
+   -74.1469578,
+   40.710598
+  ],
+  "13783970024": [
+   -74.1466707,
+   40.710758
+  ],
+  "13783970025": [
+   -74.1463753,
+   40.7109099
+  ],
+  "13783970026": [
+   -74.1460768,
+   40.7110549
+  ],
+  "13783970027": [
+   -74.1457652,
+   40.7111963
+  ],
+  "13783970028": [
+   -74.1454471,
+   40.7113323
+  ],
+  "13783970029": [
+   -74.1451306,
+   40.7114584
+  ],
+  "13783970030": [
+   -74.1448183,
+   40.7115803
+  ],
+  "13783970031": [
+   -74.1446591,
+   40.7116411
+  ],
+  "13783970032": [
+   -74.144499,
+   40.7117024
+  ],
+  "13783970033": [
+   -74.141452,
+   40.7128649
+  ],
+  "13783970034": [
+   -74.1412991,
+   40.7129248
+  ],
+  "13783970035": [
+   -74.1409814,
+   40.7130541
+  ],
+  "13783970036": [
+   -74.1408349,
+   40.7131133
+  ],
+  "13783970037": [
+   -74.1406816,
+   40.7131763
+  ],
+  "13783970038": [
+   -74.1397811,
+   40.7135864
+  ],
+  "13783970040": [
+   -74.1415943,
+   40.7128091
+  ],
+  "13783970041": [
+   -74.1403655,
+   40.7133095
+  ],
+  "13783970042": [
+   -74.140222,
+   40.7133749
+  ],
+  "13783970043": [
+   -74.1400675,
+   40.7134471
+  ],
+  "13783970044": [
+   -74.1396384,
+   40.7136573
+  ],
+  "13783970045": [
+   -74.1394897,
+   40.7137317
+  ],
+  "13783970046": [
+   -74.1392151,
+   40.7138717
+  ],
+  "13783970047": [
+   -74.1390764,
+   40.7139446
+  ],
+  "13783970048": [
+   -74.1387825,
+   40.7141005
+  ],
+  "13783970049": [
+   -74.1386514,
+   40.7141749
+  ],
+  "13783970050": [
+   -74.1385171,
+   40.7142498
+  ],
+  "13783970051": [
+   -74.1382408,
+   40.7144055
+  ],
+  "13783970052": [
+   -74.1381067,
+   40.7144824
+  ],
+  "13783970053": [
+   -74.1379654,
+   40.7145625
+  ],
+  "13783970054": [
+   -74.1376989,
+   40.7147203
+  ],
+  "13783970055": [
+   -74.1375702,
+   40.7147991
+  ],
+  "13783970056": [
+   -74.1374331,
+   40.7148847
+  ],
+  "13783970084": [
+   -74.1503982,
+   40.7070102
+  ],
+  "13783970085": [
+   -74.1503977,
+   40.7069303
+  ],
+  "13783970086": [
+   -74.150388,
+   40.7068553
+  ],
+  "13783970087": [
+   -74.1503652,
+   40.7067715
+  ],
+  "13783970088": [
+   -74.1503304,
+   40.7066929
+  ],
+  "13783970089": [
+   -74.1502859,
+   40.7066099
+  ],
+  "13783970090": [
+   -74.1501677,
+   40.7064623
+  ],
+  "13783970091": [
+   -74.1501873,
+   40.7064649
+  ],
+  "13783970092": [
+   -74.1500657,
+   40.7063377
+  ],
+  "13783970093": [
+   -74.1499385,
+   40.7062375
+  ],
+  "13783970094": [
+   -74.1495158,
+   40.7060092
+  ],
+  "13783970095": [
+   -74.1482154,
+   40.7055184
+  ],
+  "13783970096": [
+   -74.1471315,
+   40.7051024
+  ],
+  "13783970097": [
+   -74.1469777,
+   40.7050347
+  ],
+  "13783970098": [
+   -74.1467588,
+   40.7049362
+  ],
+  "13783970099": [
+   -74.1464711,
+   40.7047962
+  ],
+  "13783970100": [
+   -74.1461421,
+   40.7046334
+  ],
+  "13783970101": [
+   -74.1457192,
+   40.7044154
+  ],
+  "13783970102": [
+   -74.14565,
+   40.7043807
+  ],
+  "13783970103": [
+   -74.1468306,
+   40.704969
+  ],
+  "13783970104": [
+   -74.146684,
+   40.7049006
+  ],
+  "13783970105": [
+   -74.1466099,
+   40.7048653
+  ],
+  "13783970106": [
+   -74.146406,
+   40.7047636
+  ],
+  "13783970107": [
+   -74.1482134,
+   40.7055817
+  ],
+  "13783970108": [
+   -74.1485475,
+   40.7057233
+  ],
+  "13783970109": [
+   -74.1487271,
+   40.7057977
+  ],
+  "13783970110": [
+   -74.1488707,
+   40.7058586
+  ],
+  "13783970111": [
+   -74.149136,
+   40.7059674
+  ],
+  "13783970112": [
+   -74.14974,
+   40.7062537
+  ],
+  "13783970113": [
+   -74.1498437,
+   40.7063237
+  ],
+  "13783970114": [
+   -74.1499842,
+   40.7064471
+  ],
+  "13783970115": [
+   -74.1500418,
+   40.706513
+  ],
+  "13783970116": [
+   -74.1500954,
+   40.7065853
+  ],
+  "13783970117": [
+   -74.1501401,
+   40.7066599
+  ],
+  "13783970118": [
+   -74.1501705,
+   40.7067223
+  ],
+  "13783970119": [
+   -74.1501969,
+   40.7067953
+  ],
+  "13783970120": [
+   -74.150214,
+   40.7068679
+  ],
+  "13783970121": [
+   -74.1502247,
+   40.7069313
+  ],
+  "13783970122": [
+   -74.1502291,
+   40.7070055
+  ],
+  "13783970123": [
+   -74.1501091,
+   40.7074176
+  ],
+  "13783970124": [
+   -74.149967,
+   40.7076036
+  ],
+  "13783970125": [
+   -74.1496096,
+   40.7080453
+  ],
+  "13783970126": [
+   -74.1495412,
+   40.708148
+  ],
+  "13783970127": [
+   -74.1495119,
+   40.708213
+  ],
+  "13783970128": [
+   -74.1494866,
+   40.7083245
+  ],
+  "13783970129": [
+   -74.1494937,
+   40.7084561
+  ],
+  "13783970130": [
+   -74.1495067,
+   40.7085286
+  ],
+  "13783970131": [
+   -74.1496582,
+   40.7088296
+  ],
+  "13783970132": [
+   -74.1497167,
+   40.7088981
+  ],
+  "13783970133": [
+   -74.1497906,
+   40.7089625
+  ],
+  "13783970134": [
+   -74.149861,
+   40.7090104
+  ],
+  "13783970135": [
+   -74.1501116,
+   40.7091182
+  ],
+  "13783970136": [
+   -74.1502469,
+   40.7091503
+  ],
+  "13783970137": [
+   -74.1503299,
+   40.7091587
+  ],
+  "13784024306": [
+   -74.1544727,
+   40.7074579
+  ],
+  "13784024307": [
+   -74.159062,
+   40.7090176
+  ],
+  "13784024308": [
+   -74.1588851,
+   40.709108
+  ],
+  "13784024310": [
+   -74.1559877,
+   40.7082978
+  ],
+  "13784024311": [
+   -74.1562037,
+   40.7084076
+  ],
+  "13784024312": [
+   -74.1565547,
+   40.7085602
+  ],
+  "13784024313": [
+   -74.1569778,
+   40.7087051
+  ],
+  "13784024314": [
+   -74.1579893,
+   40.708963
+  ],
+  "13784024315": [
+   -74.157857,
+   40.7090969
+  ],
+  "13784024316": [
+   -74.1537435,
+   40.7083359
+  ],
+  "13784024317": [
+   -74.1542764,
+   40.708364
+  ],
+  "13784024318": [
+   -74.154226,
+   40.7082106
+  ],
+  "13784024319": [
+   -74.1546972,
+   40.7081177
+  ],
+  "13784024320": [
+   -74.1544423,
+   40.7082508
+  ],
+  "13784024321": [
+   -74.1546305,
+   40.7082962
+  ],
+  "13784024322": [
+   -74.1564475,
+   40.7087768
+  ],
+  "13784024323": [
+   -74.1585817,
+   40.7095185
+  ],
+  "13784024324": [
+   -74.1585106,
+   40.7094893
+  ],
+  "13784024325": [
+   -74.1571058,
+   40.7090697
+  ],
+  "13784024326": [
+   -74.156754,
+   40.7086311
+  ],
+  "13784024327": [
+   -74.1556995,
+   40.7085385
+  ],
+  "13784024328": [
+   -74.1570489,
+   40.7083068
+  ],
+  "13785310051": [
+   -74.1625384,
+   40.709834
+  ],
+  "13785775007": [
+   -74.1579924,
+   40.6959192
+  ],
+  "13785775008": [
+   -74.1577857,
+   40.6962036
+  ],
+  "13785775009": [
+   -74.1576872,
+   40.696344
+  ],
+  "13785775010": [
+   -74.157486,
+   40.6966289
+  ],
+  "13785775011": [
+   -74.1573882,
+   40.6967665
+  ],
+  "13785775012": [
+   -74.1572884,
+   40.6969108
+  ],
+  "13785775013": [
+   -74.1571907,
+   40.697052
+  ],
+  "13785775014": [
+   -74.1570068,
+   40.6973162
+  ],
+  "13785775015": [
+   -74.156919,
+   40.697444
+  ],
+  "13785775016": [
+   -74.1568286,
+   40.6975812
+  ],
+  "13785775017": [
+   -74.1566632,
+   40.6978281
+  ],
+  "13785775018": [
+   -74.1565804,
+   40.6979508
+  ],
+  "13785775019": [
+   -74.1565006,
+   40.6980738
+  ],
+  "13785775020": [
+   -74.1564269,
+   40.6981857
+  ],
+  "13785775021": [
+   -74.1563407,
+   40.698322
+  ],
+  "13785775022": [
+   -74.1562604,
+   40.6984491
+  ],
+  "13785775023": [
+   -74.1558781,
+   40.6990587
+  ],
+  "13785775024": [
+   -74.1558056,
+   40.6991769
+  ],
+  "13785775025": [
+   -74.1556602,
+   40.6994155
+  ],
+  "13785775026": [
+   -74.1555882,
+   40.6995346
+  ],
+  "13785775027": [
+   -74.1555161,
+   40.6996558
+  ],
+  "13785775028": [
+   -74.1554461,
+   40.699773
+  ],
+  "13785775029": [
+   -74.1553771,
+   40.6998931
+  ],
+  "13785775030": [
+   -74.155307,
+   40.7000131
+  ],
+  "13785775031": [
+   -74.1552375,
+   40.7001338
+  ],
+  "13785799780": [
+   -74.1406715,
+   40.7135809
+  ],
+  "13785799781": [
+   -74.140821,
+   40.7135145
+  ],
+  "13785799782": [
+   -74.140973,
+   40.7134479
+  ],
+  "13785799783": [
+   -74.1412724,
+   40.7133227
+  ],
+  "13785799784": [
+   -74.1414435,
+   40.7132528
+  ],
+  "13785799785": [
+   -74.1418396,
+   40.7130968
+  ],
+  "13785799803": [
+   -74.1392192,
+   40.7140699
+  ],
+  "13785799804": [
+   -74.1393685,
+   40.7139903
+  ],
+  "13785799805": [
+   -74.1395167,
+   40.713914
+  ],
+  "13785799806": [
+   -74.1396607,
+   40.7138398
+  ],
+  "13785799807": [
+   -74.1399537,
+   40.7136948
+  ],
+  "13785799808": [
+   -74.140096,
+   40.7136267
+  ],
+  "13785799809": [
+   -74.1404069,
+   40.7134841
+  ],
+  "13785799810": [
+   -74.1405613,
+   40.7134161
+  ],
+  "13785799902": [
+   -74.1404166,
+   40.7141095
+  ],
+  "13785799903": [
+   -74.140283,
+   40.7141811
+  ],
+  "13785799904": [
+   -74.1401541,
+   40.7142501
+  ],
+  "13785799905": [
+   -74.1400001,
+   40.7143373
+  ],
+  "13785799906": [
+   -74.1398037,
+   40.7144536
+  ],
+  "13785799908": [
+   -74.1407661,
+   40.7139326
+  ],
+  "13785866518": [
+   -74.1380744,
+   40.7153893
+  ],
+  "13785866519": [
+   -74.1381984,
+   40.7152951
+  ],
+  "13785866520": [
+   -74.1384498,
+   40.7151051
+  ],
+  "13785866521": [
+   -74.1385793,
+   40.7150104
+  ],
+  "13785866522": [
+   -74.1388415,
+   40.7148272
+  ],
+  "13785866523": [
+   -74.1389835,
+   40.7147304
+  ],
+  "13785866524": [
+   -74.1392498,
+   40.7145606
+  ],
+  "13785866525": [
+   -74.1393914,
+   40.714474
+  ],
+  "13785866526": [
+   -74.1396802,
+   40.7143032
+  ],
+  "13785866527": [
+   -74.1428797,
+   40.7128665
+  ],
+  "13785866528": [
+   -74.1427187,
+   40.7129282
+  ],
+  "13785866529": [
+   -74.1425894,
+   40.7129783
+  ],
+  "13785866530": [
+   -74.142436,
+   40.7130364
+  ],
+  "13785866531": [
+   -74.1422795,
+   40.7130966
+  ],
+  "13785866532": [
+   -74.1421213,
+   40.7131559
+  ],
+  "13785866533": [
+   -74.141958,
+   40.7132197
+  ],
+  "13785866534": [
+   -74.1416401,
+   40.7133458
+  ],
+  "13785866536": [
+   -74.1411655,
+   40.71355
+  ],
+  "13785866537": [
+   -74.1410105,
+   40.7136203
+  ],
+  "13785866538": [
+   -74.1407024,
+   40.7137633
+  ],
+  "13785866539": [
+   -74.1405604,
+   40.7138326
+  ],
+  "13785866540": [
+   -74.1402591,
+   40.7139857
+  ],
+  "13785866541": [
+   -74.1401134,
+   40.7140623
+  ],
+  "13785866542": [
+   -74.1398223,
+   40.7142217
+  ],
+  "13785866549": [
+   -74.1485245,
+   40.7102136
+  ],
+  "13785866550": [
+   -74.1482497,
+   40.7104078
+  ],
+  "13785866551": [
+   -74.1479606,
+   40.7106011
+  ],
+  "13785866552": [
+   -74.1503473,
+   40.7089868
+  ],
+  "13785866553": [
+   -74.1501328,
+   40.7091929
+  ],
+  "13785866554": [
+   -74.1499971,
+   40.7093185
+  ],
+  "13785866555": [
+   -74.1497851,
+   40.7095075
+  ],
+  "13785866556": [
+   -74.1496688,
+   40.7096071
+  ],
+  "13785866557": [
+   -74.1494099,
+   40.7098216
+  ],
+  "13785866558": [
+   -74.1492988,
+   40.7099101
+  ],
+  "13785866559": [
+   -74.1490406,
+   40.7101093
+  ],
+  "13785866560": [
+   -74.1489092,
+   40.7102059
+  ],
+  "13785866562": [
+   -74.1487963,
+   40.7102887
+  ],
+  "13785866563": [
+   -74.1485277,
+   40.7104774
+  ],
+  "13785866564": [
+   -74.1483939,
+   40.7105663
+  ],
+  "13785866565": [
+   -74.1481437,
+   40.7107289
+  ],
+  "13785866566": [
+   -74.1479887,
+   40.7108241
+  ],
+  "13785866567": [
+   -74.1478502,
+   40.7109088
+  ],
+  "13785866568": [
+   -74.1475639,
+   40.7110756
+  ],
+  "13785866569": [
+   -74.1474057,
+   40.7111635
+  ],
+  "13785866570": [
+   -74.1471157,
+   40.7113206
+  ],
+  "13785866571": [
+   -74.1469588,
+   40.7114012
+  ],
+  "13785866572": [
+   -74.1466375,
+   40.7115588
+  ],
+  "13785866573": [
+   -74.1464935,
+   40.7116278
+  ],
+  "13785866574": [
+   -74.14619,
+   40.7117655
+  ],
+  "13785866575": [
+   -74.1460444,
+   40.7118297
+  ],
+  "13785866576": [
+   -74.1457399,
+   40.7119582
+  ],
+  "13785866577": [
+   -74.1455831,
+   40.7120218
+  ],
+  "13785866578": [
+   -74.1454272,
+   40.7120836
+  ],
+  "13785866579": [
+   -74.1451646,
+   40.712185
+  ],
+  "13785866580": [
+   -74.1450119,
+   40.7122438
+  ],
+  "13785866581": [
+   -74.1448557,
+   40.7123031
+  ],
+  "13785866582": [
+   -74.1446956,
+   40.7123649
+  ],
+  "13785866583": [
+   -74.1445383,
+   40.7124245
+  ],
+  "13785866584": [
+   -74.1443821,
+   40.7124856
+  ],
+  "13785866585": [
+   -74.1442257,
+   40.7125448
+  ],
+  "13785866586": [
+   -74.1440606,
+   40.7126072
+  ],
+  "13785866587": [
+   -74.1439102,
+   40.7126657
+  ],
+  "13785866588": [
+   -74.1437501,
+   40.712727
+  ],
+  "13785866589": [
+   -74.1435889,
+   40.7127889
+  ],
+  "13785866590": [
+   -74.1434359,
+   40.7128471
+  ],
+  "13785866591": [
+   -74.1432784,
+   40.7129062
+  ],
+  "13785866592": [
+   -74.143124,
+   40.7129654
+  ],
+  "13785866593": [
+   -74.1429577,
+   40.7130291
+  ],
+  "13785866594": [
+   -74.1428035,
+   40.7130886
+  ],
+  "13785866595": [
+   -74.1426369,
+   40.7131524
+  ],
+  "13785866596": [
+   -74.1424866,
+   40.7132116
+  ],
+  "13785866597": [
+   -74.1423247,
+   40.7132738
+  ],
+  "13785866598": [
+   -74.1420092,
+   40.7133967
+  ],
+  "13785866599": [
+   -74.1418621,
+   40.7134548
+  ],
+  "13785866600": [
+   -74.1417386,
+   40.7135037
+  ],
+  "13785866601": [
+   -74.1414776,
+   40.7136091
+  ],
+  "13785866602": [
+   -74.1413136,
+   40.7136781
+  ],
+  "13785866603": [
+   -74.1411843,
+   40.713736
+  ],
+  "13785866604": [
+   -74.1409368,
+   40.7138507
+  ],
+  "13905898955": [
+   -74.1632461,
+   40.7008928
+  ],
+  "14077099772": [
+   -74.1623164,
+   40.7023615
+  ],
+  "14077099773": [
+   -74.1632474,
+   40.7008908
+  ],
+  "14077099774": [
+   -74.1586595,
+   40.7021133
+  ],
+  "14077099775": [
+   -74.1602746,
+   40.7014385
+  ],
+  "14077099776": [
+   -74.1595985,
+   40.7006401
+  ],
+  "14077099777": [
+   -74.1616373,
+   40.7015303
+  ],
+  "14077125446": [
+   -74.1642493,
+   40.7017076
+  ],
+  "14181817176": [
+   -74.1561567,
+   40.7079925
+  ]
+ }
+}

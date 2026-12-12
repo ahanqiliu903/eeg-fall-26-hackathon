@@ -1,0 +1,8 @@
+<edges>
+ <edge id="approach" from="start" to="mid" numLanes="2" speed="30">
+    <lane index="1" allow="passenger"/>
+ </edge>
+ <edge id="depart" from="mid" to="end" numLanes="2" speed="30">
+    <lane index="1" allow="passenger"/>
+ </edge>
+</edges>

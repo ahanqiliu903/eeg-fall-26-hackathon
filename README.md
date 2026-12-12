@@ -1,10 +1,10 @@
 # Interstate · Exit 14
 
-This is the shared foundation for the six separate role sessions. Read
-[the master spec](interstate_specs/00_MASTER_SPEC.md), [ownership](AGENTS.md)
-and your numbered brief before editing. The core builds independently.
-The real road data, SUMO session server, renderer, HUD and deployment belong
-to the role sessions. The development shell shows catalog status until the UI lands.
+Interstate models the Exit 14 interchange with an authoritative SUMO server
+and a browser-based 3D view. Read [ownership](AGENTS.md) before editing.
+The source-backed Exit 14 network and SUMO server are implemented. Renderer,
+HUD and deployment continue in their role sessions. See the status and
+limitations below before recording a demo.
 
 ## Start here
 
@@ -22,7 +22,7 @@ npm run dev
 Open http://localhost:5173. The browser expects http://localhost:8000 by default.
 Use a root .env.local with VITE_API_BASE_URL to override the public HTTP(S) base URL.
 Use HTTPS for a hosted backend. Never put a secret in VITE_*.
-After B lands, run `uv run --locked uvicorn app.main:app --app-dir services/sim --port 8000`.
+Start the backend with `uv run --locked uvicorn app.main:app --app-dir services/sim --port 8000 --workers 1 --no-access-log --log-level warning --ws-max-size 8192`.
 The backend should allow the exact origins from .env.example.
 After F lands, the compose entry point is `docker compose -f infra/docker-compose.yml up`.
 Netlify builds the web workspace only.
@@ -36,7 +36,7 @@ Use the local .venv/bin executables when a system SUMO differs.
 
 ## Integration order
 
-1. A and C agree on stable portal IDs and legal OD pairs. B starts with its
+1. A supplies the current stable portal IDs in data/roads/scene_manifest.json. A and C agree on stable portal IDs and legal OD pairs. B starts with its
    tiny SUMO test network. D and E use the fixtures independently. F can start
    the lockfile and contract checks immediately.
 2. A supplies one matched network/scene revision to B and D. C supplies
@@ -138,11 +138,53 @@ await sendCommand({type: 'CLEAR', payload: {}})
 CLEAR with eventId targets a single event. Empty payload clears all.
 Lane closures, fallen trees and fictional aircraft obstructions use the same
 payload as rollover. Await acknowledgements and render confirmed snapshots.
-ExperimentDefinition reserves the A/B data format. Comparison transport is
-pending B's checkpoint strategy. Keep comparison unavailable until connected.
+For synchronized comparison, POST SessionRequest with compare=true. SessionInfo
+returns baselineId, odScheduleHash and demandQuality. Read the baseline through
+its metrics or WebSocket endpoint. Send commands only to scenarioId. The server
+steps both SUMO processes together from the same immutable schedule and seed.
+Speed changes apply to both, while incidents affect only the intervention.
+The UI comparison session must use baselineId to get this synchronization.
+DELETE /api/sessions/{scenarioId} closes both processes. Without an active
+viewer they expire after 45 seconds. The client releases sessions on exit.
 
 ### F · Integration
 
 Use infra/, tests/integration/ and .github/ only. Keep Playwright tests separate
 from Vitest. Target ports 5173 and 8000 and the routes above. Run the contract
 tests before integration. Do not treat the synthetic samples as a live demo.
+
+## A/B implementation status
+
+The map follows a curated OSM extract, with class permissions and directed ramps.
+The SUMO network and rendered lane centerlines share coordinates. Road geometry
+and assumptions are documented in data/roads/README.md. Toll plazas are simplified.
+Display © OpenStreetMap contributors with the ODbL attribution link supplied in
+the scene manifest. The current road scene has a version derived from its content.
+
+The default demand provider is synthetic. It has local weekday/weekend profiles,
+class shares and feeder factors that keep all requested trips visible as either
+admitted or awaiting insertion. It is not calibrated to the historical counts.
+INTERSTATE_DEMAND=traffic opts into C's tools.traffic.schedule.iter_releases
+after that generator is available. Missing or invalid provider data fails session
+creation explicitly.
+
+Each session has a single clock independent of browser FPS. Physics always steps
+one simulated second. The service retains outstanding clock work and reports
+catchingUp when it falls behind. A/B doubles process work. Benchmarks are local
+measurements, not guaranteed hardware performance. Each session runs for at most
+one simulated day, then pauses.
+
+Run the acceptance and performance checks from the repository root.
+
+```sh
+.venv/bin/pytest -q
+.venv/bin/python tools/geo/validate_scene.py
+.venv/bin/python services/sim/benchmark.py
+.venv/bin/python services/sim/benchmark_api.py --warmup 5 --seconds 5
+```
+
+The SUMO tests need loopback socket permission. The raw load benchmark includes
+snapshot validation and JSON serialization at 300, 600 and 1,000 vehicles. The
+API benchmark includes both streams for paired runs. It uses an in-process ASGI
+client and excludes TLS, internet latency and rendering. Docker build remains
+unverified locally because the Docker daemon is unavailable.

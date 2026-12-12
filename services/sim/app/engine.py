@@ -1,4 +1,4 @@
-"""One synchronous, single-owner SUMO process per scenario. See README for wire units."""
+"""One synchronous, single-owner SUMO process per scenario. See docs/TECHNICAL.md for wire units."""
 
 from collections import defaultdict, deque
 from contextlib import suppress

@@ -8,7 +8,7 @@ is no December 2026 traffic feed, holiday adjustment or historical replay.
 
 ## Run from the repository root
 
-Use the locked Python 3.12 environment described in the root README.
+Use the locked Python 3.12 environment described in docs/TECHNICAL.md.
 
 ```sh
 .venv/bin/python -m tools.traffic.schedule --date 2026-12-14 --seed 42 --output /tmp/exit14.jsonl

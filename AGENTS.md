@@ -1,7 +1,7 @@
 # Interstate working agreement
 
 Read interstate_specs/00_MASTER_SPEC.md and your numbered role brief before coding.
-Use the root README for wire semantics, commands and entry points.
+Use docs/TECHNICAL.md for wire semantics, commands and entry points. Keep the root README in plain language.
 Run directly with Node, uv and Python. Container workflows were removed by
 the user and should not be reintroduced. The user manages
 each role in a separate session. Work in your own paths and leave unrelated files
@@ -10,7 +10,7 @@ and any assumptions in your handoff. Never commit credentials or personal data.
 
 | Role | Paths |
 | --- | --- |
-| Coordinator | Root configs, README, lockfiles, packages/contracts, services/sim/app/contracts.py, apps/web/src top-level files, tests/contracts |
+| Coordinator | Root configs, README, docs, lockfiles, packages/contracts, services/sim/app/contracts.py, apps/web/src top-level files, tests/contracts |
 | A | tools/geo, data/roads, data/provenance/road_* |
 | B | services/sim/app except contracts.py, services/sim/tests |
 | C | tools/traffic, data/traffic, data/provenance/traffic_* |

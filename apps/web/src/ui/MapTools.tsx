@@ -1,4 +1,4 @@
-import { House, Minus, Navigation2, Plus, SquareDashedMousePointer } from 'lucide-react'
+import { LocateFixed, Minus, Navigation2, Plus, SquareDashedMousePointer } from 'lucide-react'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { XRAY_CLOSED, XRAY_EMPTY, XRAY_METRIC, XRAY_STOPS } from '../render/xray'
@@ -27,7 +27,7 @@ export function MapTools() {
       <button type="button" className="icon" aria-label="Zoom in" title="Zoom in (scroll up)" onClick={() => go({ kind: 'zoom', factor: 1 / 1.4 })}><Plus aria-hidden="true" /></button>
       <button type="button" className="icon" aria-label="Zoom out" title="Zoom out (scroll down)" onClick={() => go({ kind: 'zoom', factor: 1.4 })}><Minus aria-hidden="true" /></button>
       <button type="button" className="icon" aria-label="View from above" title="View from above" onClick={() => go({ kind: 'top' })}><SquareDashedMousePointer aria-hidden="true" /></button>
-      <button type="button" className="icon" aria-label="Return to interchange" title="Return to interchange (H)" onClick={() => go({ kind: 'home' })}><House aria-hidden="true" /></button>
+      <button type="button" className="icon" aria-label="Reset view" title="Reset view (H)" onClick={() => go({ kind: 'home' })}><LocateFixed aria-hidden="true" /></button>
     </div>
   </div>
 }

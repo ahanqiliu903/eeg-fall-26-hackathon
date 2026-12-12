@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChartNoAxesColumn, Columns2, Layers, LogOut, Pause } from 'lucide-react'
+import { ChartNoAxesColumn, Columns2, House, Layers, Pause } from 'lucide-react'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { dropMouseFocus, exitSession, setSpeed, toggleCompare, useControl, type Speed } from './control'
@@ -61,6 +61,7 @@ export function TopBar() {
 
   return <header className="topbar">
     <div className="sign place">
+      <button type="button" className="icon" aria-label="Exit to road select" title="Home: choose another map" onClick={exitSession}><House aria-hidden="true" /></button>
       {road?.topMarker}
       <div className="place-name"><strong>{road?.short.title ?? 'Loading'}</strong>{road?.short.detail && <span>{road.short.detail}</span>}</div>
       <RoadFinder />
@@ -90,7 +91,6 @@ export function TopBar() {
         title="Parallel Universes (C)" onClick={toggleCompare}><Columns2 aria-hidden="true" /><span>Compare</span></button>
       <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen })}>
         <ChartNoAxesColumn aria-hidden="true" /><span>Metrics</span></button>
-      <button type="button" aria-label="Exit to road select" title="Exit to road select" onClick={exitSession}><LogOut aria-hidden="true" /></button>
     </div>
   </header>
 }

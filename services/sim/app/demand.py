@@ -9,10 +9,18 @@ from hashlib import sha256
 from heapq import merge
 import json
 import os
+from pathlib import Path
 from random import Random
+import sys
 from zoneinfo import ZoneInfo
 
 from .contracts import RoadScene, TripRelease
+
+# The profiles live in tools/. The plain `uvicorn` command, unlike
+# `python -m uvicorn`, does not put the repository root on the import path.
+ROOT = str(Path(__file__).resolve().parents[3])
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
 
 DEFAULT_DURATION_SEC = 86400
 MAX_TRIPS = 450_000

@@ -1,5 +1,9 @@
 """Several roads behind one API, with the fake engine from test_api."""
 from datetime import datetime
+import os
+from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 from fastapi.testclient import TestClient
@@ -104,3 +108,12 @@ def test_unknown_profile_is_never_scheduled(roads):
 def test_shipped_turnpike_is_first():
     scenario = next(iter(load_scenarios(ROADS).values()))
     assert (scenario.id, scenario.manifest.displayName) == (TURNPIKE, "NJ Turnpike / Exit 14 — EWR")
+
+
+def test_profiles_load_without_the_repository_root_on_the_path(tmp_path):
+    """The plain `uvicorn` command starts with only services/sim on the path."""
+    sim = Path(__file__).resolve().parents[1]
+    code = (f"import sys; sys.path.insert(0, {str(sim)!r}); from app import demand; "
+            "[demand.check_profile(name) for name in demand.PROFILES]")
+    env = {k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "INTERSTATE_DEMAND"}}
+    subprocess.run([sys.executable, "-c", code], cwd=tmp_path, env=env, check=True)

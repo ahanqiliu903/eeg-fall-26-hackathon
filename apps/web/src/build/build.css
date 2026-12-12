@@ -1,0 +1,32 @@
+.build-panel {
+  display: grid;
+  gap: 8px;
+  inline-size: min(320px, calc(100vw - 80px));
+  max-block-size: min(560px, 72vh);
+  overflow: auto;
+}
+.build-panel .panel-head { min-block-size: 36px; }
+.build-panel p, .build-panel h3 { margin: 0; }
+.build-panel h3 { font-size: 15px; }
+.build-panel label { display: grid; gap: 3px; font-size: 13px; }
+.build-panel :is(.build-check, .build-classes label) { display: flex; align-items: center; gap: 4px; }
+.build-panel :is(.build-modes, .build-fields, .build-classes) { display: flex; flex-wrap: wrap; align-items: end; gap: 5px; }
+.build-panel .build-modes button { flex: 1; padding-inline: 5px; font-size: 13px; }
+.build-panel :is(.build-form, .build-selected) { display: grid; gap: 6px; }
+.build-panel .build-selected { border-top: 1px solid var(--on-green-soft); padding-block-start: 7px; }
+.build-panel .build-fields label { flex: 1; }
+.build-panel :is(input[type='number'], select) { min-inline-size: 0; max-inline-size: 100%; }
+.build-panel input[type='number'] {
+  inline-size: 100%;
+  min-block-size: 32px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  border: 1px solid var(--on-green-soft);
+  background: var(--green-deep);
+  color: var(--on-green);
+  font: inherit;
+}
+.build-panel .build-classes { border: 0; padding: 0; margin: 0; }
+.build-panel .build-classes legend, .build-panel .build-hint, .build-panel .build-diagnostics { font-size: 13px; }
+.build-panel .build-shape > summary { cursor: pointer; }
+.build-panel .build-diagnostics { margin: 0; padding-inline-start: 18px; }

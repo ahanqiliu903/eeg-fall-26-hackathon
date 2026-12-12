@@ -1,4 +1,5 @@
 import { LocateFixed, Minus, Navigation2, Plus, SquareDashedMousePointer } from 'lucide-react'
+import { BuildTools } from '../build/BuildTools'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { XRAY_CLOSED, XRAY_EMPTY, XRAY_METRIC, XRAY_STOPS } from '../render/xray'
@@ -20,6 +21,7 @@ export function MapTools() {
   const heading = useViewStore(s => s.headingDeg)
   return <div className="map-tools">
     {xray && <XrayLegend />}
+    <BuildTools />
     <div className="sign camera" role="group" aria-label="Camera">
       <button type="button" className="icon compass" title="Face north (N). Turn and tilt with the arrow keys, move with WASD"
         aria-label={`Face north. Now facing ${Math.round(heading)} degrees`} onClick={() => go({ kind: 'north' })}>

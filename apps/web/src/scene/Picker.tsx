@@ -3,6 +3,9 @@ import { useThree } from '@react-three/fiber'
 import { Raycaster, Vector2, Vector3, Mesh } from 'three'
 import { releaseOnPan } from './CameraRig'
 import { useStage } from './context'
+import { useBuildStore } from '../build'
+import { BuildPreview } from './build/BuildPreview'
+import { pickBuildRoad } from './build/picking'
 
 const VEHICLE_PX = 13
 
@@ -15,11 +18,17 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
     ;(road.material as { side?: number }).side = 2
     let down: { x: number; y: number; moved: boolean; button: number; pointerId: number } | null = null, queued = 0
     const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height } }
-    const laneAt = (p: ReturnType<typeof at>) => {
+    const roadAt = (p: ReturnType<typeof at>) => {
       ray.setFromCamera(new Vector2(p.x / p.w * 2 - 1, 1 - p.y / p.h * 2), camera)
       const hit = ray.intersectObject(road)[0]
       if (!hit?.face) return null
-      return world.index.list[Math.round(world.roads.asphalt.attributes.aLane!.getX(hit.face.a))]?.id ?? null
+      const laneId = world.index.list[Math.round(world.roads.asphalt.attributes.aLane!.getX(hit.face.a))]?.id
+      return laneId ? { laneId, point: hit.point, distance: hit.distance } : null
+    }
+    const building = () => !twin && useBuildStore.getState().active
+    const buildAt = (p: ReturnType<typeof at>) => {
+      const hit = roadAt(p)
+      return pickBuildRoad(ray.ray, hit)
     }
     const vehicleAt = (p: ReturnType<typeof at>) => {
       let best: string | null = null, d = VEHICLE_PX
@@ -43,14 +52,23 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
         if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) {
           down.moved = true; live.hoverLaneId = null; el.style.cursor = 'grabbing'
           releaseOnPan(down.button, e.shiftKey || e.ctrlKey || e.metaKey)
+          if (building()) useBuildStore.getState().setHover(null)
         }
         return
       }
       if (e.target !== el || queued || e.pointerType === 'touch') return
       queued = requestAnimationFrame(() => {
         queued = 0
-        const p = at(e), car = twin ? null : vehicleAt(p)
-        live.hoverLaneId = car ? null : laneAt(p)
+        const p = at(e)
+        if (building()) {
+          const pick = buildAt(p)
+          live.hoverLaneId = null
+          useBuildStore.getState().setHover(pick)
+          el.style.cursor = pick ? 'crosshair' : 'grab'
+          return
+        }
+        const car = twin ? null : vehicleAt(p)
+        live.hoverLaneId = car ? null : roadAt(p)?.laneId ?? null
         el.style.cursor = car || live.hoverLaneId ? 'pointer' : 'grab'
       })
     }
@@ -59,12 +77,17 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       const click = down && !down.moved && down.button === 0 && e.type !== 'pointercancel'
       down = null; el.style.cursor = 'grab'
       if (!click) return
-      const p = at(e), car = twin ? null : vehicleAt(p)
+      const p = at(e)
+      if (building()) { useBuildStore.getState().click(buildAt(p)); return }
+      const car = twin ? null : vehicleAt(p)
       if (car) return onVehicleClick(car)
-      const lane = laneAt(p)
+      const lane = roadAt(p)?.laneId
       if (lane) onLaneClick(lane)
     }
-    const onLeave = () => { live.hoverLaneId = null }
+    const onLeave = () => {
+      live.hoverLaneId = null
+      if (building()) useBuildStore.getState().setHover(null)
+    }
     el.style.cursor = 'grab'
     el.addEventListener('pointerdown', onDown); el.ownerDocument.addEventListener('pointermove', onMove)
     el.ownerDocument.addEventListener('pointerup', onUp); el.ownerDocument.addEventListener('pointercancel', onUp); el.addEventListener('pointerleave', onLeave)
@@ -74,5 +97,5 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       el.ownerDocument.removeEventListener('pointerup', onUp); el.ownerDocument.removeEventListener('pointercancel', onUp); el.removeEventListener('pointerleave', onLeave)
     }
   }, [gl, camera, world, motion, live, twin, onLaneClick, onVehicleClick])
-  return null
+  return twin ? null : <BuildPreview />
 }

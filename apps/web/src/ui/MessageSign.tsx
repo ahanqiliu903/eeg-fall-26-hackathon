@@ -3,7 +3,7 @@ import type { RoadScene, SimulationEvent } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { COLUMNS, litDots, signLine } from './dotfont'
-import { EVENT_LABEL, activeEvents, duration, placeOf } from './format'
+import { activeEvents, duration, eventLabel, placeOf } from './format'
 
 const ON_SCREEN_MS = 7000
 export function signMessage(event: SimulationEvent, scene: RoadScene): string[] {
@@ -11,7 +11,7 @@ export function signMessage(event: SimulationEvent, scene: RoadScene): string[] 
   const last = event.type === 'AIRCRAFT_OBSTRUCTION' ? 'FICTIONAL EVENT'
     : event.type === 'HARD_BRAKE' ? 'EXPECT SUDDEN STOPS'
     : event.durationSec ? `${duration(event.durationSec)} - MERGE NOW` : 'MERGE NOW'
-  return [EVENT_LABEL[event.type], road, last].map(signLine)
+  return [eventLabel(event.type, scene), road, last].map(signLine)
 }
 
 export function DotBoard({ lines }: { lines: string[] }) {

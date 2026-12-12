@@ -64,14 +64,30 @@ export function roadLabel(name: string): Label {
   }) }
 }
 
+/** Brown sign for landmarks, the colour US roads use for places of interest. */
+export function placeLabel(name: string): Label {
+  const probe = document.createElement('canvas').getContext('2d')!
+  probe.font = `700 40px ${FONT}`
+  const w = 40 + Math.ceil(probe.measureText(name).width), h = 72
+  return { aspect: w / h, texture: canvas(w, h, c => {
+    c.fillStyle = '#5b3a21'; c.beginPath(); c.roundRect(0, 0, w, h, 12); c.fill()
+    c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(4, 4, w - 8, h - 8, 9); c.stroke()
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 40px ${FONT}`; c.fillText(name, w / 2, h / 2 + 3)
+  }) }
+}
+
 /** Orange temporary-traffic diamond with a plain pictogram. */
-export const eventSign = (type: string) => canvas(160, 160, c => {
+export const eventSign = (type: string, car = false) => canvas(160, 160, c => {
   c.translate(80, 80); c.rotate(Math.PI / 4)
   c.fillStyle = '#ff7a1a'; c.beginPath(); c.roundRect(-52, -52, 104, 104, 11); c.fill()
   c.strokeStyle = '#171310'; c.lineWidth = 4; c.beginPath(); c.roundRect(-45, -45, 90, 90, 7); c.stroke()
   c.rotate(-Math.PI / 4); c.fillStyle = '#171310'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round'
   const line = (...p: number[]) => { c.beginPath(); c.moveTo(p[0]!, p[1]!); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i]!, p[i + 1]!); c.stroke() }
-  if (type === 'TRUCK_ROLLOVER') {
+  if (type === 'TRUCK_ROLLOVER' && car) { // the sedan lies on its roof
+    c.save(); c.rotate(.22); c.beginPath(); c.roundRect(-34, -14, 68, 17, 5); c.fill()
+    c.beginPath(); c.moveTo(-19, 3); c.lineTo(20, 3); c.lineTo(12, 20); c.lineTo(-12, 20); c.fill()
+    for (const x of [-19, 19]) { c.beginPath(); c.arc(x, -17, 8, 0, 7); c.fill() } c.restore()
+  } else if (type === 'TRUCK_ROLLOVER') {
     c.save(); c.rotate(-.5); c.fillRect(-34, -14, 44, 25); c.fillRect(13, -5, 17, 16)
     for (const x of [-24, -8, 22]) { c.beginPath(); c.arc(x, 17, 6, 0, 7); c.fill() } c.restore()
   } else if (type === 'FALLEN_TREE') {

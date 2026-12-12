@@ -8,6 +8,7 @@ VITE_API_BASE_URL=http://localhost:8010 npm run dev
 ```
 
 `SCENE=data/roads/road_scene.json` previews a real scene with the toy traffic model.
+The mock also serves a [Lower Manhattan preview](scenarios/fdr/README.md).
 The mock is for development only and labels everything it serves as synthetic.
 
 - `render/` holds geometry, motion, lighting and materials without React. `scene/` mounts them.

@@ -1,10 +1,15 @@
 import { renderToStaticMarkup as html } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { SimulationSnapshot } from '@interstate/contracts'
+import { RoadScene, SimulationSnapshot, type SceneSummary } from '@interstate/contracts'
+import sceneJson from '../../../../packages/contracts/fixtures/scene.json'
 import framesJson from '../../../../packages/contracts/fixtures/frames.json'
 import { clockNote } from './Compare'
-import { trafficQualifier } from './Home'
+import { actionsFor } from './Dock'
+import { eventLabel } from './format'
+import { RoadCard, trafficQualifier } from './Home'
 import { XrayLegend } from './MapTools'
+import { homeView, planOf } from './Overview'
+import { pickRoad, roadChoices, scenarioOf } from './scenarios'
 import { DotBoard } from './MessageSign'
 import { MetricsTable, difference } from './Metrics'
 import { noticeFor } from './Notice'
@@ -50,3 +55,56 @@ it('claims calibration only for non-synthetic traffic', () => {
 it('labels the legend with the renderer metric', () => expect(html(<XrayLegend />)).toContain(XRAY_METRIC))
 it('reads the message sign aloud', () =>
   expect(html(<DotBoard lines={['AIRCRAFT ON ROADWAY', 'I-95', 'FICTIONAL EVENT']} />)).toContain('aria-label="AIRCRAFT ON ROADWAY. I-95. FICTIONAL EVENT"'))
+
+describe('roads', () => {
+  const ewr: SceneSummary = { id: 'turnpike14', name: 'Catalog name', version: 'v1', quality: 'estimated' }
+  const fdr: SceneSummary = { ...ewr, id: 'fdr_lower_manhattan' }
+  const other: SceneSummary = { ...ewr, id: 'somewhere', name: 'Somewhere Else' }
+  it('names both maps and falls back to the catalog for others', () => {
+    expect(scenarioOf('turnpike14', 'x').name).toBe('NJ Turnpike — EWR')
+    expect(scenarioOf('fdr_lower_manhattan', 'x').name).toBe('FDR Drive — Lower Manhattan')
+    expect(scenarioOf('somewhere', 'Somewhere Else').name).toBe('Somewhere Else')
+    expect(roadChoices([ewr, other]).map(c => [c.scenario.id, c.summary !== null]))
+      .toEqual([['turnpike14', true], ['fdr_lower_manhattan', false], ['somewhere', true]])
+  })
+  it('starts on the turnpike, and never on a road the engine lacks', () => {
+    expect(pickRoad([fdr, ewr], null)).toBe(ewr)
+    expect(pickRoad([ewr, fdr], 'fdr_lower_manhattan')).toBe(fdr)
+    expect(pickRoad([ewr], 'fdr_lower_manhattan')).toBe(ewr)
+    expect(pickRoad([], null)).toBeUndefined()
+  })
+  it('shows a missing road as disabled, but blames the engine only once its catalog has arrived', () => {
+    const choice = roadChoices([ewr])[1]!
+    const missing = html(<RoadCard choice={choice} selected={false} catalogReady />)
+    expect(missing).toMatch(/<input[^>]*disabled/)
+    expect(missing).toContain('Not in the engine yet')
+    expect(html(<RoadCard choice={choice} selected={false} catalogReady={false} />)).not.toContain('Not in the engine')
+    expect(html(<RoadCard choice={roadChoices([fdr])[1]!} selected catalogReady />)).not.toMatch(/<input[^>]*disabled/)
+  })
+
+  const base = RoadScene.parse(sceneJson), box = [[0, 0, 0], [40, 0, 0], [40, 40, 0], [0, 40, 0]] as [number, number, number][]
+  const withLanes = (allowedClasses: ('passenger' | 'truck')[], scenery: RoadScene['scenery'] = []): RoadScene =>
+    ({ ...base, lanes: base.lanes.map(l => ({ ...l, allowedClasses })), scenery })
+  const item = (kind: string, footprint = box) => ({ id: kind, kind, footprint, heightM: 10 })
+  it('names the rollover after the vehicles the road allows', () => {
+    const cars = withLanes(['passenger']), mixed = withLanes(['passenger', 'truck'])
+    expect(eventLabel('TRUCK_ROLLOVER', cars)).toBe('Overturned car')
+    expect([eventLabel('TRUCK_ROLLOVER', mixed), eventLabel('TRUCK_ROLLOVER', null)]).toEqual(['Truck rollover', 'Truck rollover'])
+    expect(actionsFor(cars).main.map(a => a.label)).toContain('Overturned car')
+    expect(actionsFor(mixed).main.map(a => a.label)).toContain('Truck rollover')
+  })
+  it('offers the aircraft incident only beside a runway', () => {
+    const types = (s: RoadScene) => actionsFor(s).chaos.map(c => c.type)
+    expect(types(withLanes(['passenger']))).toEqual(['FALLEN_TREE'])
+    expect(types(withLanes(['passenger', 'truck'], [item('runway')]))).toContain('AIRCRAFT_OBSTRUCTION')
+  })
+  it('draws each kind once, hides markers, and follows the camera home', () => {
+    const scene = withLanes(['passenger'], [item('building:city'), item('building:brick'), item('place'), item('street:13', box.slice(0, 2)),
+      item('building:city', box.map(([x, y]) => [x / 10, y / 10, 0])), item('camera_home', [[900, 0, 500], [100, 50, 0]])])
+    const { ground } = planOf(scene)
+    expect(ground.map(g => [g.kind, g.width, g.d.split('M').length - 1])).toEqual([['street', 13, 1], ['building', undefined, 2]])
+    const [x, y, w, h] = homeView(scene).split(' ').map(Number) as [number, number, number, number]
+    expect(x + w * .58).toBeCloseTo(100, -1); expect(y + h * .6).toBeCloseTo(-50, -1)
+    expect(homeView(withLanes(['passenger']))).toMatch(/ 2000 1250$/)
+  })
+})

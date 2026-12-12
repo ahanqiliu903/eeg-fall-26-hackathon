@@ -1,44 +1,29 @@
-import { BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, IcosahedronGeometry, Shape, ShapeUtils, Vector2, Color } from 'three'
+import { BufferAttribute, type BufferGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, IcosahedronGeometry, Shape, ShapeUtils, Vector2, Color } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { RoadScene } from '@interstate/contracts'
 import type { LaneIndex } from './lanes'
+import { City, type Place } from './city'
 import { LaneGrid } from './roads'
+import { Soup, inside } from './soup'
 
 type Item = RoadScene['scenery'][number]
 export type Placed = [x: number, y: number, z: number, yaw: number, scale: number]
 export interface SceneryGeometry {
   flats: BufferGeometry
   water: BufferGeometry | null
-  blocks: BufferGeometry
+  /** Buildings. Cities come as many tiles so off-screen blocks are skipped. */
+  blocks: BufferGeometry[]
   aircraft: Placed[]
   trees: Placed[]
+  tanks: Placed[]
+  places: Place[]
+  boats: BufferGeometry | null
+  bridges: { solid: BufferGeometry; detail: BufferGeometry; lights: Float32Array } | null
 }
 
-class Soup {
-  pos: number[] = []; col: number[] = []; uv: number[] = []
-  tri(p: number[][], c: Color, uv: number[][] = [[-1, -1], [-1, -1], [-1, -1]]) {
-    for (let i = 0; i < 3; i++) { this.pos.push(...p[i]!); this.col.push(c.r, c.g, c.b); this.uv.push(...uv[i]!) }
-  }
-  build() {
-    const g = new BufferGeometry()
-    g.setAttribute('position', new BufferAttribute(new Float32Array(this.pos), 3))
-    g.setAttribute('color', new BufferAttribute(new Float32Array(this.col), 3))
-    g.setAttribute('uv', new BufferAttribute(new Float32Array(this.uv), 2))
-    g.computeVertexNormals()
-    return g
-  }
-}
 const ring = (f: Item['footprint']) => {
   const closed = f.length > 3 && f[0]![0] === f.at(-1)![0] && f[0]![1] === f.at(-1)![1]
   return (closed ? f.slice(0, -1) : f).map(([e, n]) => new Vector2(e, n))
-}
-function inside(p: Vector2[], x: number, y: number) {
-  let hit = false
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const a = p[i]!, b = p[j]!
-    if (a.y > y !== b.y > y && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) hit = !hit
-  }
-  return hit
 }
 
 // Tiny repeatable generator: scenery must look the same in both universes and every run.
@@ -55,14 +40,10 @@ const ROOFS = ['#77736c', '#8d8a84', '#5f6266', '#989389'].map(col)
 export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometry {
   const flats = new Soup(), water = new Soup(), blocks = new Soup()
   const aircraft: Placed[] = [], built: { p: Vector2[]; box: number[] }[] = []
-  const rand = random(1414)
+  const rand = random(1414), grid = new LaneGrid(index)
+  const city = new City((x, z, below) => grid.blocked(x, z, below))
 
-  const polygon = (soup: Soup, p: Vector2[], y: number, c: Color) => {
-    for (const t of ShapeUtils.triangulateShape(p, [])) {
-      const v = t.map(i => [p[i]!.x, y, -p[i]!.y])
-      soup.tri(ShapeUtils.area([p[t[0]!]!, p[t[1]!]!, p[t[2]!]!]) > 0 ? v : v.reverse(), c)
-    }
-  }
+  const polygon = (soup: Soup, p: Vector2[], y: number, c: Color) => soup.polygon(p, y, c)
   const line = (soup: Soup, f: Item['footprint'], width: number, y: number, c: Color, off = 0) => {
     for (let i = 1; i < f.length; i++) {
       const [ax, ay] = f[i - 1]!, [bx, by] = f[i]!, l = Math.hypot(bx - ax, by - ay) || 1
@@ -85,6 +66,7 @@ export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometr
   }
 
   for (const item of scene.scenery) {
+    if (city.add(item)) continue
     const kind = item.kind.toLowerCase()
     if (/rail|\broad|street/.test(kind)) {
       const rail = /rail/.test(kind)
@@ -134,16 +116,21 @@ export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometr
   }
 
   // Trees go only where no road, building, bay or airfield is.
-  const grid = new LaneGrid(index), trees: Placed[] = []
+  const trees: Placed[] = city.used ? city.trees(rand, (x, z, r) => grid.clear(x, z, r)) : []
   const [x0, z0] = index.min, [x1, z1] = index.max
-  for (let i = 0; i < 26000 && trees.length < 4200; i++) {
+  if (!city.used) for (let i = 0; i < 26000 && trees.length < 4200; i++) {
     const x = x0 - 500 + rand() * (x1 - x0 + 1000), z = z0 - 500 + rand() * (z1 - z0 + 1000)
     const grove = Math.sin(x * .011 + Math.sin(z * .007) * 2) + Math.sin(z * .013 + Math.cos(x * .006) * 2)
     if (grove < .35 + rand() * .9 || !grid.clear(x, z, 17)) continue
     if (built.some(({ p, box }) => x > box[0]! && x < box[1]! && -z > box[2]! && -z < box[3]! && inside(p, x, -z))) continue
     trees.push([x, -.4, z, rand() * 6.28, .7 + rand() * .8])
   }
-  return { flats: flats.build(), water: water.pos.length ? water.build() : null, blocks: blocks.build(), aircraft, trees }
+  const { flats: streets, tiles, boats, bridges } = city.build()
+  flats.join(streets)
+  return {
+    flats: flats.build(), water: water.empty ? null : water.build(), blocks: blocks.empty ? tiles : [blocks.build(), ...tiles],
+    aircraft, trees, tanks: city.tanks, places: city.places, boats, bridges,
+  }
 }
 
 const bounds = (p: Vector2[]) => [Math.min(...p.map(q => q.x)) - 8, Math.max(...p.map(q => q.x)) + 8, Math.min(...p.map(q => q.y)) - 8, Math.max(...p.map(q => q.y)) + 8]

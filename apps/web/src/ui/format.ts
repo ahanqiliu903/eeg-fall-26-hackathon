@@ -1,6 +1,7 @@
 import type { RoadScene, SimulationEvent, SimulationSnapshot } from '@interstate/contracts'
+import { isCarRollover } from '../render/traits'
 
-// Everything here is in New Jersey time, whatever the viewer's browser is set to.
+// Everything here is in New York time, which covers both roads, whatever the viewer's browser is set to.
 const ZONE = 'America/New_York'
 const part = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-US', { timeZone: ZONE, ...options })
@@ -23,7 +24,7 @@ function offsetOf(at: Date): string {
   return name.replace('GMT', '') || '+00:00'
 }
 
-/** New Jersey wall-clock date and time to an offset-aware instant. Null when not a real date. */
+/** Local wall-clock date and time to an offset-aware instant. Null when not a real date. */
 export function toInstant(date: string, time: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return null
   const guess = new Date(`${date}T${time}:00-05:00`)
@@ -54,6 +55,9 @@ export const EVENT_LABEL: Record<SimulationEvent['type'], string> = {
   AIRCRAFT_OBSTRUCTION: 'Aircraft on roadway',
   CLEAR: 'Cleared',
 }
+/** The event's name on this road. Where trucks are banned, the vehicle that overturned is a car. */
+export const eventLabel = (type: SimulationEvent['type'], scene: RoadScene | null) =>
+  scene && isCarRollover(type, scene) ? 'Overturned car' : EVENT_LABEL[type]
 
 /** Events the engine still reports as running at this snapshot. Zero duration means until cleared. */
 export const activeEvents = (snapshot: SimulationSnapshot | null): SimulationEvent[] =>

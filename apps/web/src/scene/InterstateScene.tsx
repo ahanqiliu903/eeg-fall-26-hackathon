@@ -14,6 +14,7 @@ import { Incidents } from './Incidents'
 import { Labels } from './Labels'
 import { LaneOverlay } from './Overlay'
 import { Picker } from './Picker'
+import { Places } from './Places'
 import { Vehicles } from './Vehicles'
 
 /** `twin` marks the read-only baseline viewport in Parallel Universes; cameras stay linked. */
@@ -29,7 +30,7 @@ export default function InterstateScene({
     const world = worldOf(scene)
     return {
       world, motion: new Motion(world.index), env: newEnv(), light: newDaylight(), twin,
-      live: { snapshot: null, selectedLaneId: null, selectedVehicleId: null, hoverLaneId: null, xray: false },
+      live: { snapshot: null, selectedLaneId: null, selectedVehicleId: null, hoverLaneId: null, xray: false, labels: [] },
     }
   }, [scene, twin])
   useLayoutEffect(() => {
@@ -44,12 +45,13 @@ export default function InterstateScene({
       <PerformanceMonitor onDecline={() => setDpr(d => Math.max(1, d - .25))} />
       <StageContext.Provider value={stage}>
         <Sight stage={stage} />
-        <CameraRig host={host} />
+        <CameraRig host={host} version={scene.version} />
         <Environment />
         <LaneOverlay />
         <Vehicles />
-        <Incidents events={snapshot?.events ?? NO_EVENTS} />
+        <Incidents events={snapshot?.events ?? NO_EVENTS} scene={scene} />
         <Labels scene={scene} />
+        <Places />
         <Picker onLaneClick={onLaneClick} onVehicleClick={onVehicleClick} />
       </StageContext.Provider>
     </Canvas>

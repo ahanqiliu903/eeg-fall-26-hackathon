@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { InstancedMesh, Matrix4, type Group, type Sprite } from 'three'
-import type { SimulationEvent } from '@interstate/contracts'
+import type { RoadScene, SimulationEvent } from '@interstate/contracts'
 import { samplePath, type LanePath } from '../render/lanes'
 import { aircraftGeometry, treeGeometry } from '../render/scenery'
 import { eventSign } from '../render/textures'
+import { isCarRollover } from '../render/traits'
 import { MODELS } from '../render/vehicles'
 import { reducedMotion, useStage } from './context'
 
@@ -12,11 +13,11 @@ import { reducedMotion, useStage } from './context'
 const CONES = 400
 const BLOCKING = new Set(['LANE_CLOSURE', 'TRUCK_ROLLOVER', 'FALLEN_TREE', 'AIRCRAFT_OBSTRUCTION'])
 
-export function Incidents({ events }: { events: SimulationEvent[] }) {
+export function Incidents({ events, scene }: { events: SimulationEvent[]; scene: RoadScene }) {
   const shown = events.filter(e => e.type !== 'CLEAR')
   return <>
     <Cones events={shown} />
-    {shown.map(e => <Incident key={e.id} event={e} />)}
+    {shown.map(e => <Incident key={e.id} event={e} car={isCarRollover(e.type, scene)} />)}
   </>
 }
 
@@ -44,10 +45,10 @@ function Cones({ events }: { events: SimulationEvent[] }) {
   </instancedMesh>
 }
 
-function Incident({ event }: { event: SimulationEvent }) {
+function Incident({ event, car: carOnly }: { event: SimulationEvent; car: boolean }) {
   const { world, motion } = useStage()
   const group = useRef<Group>(null), prop = useRef<Group>(null), sign = useRef<Sprite>(null)
-  const map = useMemo(() => eventSign(event.type), [event.type])
+  const map = useMemo(() => eventSign(event.type, carOnly), [event.type, carOnly])
   useEffect(() => () => map.dispose(), [map])
   const [born] = useState(() => performance.now())
   const at = useMemo(() => {
@@ -66,14 +67,14 @@ function Incident({ event }: { event: SimulationEvent }) {
     if (prop.current) {
       // Trees tip over and the truck rolls onto its side; nothing explodes.
       if (event.type === 'FALLEN_TREE') prop.current.rotation.x = (1 - k) * -1.5
-      if (event.type === 'TRUCK_ROLLOVER') prop.current.rotation.x = k * Math.PI / 2
+      if (event.type === 'TRUCK_ROLLOVER') prop.current.rotation.x = k * (carOnly ? Math.PI * .97 : Math.PI / 2)
       if (event.type === 'AIRCRAFT_OBSTRUCTION') prop.current.position.x = (1 - k) * -90
     }
   })
   if (!at) return null
   return <group ref={group}>
-    {event.type === 'TRUCK_ROLLOVER' && <group rotation-y={.5} position={[6, 1.3, 1]}><group ref={prop}>
-      <mesh geometry={MODELS.truck.geometry} castShadow><meshLambertMaterial vertexColors /></mesh></group></group>}
+    {event.type === 'TRUCK_ROLLOVER' && <group rotation-y={carOnly ? .9 : .5} position={carOnly ? [1.6, 1.5, 0] : [6, 1.3, 1]}><group ref={prop}>
+      <mesh geometry={MODELS[carOnly ? 'sedan' : 'truck'].geometry} castShadow><meshLambertMaterial vertexColors color={carOnly ? '#b8322c' : '#ffffff'} /></mesh></group></group>}
     {event.type === 'FALLEN_TREE' && <FallenTree inner={prop} />}
     {event.type === 'AIRCRAFT_OBSTRUCTION' && <Plane inner={prop} />}
     <sprite ref={sign} position={[0, event.type === 'HARD_BRAKE' ? 7 : 15, 0]} scale={.062} renderOrder={20}>

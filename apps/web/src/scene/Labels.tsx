@@ -11,7 +11,7 @@ interface Entry { name: string; label: Label; spots: Vector3[]; weight: number }
 
 /** Guide-sign names from the scene, one per road, kept on screen and never overlapping. */
 export function Labels({ scene }: { scene: RoadScene }) {
-  const { world, twin } = useStage()
+  const { world, twin, live } = useStage()
   const [ready, setReady] = useState(false)
   useEffect(() => { let on = true; void signFont().then(() => on && setReady(true)); return () => { on = false } }, [])
   const entries = useMemo(() => {
@@ -39,7 +39,7 @@ export function Labels({ scene }: { scene: RoadScene }) {
   const tick = useRef(0), v = useMemo(() => new Vector3(), [])
   useFrame(({ camera, size }) => {
     if (tick.current++ % 6) return
-    const dist = camera.position.y, boxes: number[][] = []
+    const dist = camera.position.y, boxes: number[][] = live.labels = []
     entries.forEach((e, i) => {
       const s = sprites.current[i]
       if (!s) return

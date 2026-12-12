@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type PropsWithChildren } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { AdditiveBlending, Color, Fog, InstancedMesh, MathUtils, Matrix4, Object3D, type DirectionalLight, type HemisphereLight, type MeshBasicMaterial } from 'three'
+import { AdditiveBlending, Color, Fog, InstancedMesh, MathUtils, Matrix4, Object3D, type DirectionalLight, type Group, type HemisphereLight, type MeshBasicMaterial, type PointsMaterial, type Vector3 } from 'three'
 import { daylightAt, localHour } from '../render/daylight'
 import { buildingMaterial, groundMaterial, waterMaterial } from '../render/material'
-import { aircraftGeometry, treeGeometry, type Placed } from '../render/scenery'
+import { tankGeometry } from '../render/city'
+import { aircraftGeometry, treeGeometry, type Placed, type SceneryGeometry } from '../render/scenery'
 import { glow } from '../render/textures'
 import { useStage } from './context'
 
@@ -46,14 +47,17 @@ export function Environment() {
   })
   useEffect(() => { gl.shadowMap.needsUpdate = true }, [gl])
 
-  const { flats, water, blocks, aircraft, trees } = world.scenery
+  const { flats, water, blocks, aircraft, trees, tanks, boats, bridges } = world.scenery
   return <>
     <hemisphereLight ref={hemi} />
     <directionalLight ref={sun} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} />
     <mesh rotation-x={-Math.PI / 2} position-y={-.45} material={mats.ground} receiveShadow><planeGeometry args={[26000, 26000]} /></mesh>
     <mesh geometry={flats} receiveShadow><meshLambertMaterial vertexColors side={2} /></mesh>
     {water && <mesh geometry={water} material={mats.water} receiveShadow />}
-    <mesh geometry={blocks} material={mats.blocks} castShadow receiveShadow />
+    {blocks.map((g, i) => <mesh key={i} geometry={g} material={mats.blocks} castShadow receiveShadow />)}
+    {boats && <mesh geometry={boats} castShadow receiveShadow><meshLambertMaterial vertexColors side={2} /></mesh>}
+    {bridges && <Bridges {...bridges} />}
+    <CloseUp within={1100}><Placements items={tanks} make={tankGeometry} color="#7a573f" plain /></CloseUp>
     <Placements items={aircraft} make={aircraftGeometry} color="#ffffff" />
     <Placements items={trees} make={treeGeometry} color="#59733d" vary />
     <mesh geometry={world.roads.structure} castShadow receiveShadow><meshLambertMaterial vertexColors side={2} /></mesh>
@@ -63,11 +67,36 @@ export function Environment() {
   </>
 }
 
-function Placements({ items, make, color, vary = false }: { items: Placed[]; make: () => ReturnType<typeof treeGeometry>; color: string; vary?: boolean }) {
+/** Small detail that only costs anything while the camera is near it. */
+function CloseUp({ within, children }: PropsWithChildren<{ within: number }>) {
+  const ref = useRef<Group>(null)
+  useFrame(({ camera, controls }) => {
+    const target = (controls as { target?: Vector3 } | null)?.target
+    if (target) ref.current!.visible = camera.position.distanceTo(target) < within
+  })
+  return <group ref={ref} visible={false}>{children}</group>
+}
+
+function Bridges({ solid, detail, lights }: NonNullable<SceneryGeometry['bridges']>) {
+  const { light, env } = useStage()
+  const lamps = useRef<PointsMaterial>(null)
+  const map = useMemo(glow, [])
+  useEffect(() => () => map.dispose(), [map])
+  useFrame(() => { lamps.current!.opacity = light.night * (1 - env.xray.value) })
+  return <>
+    <mesh geometry={solid} castShadow receiveShadow><meshLambertMaterial vertexColors side={2} /></mesh>
+    <CloseUp within={2600}><mesh geometry={detail} receiveShadow><meshLambertMaterial vertexColors side={2} /></mesh></CloseUp>
+    <points frustumCulled={false}><bufferGeometry><bufferAttribute attach="attributes-position" args={[lights, 3]} /></bufferGeometry>
+      <pointsMaterial ref={lamps} map={map} color="#ffe3ad" size={9} transparent depthWrite={false} blending={AdditiveBlending} /></points>
+  </>
+}
+
+function Placements({ items, make, color, vary = false, plain = false }: { plain?: boolean; items: Placed[]; make: () => ReturnType<typeof treeGeometry>; color: string; vary?: boolean }) {
   const ref = useRef<InstancedMesh>(null)
   const geometry = useMemo(make, [make])
   useEffect(() => () => geometry.dispose(), [geometry])
   useLayoutEffect(() => {
+    if (!ref.current) return // an empty list mounts no mesh
     const o = new Object3D(), c = new Color()
     items.forEach(([x, y, z, yaw, s], i) => {
       o.position.set(x, y, z); o.rotation.y = yaw; o.scale.setScalar(s); o.updateMatrix()
@@ -78,7 +107,7 @@ function Placements({ items, make, color, vary = false }: { items: Placed[]; mak
   }, [items, vary])
   if (!items.length) return null
   return <instancedMesh ref={ref} args={[geometry, undefined, items.length]} castShadow receiveShadow frustumCulled={false}>
-    <meshLambertMaterial vertexColors color={color} side={2} /></instancedMesh>
+    <meshLambertMaterial vertexColors={!plain} color={color} side={2} /></instancedMesh>
 }
 
 function Lamps({ pools }: { pools: React.RefObject<MeshBasicMaterial | null> }) {

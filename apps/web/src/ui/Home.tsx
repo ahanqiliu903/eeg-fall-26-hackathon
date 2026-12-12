@@ -2,13 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { ArrowRight, RotateCw, TriangleAlert } from 'lucide-react'
 import type { SceneSummary } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
-import { startSession } from './control'
+import { startSession, useControl } from './control'
 import { toInstant } from './format'
-import { Overview, useOverviewScene } from './Overview'
-import { InterstateShield } from './Shield'
+import { MiniMap, Overview, useOverviewScene } from './Overview'
+import { DEFAULT_ROAD, pickRoad, roadChoices, scenarioOf, type RoadChoice } from './scenarios'
 
 export const DEFAULT_START = { date: '2026-12-14', time: '07:30', seed: '42' }
-const LATER = ['Exit 18W, George Washington Bridge', 'Exit 11, Garden State Parkway', 'I-80 at I-287, Parsippany']
 
 const QUALITY: Record<SceneSummary['quality'], string> = {
   observed: 'Modeled traffic, calibrated using published counts',
@@ -17,19 +16,33 @@ const QUALITY: Record<SceneSummary['quality'], string> = {
 }
 export const trafficQualifier = (quality: SceneSummary['quality'] | undefined) =>
   quality ? QUALITY[quality] : 'Modeled traffic'
+const observations = (quality: SceneSummary['quality']) => quality === 'synthetic'
+  ? 'None. No counts stand behind this traffic.'
+  : 'Published historical counts set the scale of demand. There is no live feed.'
+
+export function RoadCard({ choice: { scenario, summary }, selected, catalogReady }: { choice: RoadChoice; selected: boolean; catalogReady: boolean }) {
+  const scene = useOverviewScene(summary)
+  return <label className="road-card" data-selected={selected || undefined} data-disabled={!summary || undefined}>
+    <input type="radio" name="road" value={scenario.id} checked={selected} disabled={!summary}
+      onChange={() => useControl.setState({ roadId: scenario.id })} />
+    <span className="road-map">{scene && <MiniMap scene={scene} />}</span>
+    <span className="road-name"><b>{scenario.name}</b>
+      <small>{!summary && catalogReady ? 'Not in the engine yet' : scenario.region}</small></span>
+  </label>
+}
 
 export function Home() {
   const scenes = useSimulationStore(s => s.scenes)
   const status = useSimulationStore(s => s.status)
   const error = useSimulationStore(s => s.error)
   const loadScenes = useSimulationStore(s => s.loadScenes)
-  const [picked, setPicked] = useState<string | null>(null)
+  const roadId = useControl(s => s.roadId)
   const [form, setForm] = useState(DEFAULT_START)
   const [problem, setProblem] = useState<string | null>(null)
 
-  const place = scenes.find(s => s.id === picked) ?? scenes.find(s => s.id === 'turnpike14') ?? scenes[0]
-  const overview = useOverviewScene(place?.id)
-  const isExit14 = !place || place.id === 'turnpike14'
+  const place = pickRoad(scenes, roadId)
+  const overview = useOverviewScene(place)
+  const road = scenarioOf(place?.id ?? DEFAULT_ROAD, place?.name)
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -39,6 +52,7 @@ export function Home() {
     if (!/^\d+$/.test(form.seed) || seed > 2147483647) return setProblem('Seed must be a whole number up to 2147483647.')
     if (!place) return
     setProblem(null)
+    useControl.setState({ roadId: place.id })
     void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 60 })
   }
   const edit = (key: keyof typeof form) => (e: { target: { value: string } }) =>
@@ -48,17 +62,20 @@ export function Home() {
     {overview && <Overview scene={overview} />}
     <div className="home-column">
       <h1 className="wordmark">Interstate</h1>
-      <p className="pitch">Close a lane, flip a truck, then watch the backup grow.</p>
+      <p className="pitch">Close a lane, block a road, then watch the backup grow.</p>
 
       <form className="exit-sign" onSubmit={submit} noValidate>
-        {isExit14 && <div className="exit-tab" aria-hidden="true">EXIT <b>14</b></div>}
+        <fieldset className="roads">
+          <legend className="sr">Road</legend>
+          {roadChoices(scenes).map(choice => <RoadCard key={choice.scenario.id} choice={choice}
+            selected={choice.scenario.id === place?.id} catalogReady={scenes.length > 0} />)}
+        </fieldset>
+
+        {road.tab && <div className="exit-tab" aria-hidden="true">{road.tab[0]} <b>{road.tab[1]}</b></div>}
         <div className="sign">
-          {isExit14
-            ? <>
-              <div className="sign-routes"><InterstateShield route="95" size={54} /><InterstateShield route="78" size={54} /></div>
-              <h2><span className="sr">Exit 14, </span>NJ Turnpike<br />Newark Airport <span className="nowrap">(EWR)</span></h2>
-            </>
-            : <h2>{place.name}</h2>}
+          <div className="sign-routes">{road.marker(54)}</div>
+          <h2>{road.spoken && <span className="sr">{road.spoken}</span>}
+            {road.sign.map(text => <span key={text} className="sign-line">{text}</span>)}</h2>
 
           {place
             ? <button className="start" type="submit">Start simulation <ArrowRight aria-hidden="true" /></button>
@@ -66,34 +83,36 @@ export function Home() {
               ? <button className="start" type="button" onClick={() => void loadScenes()}><RotateCw aria-hidden="true" /> Retry connection</button>
               : <button className="start" type="button" disabled>{status === 'loading' ? 'Loading roads' : 'No roads available'}</button>}
 
-          {place && <p className="sign-note">{trafficQualifier(place.quality)}. Scene {place.version}.</p>}
+          {place && <p className="sign-note">{trafficQualifier(place.quality)}.</p>}
 
           <details>
             <summary>Date, time and seed</summary>
             <div className="fields">
               <label>Date<input type="date" value={form.date} onChange={edit('date')} /></label>
-              <label>New Jersey time<input type="time" value={form.time} onChange={edit('time')} /></label>
+              <label>Local time (ET)<input type="time" value={form.time} onChange={edit('time')} /></label>
               <label>Seed<input inputMode="numeric" value={form.seed} onChange={edit('seed')} /></label>
             </div>
             <p className="sign-note">Time of day sets demand. The same seed repeats the same vehicles.</p>
           </details>
+          {place && <details>
+            <summary>What is real here</summary>
+            <dl className="real">
+              <div><dt>Roads</dt><dd>{road.facts.roads}</dd></div>
+              <div><dt>Traffic counts</dt><dd>{observations(place.quality)}</dd></div>
+              <div><dt>Vehicles</dt><dd>{trafficQualifier(place.quality)}. Not a forecast.</dd></div>
+              <div><dt>Incidents</dt><dd>Fictional. They happen only when you place them.</dd></div>
+              <div><dt>Scenery</dt><dd>{road.facts.scenery}</dd></div>
+            </dl>
+            <p className="sign-note">Scene {place.version}</p>
+          </details>}
         </div>
       </form>
 
       {(problem || (status === 'offline' && error)) && <p className="home-alert" role="alert">
         <TriangleAlert aria-hidden="true" />
         {problem ?? (place ? 'The simulation did not start. The engine may be down; try again.'
-          : 'Cannot reach the simulation engine, so no roads are listed.')}
+          : 'Cannot reach the simulation engine, so no road can start.')}
       </p>}
-
-      {scenes.length > 1 && <div className="other-scenes" role="group" aria-label="Available roads">
-        {scenes.map(s => <button key={s.id} type="button" aria-pressed={s.id === place?.id} onClick={() => setPicked(s.id)}>{s.name}</button>)}
-      </div>}
-
-      <section className="later">
-        <h3>Coming later</h3>
-        <ul>{LATER.map(name => <li key={name}>{name}</li>)}</ul>
-      </section>
     </div>
   </main>
 }

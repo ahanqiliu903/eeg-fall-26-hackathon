@@ -3,7 +3,7 @@ import type { CommandInput, SessionRequest, SimulationSnapshot } from '@intersta
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { useTwinStore } from './compare/twin'
-import { EVENT_LABEL, activeEvents, timeAt } from './format'
+import { activeEvents, eventLabel, timeAt } from './format'
 
 // Presentation state and the only place the UI talks to the engine. No simulation facts live here.
 export type Speed = SimulationSnapshot['speedTarget']
@@ -14,6 +14,8 @@ interface CommandNote { state: 'pending' | 'done' | 'error'; text: string }
 interface ControlState {
   phase: 'home' | 'sim'
   request: SessionRequest | null
+  /** Road chosen on the home screen, kept after leaving a run. */
+  roadId: string | null
   compare: 'off' | 'confirm' | 'starting' | 'on'
   compareError: string | null
   metricsOpen: boolean
@@ -27,7 +29,7 @@ interface ControlState {
 }
 
 export const useControl = create<ControlState>(() => ({
-  phase: 'home', request: null, compare: 'off', compareError: null, metricsOpen: true,
+  phase: 'home', request: null, roadId: null, compare: 'off', compareError: null, metricsOpen: true,
   armed: null, closureSec: 1800, brakeSec: 5, pendingSpeed: null, resumeSpeed: 60, note: null,
 }))
 const set = useControl.setState
@@ -113,12 +115,12 @@ export function incident(type: Incident): void {
   if (get().armed === type) return set({ armed: null })
   if (type === 'HARD_BRAKE') {
     if (!selectedVehicleId) return set({ armed: type, note: null })
-    return void run(EVENT_LABEL[type], { type, payload: { vehicleId: selectedVehicleId, durationSec: get().brakeSec } })
+    return void run(eventLabel(type, sim().scene), { type, payload: { vehicleId: selectedVehicleId, durationSec: get().brakeSec } })
   }
   // On a busy road a click often lands on a car. Its current lane is what the user pointed at.
   const laneId = selectedLaneId ?? sim().snapshot?.vehicles.find(v => v.id === selectedVehicleId)?.laneId
   if (!laneId) return set({ armed: type, note: null })
-  void run(EVENT_LABEL[type], { type, payload: { laneId, durationSec: get().closureSec } })
+  void run(eventLabel(type, sim().scene), { type, payload: { laneId, durationSec: get().closureSec } })
 }
 
 export const clearEvent = (eventId: string, label: string) =>

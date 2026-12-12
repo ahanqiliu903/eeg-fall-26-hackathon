@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Construction, Eraser, OctagonAlert, Plane, TreePine, Truck, Zap, type LucideIcon } from 'lucide-react'
+import { Car, Construction, Eraser, OctagonAlert, Plane, TreePine, Truck, Zap, type LucideIcon } from 'lucide-react'
+import type { RoadScene } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
+import { isCarRollover, traitsOf } from '../render/traits'
 import { clearAll, dropMouseFocus, incident, useControl, type Incident } from './control'
-import { activeEvents, placeOf } from './format'
+import { activeEvents, eventLabel, placeOf } from './format'
 
 const ACTIONS: { type: Incident; label: string; icon: LucideIcon }[] = [
   { type: 'LANE_CLOSURE', label: 'Close lane', icon: Construction },
@@ -31,7 +33,17 @@ function Hint() {
   return <p className="dock-hint" role="status" data-state={armed ? 'armed' : note?.state}>{text}</p>
 }
 
+/** Incidents that make sense on this road: no aircraft without a runway, no truck where trucks are banned. */
+export function actionsFor(scene: RoadScene | null) {
+  return {
+    main: ACTIONS.map(a => scene && isCarRollover(a.type, scene) ? { ...a, label: eventLabel(a.type, scene), icon: Car } : a),
+    chaos: CHAOS.filter(c => c.type !== 'AIRCRAFT_OBSTRUCTION' || !scene || traitsOf(scene).airfield),
+  }
+}
+
 export function Dock() {
+  const scene = useSimulationStore(s => s.scene)
+  const actions = actionsFor(scene)
   const connected = useSimulationStore(s => s.status === 'connected')
   const snapshot = useSimulationStore(s => s.snapshot)
   const laneId = useSimulationStore(s => s.selectedLaneId)
@@ -58,19 +70,19 @@ export function Dock() {
   const closed = !!laneId && !!snapshot?.laneState.find(l => l.laneId === laneId)?.closed
   const braking = armed === 'HARD_BRAKE' || !!vehicleId
   const events = activeEvents(snapshot)
-  const chaosArmed = CHAOS.some(c => c.type === armed)
+  const chaosArmed = actions.chaos.some(c => c.type === armed)
 
   return <section className="dock" aria-label="Incidents">
     <Hint />
     <div className="sign dock-row">
-      {ACTIONS.map(({ type, label, icon: Icon }) => <button key={type} type="button" className="action" aria-pressed={armed === type}
+      {actions.main.map(({ type, label, icon: Icon }) => <button key={type} type="button" className="action" aria-pressed={armed === type}
         disabled={busy || (type === 'LANE_CLOSURE' && closed)} title={type === 'LANE_CLOSURE' && closed ? 'This lane is already closed' : undefined}
         onClick={() => incident(type)}><Icon aria-hidden="true" /><span>{label}</span></button>)}
       <div className="chaos" ref={menu}>
         <button type="button" className="action" aria-expanded={chaos} aria-pressed={chaosArmed} disabled={busy} onClick={() => setChaos(!chaos)}>
           <Zap aria-hidden="true" /><span>Chaos</span></button>
         {chaos && <div className="sign chaos-menu">
-          {CHAOS.map(({ type, label, hint, icon: Icon }) => <button key={type} type="button" disabled={busy}
+          {actions.chaos.map(({ type, label, hint, icon: Icon }) => <button key={type} type="button" disabled={busy}
             onClick={() => { setChaos(false); incident(type) }}><Icon aria-hidden="true" /><span><b>{label}</b><small>{hint}</small></span></button>)}
         </div>}
       </div>

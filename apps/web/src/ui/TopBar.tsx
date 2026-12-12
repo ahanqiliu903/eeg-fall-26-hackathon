@@ -4,7 +4,7 @@ import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { dropMouseFocus, exitSession, setSpeed, toggleCompare, useControl, type Speed } from './control'
 import { formatDate, formatTime, roadIndex } from './format'
-import { InterstateShield } from './Shield'
+import { scenarioOf } from './scenarios'
 
 const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
   { value: 1, label: '1×', meaning: 'Real time' },
@@ -54,15 +54,15 @@ export function TopBar() {
   const setXray = useSimulationStore(s => s.setXray)
   const sceneId = useSimulationStore(s => s.session?.sceneId)
   const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
+  const road = sceneId ? scenarioOf(sceneId, name) : null
   const { pendingSpeed, compare, metricsOpen } = useControl()
   const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? (confirmed ? confirmed + ' simulated seconds per real second' : 'Waiting for clock')
   const speedClass = (value: Speed) => pendingSpeed === value && confirmed !== value ? 'pending' : undefined
 
   return <header className="topbar">
     <div className="sign place">
-      {sceneId === 'turnpike14'
-        ? <><InterstateShield route="95" size={30} /><div className="place-name"><strong>Exit 14</strong><span>Newark Airport</span></div></>
-        : <div className="place-name"><strong>{name ?? 'Loading'}</strong></div>}
+      {road?.topMarker}
+      <div className="place-name"><strong>{road?.short.title ?? 'Loading'}</strong>{road?.short.detail && <span>{road.short.detail}</span>}</div>
       <RoadFinder />
     </div>
 

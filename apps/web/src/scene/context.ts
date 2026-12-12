@@ -17,6 +17,8 @@ export interface Stage {
     selectedVehicleId: string | null
     hoverLaneId: string | null
     xray: boolean
+    /** Screen boxes of the road names now shown: centre x, y, width, height. Landmark names keep clear. */
+    labels: number[][]
   }
   twin: boolean
 }

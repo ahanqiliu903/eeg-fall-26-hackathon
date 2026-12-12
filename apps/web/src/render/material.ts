@@ -19,6 +19,8 @@ function patched(env: Env, color: string, vertexColors: boolean, diffuse: string
       .replace('#include <color_fragment>', `#include <color_fragment>\n${diffuse}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${emissive}`)
   }
+  // Every patch shares one callback source, which is what three.js keys programs by.
+  m.customProgramCacheKey = () => diffuse + emissive
   return m
 }
 export const groundMaterial = (env: Env) => patched(env, '#6f8052', false, `
@@ -37,7 +39,8 @@ export const buildingMaterial = (env: Env) => patched(env, '#ffffff', true, `
 export const waterMaterial = (env: Env) => patched(env, '#ffffff', false, `
   float w = vnoise(vW.xz * .035 + vec2(uTime * .05, 0.)) * .6 + vnoise(vW.xz * .13 - vec2(0., uTime * .12)) * .4;
   diffuseColor.rgb = mix(vec3(.045,.13,.17), vec3(.10,.23,.27), w);
-  diffuseColor.rgb += (1. - uNight) * .22 * smoothstep(.72, .86, w);`)
+  float glint = vnoise(vW.xz * vec2(.09, .3) + uTime * .25);
+  diffuseColor.rgb += (1. - uNight) * (.05 * smoothstep(.6, .9, w) + .07 * smoothstep(.8, .95, glint));`)
 
 /** Lane strips: X-Ray colour, closure hatching, hover and selection outline. Data comes per lane from textures. */
 export function laneOverlayMaterial(env: Env, color: DataTexture, flags: DataTexture, width: number) {

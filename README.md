@@ -29,7 +29,7 @@ Interstate is a 3D traffic simulator that runs in your web browser. Pick a real 
 4. Wait about ten seconds. The road behind the crash turns red.
 5. Press **Clear all** and watch traffic recover.
 
-Drag to move around and scroll to zoom. The left and right arrow keys turn the view. The house button at the top left takes you back to choose another road.
+Drag to move around and scroll to zoom. The left and right arrow keys turn the view. To ride along, click a car and choose **Vehicle POV**. Press Escape to leave. The sliders button under the compass changes keys and mouse speed. The house button at the top left takes you back to choose another road.
 
 ## Is it real?
 

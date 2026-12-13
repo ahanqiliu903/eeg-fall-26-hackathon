@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { Vector3 } from 'three'
 import { CameraKeys, orbit } from './cameraKeys'
 
@@ -28,4 +28,20 @@ test('facing north swings round without changing distance', () => {
     expect(pos.length()).toBeCloseTo(Math.hypot(3, 300, 400))
   }
   expect(heading(pos, target)).toBeCloseTo(0)
+})
+
+test('facing north lands on north even while a turn is still slowing down', () => {
+  const on: Record<string, (e: unknown) => void> = {}
+  vi.stubGlobal('addEventListener', (type: string, run: (e: unknown) => void) => { on[type] = run })
+  vi.stubGlobal('Element', class {})
+  const keys = new CameraKeys(() => {}), target = new Vector3(), pos = new Vector3(0, 300, 400)
+  keys.listen()
+  const key = { code: 'ArrowRight', target: null, preventDefault() {} }
+  on.keydown(key)
+  for (let i = 0; i < 30; i++) keys.step(pos, target, 1 / 60, false)
+  on.keyup(key)
+  keys.faceNorth(pos, target)
+  for (let i = 0; i < 200; i++) keys.step(pos, target, 1 / 60, false)
+  expect(heading(pos, target)).toBeCloseTo(0, 2)
+  vi.unstubAllGlobals()
 })

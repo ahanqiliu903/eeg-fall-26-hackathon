@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { CommandInput, RoadScene, SessionRequest, SimulationSnapshot } from '@interstate/contracts'
 import { loadScene, useSimulationStore, type ReplaceOutcome } from '../simulation'
 import { useViewStore } from '../render/view'
+import { actionForCode, useControls } from '../render/controls'
 import { useTwinStore } from './compare/twin'
 import { activeEvents, eventLabel, timeAt } from './format'
 
@@ -95,6 +96,8 @@ export async function retestSession(request: SessionRequest, accept?: () => bool
 }
 
 export function exitSession(): void {
+  useViewStore.getState().exitPov()
+  useControls.getState().setPanelOpen(false)
   twin().stop()
   sim().disconnect()
   set({ ...CLEAN, phase: 'home', request: null, compare: 'off', compareError: null })
@@ -237,7 +240,9 @@ const TYPING = 'input, select, textarea, [contenteditable="true"]'
 export function onShortcut(e: KeyboardEvent): void {
   const target = e.target instanceof Element ? e.target : null
   if (e.metaKey || e.ctrlKey || e.altKey || get().phase !== 'sim') return
+  if (useControls.getState().panelOpen) return
   if (e.key === 'Escape') {
+    if (useViewStore.getState().povVehicleId) { e.preventDefault(); useViewStore.getState().exitPov(); return }
     if (get().armed) set({ armed: null })
     else if (get().compare === 'confirm') set({ compare: 'off' })
     else { sim().selectLane(null); twin().selectLane(null) }
@@ -246,12 +251,15 @@ export function onShortcut(e: KeyboardEvent): void {
   if (target?.closest(TYPING)) return
   // A focused button keeps its native Space behaviour for keyboard users.
   if (e.key === ' ' && target?.closest('button, summary, a')) return
-  const action = {
-    ' ': togglePause, '+': () => nudgeSpeed(1), '=': () => nudgeSpeed(1), '-': () => nudgeSpeed(-1),
-    x: () => sim().setXray(!sim().xray), c: toggleCompare, h: () => useViewStore.getState().go({ kind: 'home' }),
-    n: () => useViewStore.getState().go({ kind: 'north' }),
-  }[e.key.toLowerCase()]
-  if (!action || (e.repeat && e.key !== '+' && e.key !== '-')) return
+  const binding = actionForCode(e.code)
+  const actions: Partial<Record<NonNullable<typeof binding>, () => void>> = {
+    pause: togglePause, speedUp: () => nudgeSpeed(1), speedDown: () => nudgeSpeed(-1),
+    xray: () => sim().setXray(!sim().xray), compare: toggleCompare,
+    home: () => useViewStore.getState().go({ kind: 'home' }),
+    north: () => { if (!useViewStore.getState().povVehicleId) useViewStore.getState().go({ kind: 'north' }) },
+  }
+  const action = binding && actions[binding]
+  if (!action || (e.repeat && binding !== 'speedUp' && binding !== 'speedDown')) return
   e.preventDefault()
   action()
 }

@@ -4,6 +4,7 @@ import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DynamicDrawUs
 import { MODELS, modelFor, type ModelKey } from '../render/vehicles'
 import { beam, glow } from '../render/textures'
 import { useStage } from './context'
+import { useViewStore } from '../render/view'
 
 const CAP = 5000 // wire limit for vehicles in one snapshot
 const KEYS = Object.keys(MODELS) as ModelKey[]
@@ -27,7 +28,7 @@ function place(a: Float32Array, i: number, x: number, y: number, z: number, fx: 
 }
 
 export function Vehicles() {
-  const { motion, live, env } = useStage()
+  const { motion, live, env, twin } = useStage()
   const bodies = useRef<Partial<Record<ModelKey, InstancedMesh | null>>>({})
   const beams = useRef<InstancedMesh>(null), tails = useRef<InstancedMesh>(null), trails = useRef<InstancedMesh>(null), ring = useRef<Mesh>(null)
   const quad = useMemo(flatQuad, [])
@@ -42,6 +43,7 @@ export function Vehicles() {
   }, [])
 
   useFrame(({ camera }) => {
+    const hidden = twin ? null : useViewStore.getState().povVehicleId
     const now = performance.now()
     motion.advance(now)
     const b = beams.current!, t = tails.current!, s = trails.current!, n: Record<string, number> = { sedan: 0, van: 0, bus: 0, truck: 0 }
@@ -51,6 +53,7 @@ export function Vehicles() {
     let nb = 0, nt = 0, ns = 0, i = 0
     for (const v of motion.tracks.values()) {
       if (i++ >= CAP) break
+      if (v.id === hidden) continue
       const key = modelFor(v.kind, v.hash), mesh = bodies.current[key]
       if (!mesh) continue
       const k = n[key]!++, dx = v.pos.x - v.rear.x, dy = v.pos.y - v.rear.y, dz = v.pos.z - v.rear.z, l = Math.hypot(dx, dy, dz) || 1
@@ -81,7 +84,7 @@ export function Vehicles() {
     const mat = b.material as unknown as { opacity: number }; mat.opacity = night * .5
 
     const pick = live.selectedVehicleId ? motion.tracks.get(live.selectedVehicleId) : undefined
-    ring.current!.visible = !!pick && !pick.leaving
+    ring.current!.visible = !!pick && !pick.leaving && pick.id !== hidden
     if (pick) {
       // Kept at a readable size on screen while zoomed out.
       const r = Math.max(pick.lengthM * .75, camera.position.distanceTo(ring.current!.position) * .016)

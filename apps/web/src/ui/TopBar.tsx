@@ -7,6 +7,7 @@ import { formatDate, formatTime, roadIndex } from './format'
 import { useReports } from './results/reports'
 import { compareDesign, useRetest } from './results/retest'
 import { scenarioOf } from './scenarios'
+import { keyHint, useControls } from '../render/controls'
 import { TrafficDataButton } from './traffic/TrafficData'
 
 const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
@@ -58,6 +59,7 @@ export function TopBar() {
   const sceneId = useSimulationStore(s => s.session?.sceneId)
   const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
   const road = sceneId ? scenarioOf(sceneId, name) : null
+  useControls(s => s.bindings) // the tooltips name the current keys
   const { pendingSpeed, compare, metricsOpen, resultsOpen } = useControl()
   const tested = useRetest(s => !!s.tested && s.stage === 'idle')
   const measured = useReports(s => !!(s.main ?? s.previous))
@@ -79,9 +81,9 @@ export function TopBar() {
       </time><TrafficDataButton /></div>
       <div className="speed">
         <div className="segmented" role="group" aria-label="Simulation speed">
-          <button type="button" aria-label="Pause" title="Pause or resume (Space)" aria-pressed={confirmed === 0} disabled={!connected}
+          <button type="button" aria-label="Pause" title={`Pause or resume ${keyHint('pause')}`} aria-pressed={confirmed === 0} disabled={!connected}
             className={speedClass(0)} onClick={() => void setSpeed(0)}><Pause aria-hidden="true" /></button>
-          {SPEEDS.map(s => <button key={s.value} type="button" title={`${s.meaning} (+ and − change speed)`} aria-label={`${s.label}, ${s.meaning}`}
+          {SPEEDS.map(s => <button key={s.value} type="button" title={`${s.meaning}. Faster ${keyHint('speedUp')}, slower ${keyHint('speedDown')}`} aria-label={`${s.label}, ${s.meaning}`}
             aria-pressed={confirmed === s.value} disabled={!connected} className={speedClass(s.value)}
             onClick={() => void setSpeed(s.value)}>{s.label}</button>)}
         </div>
@@ -91,9 +93,9 @@ export function TopBar() {
     </div>
 
     <div className="sign tools" role="group" aria-label="View">
-      <button type="button" aria-pressed={xray} title="Color lanes by speed (X)" onClick={() => setXray(!xray)}><Layers aria-hidden="true" /><span>X-Ray</span></button>
+      <button type="button" aria-pressed={xray} title={`Color lanes by speed ${keyHint('xray')}`} onClick={() => setXray(!xray)}><Layers aria-hidden="true" /><span>X-Ray</span></button>
       <button type="button" aria-pressed={compare === 'on'} aria-expanded={compare === 'confirm'} disabled={!connected && compare !== 'on'}
-        title="Parallel Universes (C)" onClick={() => compare === 'off' && tested ? void compareDesign('original') : toggleCompare()}><Columns2 aria-hidden="true" /><span>Compare</span></button>
+        title={`Parallel Universes ${keyHint('compare')}`} onClick={() => compare === 'off' && tested ? void compareDesign('original') : toggleCompare()}><Columns2 aria-hidden="true" /><span>Compare</span></button>
       <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen, resultsOpen: false })}>
         <ChartNoAxesColumn aria-hidden="true" /><span>Metrics</span></button>
       {measured && <button type="button" aria-pressed={resultsOpen} title="Test results" onClick={() => useControl.setState({ resultsOpen: !resultsOpen, metricsOpen: false })}>

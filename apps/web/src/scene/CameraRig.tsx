@@ -5,6 +5,8 @@ import { MathUtils, MOUSE, TOUCH, Vector3, type PerspectiveCamera } from 'three'
 import type { MapControls as Controls } from 'three-stdlib'
 import { samplePath } from '../render/lanes'
 import { useViewStore } from '../render/view'
+import { useControls } from '../render/controls'
+import { vehiclePov } from '../render/pov'
 import { CameraKeys } from './cameraKeys'
 import { reducedMotion, useStage } from './context'
 
@@ -14,6 +16,7 @@ const shared = { pos: new Vector3(), target: new Vector3(), owner: null as objec
 const MOUSE_BUTTONS = { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }
 const TOUCH_ACTIONS = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }
 
+const CLOSEST = 22 // meters from the point looked at
 const HOME = { dist: 900, tilt: 57, yaw: 24 } // degrees; tilt 0 looks straight down
 const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: number) => {
   const t = tiltDeg * MathUtils.DEG2RAD, y = yawDeg * MathUtils.DEG2RAD
@@ -27,6 +30,16 @@ export function CameraRig({ map }: { map: string }) {
   const me = useRef({}).current
   const tween = useRef<{ p0: Vector3; t0: Vector3; p1: Vector3; t1: Vector3; at: number; ms: number } | null>(null)
   const heading = useRef(999)
+  const povId = useViewStore(s => s.povVehicleId)
+  const panSensitivity = useControls(s => s.panSensitivity)
+  const orbitSensitivity = useControls(s => s.orbitSensitivity)
+  const zoomSensitivity = useControls(s => s.zoomSensitivity)
+  const invertScroll = useControls(s => s.invertScroll)
+  const panelOpen = useControls(s => s.panelOpen)
+  const originalFov = useRef(camera.fov)
+  const wasPov = useRef(false)
+  const povEye = useRef(new Vector3()).current
+  const povTarget = useRef(new Vector3()).current
   const [keys] = useState(() => new CameraKeys(pans => {
     shared.owner = me
     tween.current = null
@@ -43,6 +56,7 @@ export function CameraRig({ map }: { map: string }) {
   }
   useEffect(() => {
     const arriving = shared.map !== map, home = !shared.set || (!twin && (arriving || useViewStore.getState().opening))
+    if (!twin && arriving && useViewStore.getState().povVehicleId) useViewStore.getState().exitPov()
     if (home) {
       const { target, pos } = homePose()
       shared.pos.copy(pos); shared.target.copy(target); shared.set = true; shared.owner = me
@@ -83,15 +97,17 @@ export function CameraRig({ map }: { map: string }) {
     return useViewStore.subscribe((now, before) => {
       const c = controls.current
       if (!c || !now.move || now.move === before.move) return
-      const m = now.move, off = camera.position.clone().sub(c.target), dist = off.length()
+      // Leaving a driver's seat, distance and angle come from the overview before it, not from the road.
+      const from = wasPov.current ? shared : { pos: camera.position, target: c.target }
+      const m = now.move, off = from.pos.clone().sub(from.target), dist = off.length()
       const near = (at: Vector3, d: number) => fly(off.clone().setLength(d).add(at), at)
       if (m.kind === 'north') keys.faceNorth(camera.position, c.target)
       else if (m.kind === 'home') { const h = homePose(); fly(h.pos, h.target) }
       else if (m.kind === 'top') {
         const level = Math.acos(MathUtils.clamp(off.y / dist, -1, 1)) < .08
         const yaw = Math.atan2(off.x, off.z) * MathUtils.RAD2DEG
-        fly(spherical(c.target, dist, level ? HOME.tilt : .5, level ? HOME.yaw : yaw * 0), c.target.clone())
-      } else if (m.kind === 'zoom') near(c.target.clone(), MathUtils.clamp(dist * m.factor, c.minDistance, c.maxDistance))
+        fly(spherical(from.target, dist, level ? HOME.tilt : .5, level ? HOME.yaw : yaw * 0), from.target.clone())
+      } else if (m.kind === 'zoom') near(from.target.clone(), MathUtils.clamp(dist * m.factor, CLOSEST, c.maxDistance))
       else if (m.kind === 'lane') {
         const p = world.index.byId.get(m.laneId)
         if (p) { const s = samplePath(p, p.length / 2); near(new Vector3(s.x, s.y, s.z), Math.min(dist, 260)) }
@@ -112,6 +128,48 @@ export function CameraRig({ map }: { map: string }) {
       const probe = window as unknown as { __interstate?: Record<string, unknown> }
       Object.assign(probe.__interstate ??= {}, { cameraTarget: c.target })
     }
+    const view = useViewStore.getState()
+    if (!twin && view.povVehicleId) {
+      motion.advance(performance.now())
+      const vehicle = motion.tracks.get(view.povVehicleId)
+      if (!vehicle || vehicle.leaving || live.selectedVehicleId !== view.povVehicleId) view.exitPov()
+      else {
+        if (!wasPov.current) originalFov.current = camera.fov
+        wasPov.current = true
+        shared.owner = me
+        tween.current = null
+        keys.clear()
+        vehiclePov(vehicle, povEye, povTarget)
+        // MapControls also updates in Drei's frame loop while disabled. Its
+        // ordinary overhead-angle constraints must be relaxed for a road view.
+        c.minDistance = 0
+        c.maxPolarAngle = Math.PI
+        c.enableDamping = false
+        camera.position.copy(povEye)
+        c.target.copy(povTarget)
+        c.update()
+        camera.position.copy(povEye)
+        camera.lookAt(povTarget)
+        camera.near = .08
+        camera.far = 12000
+        camera.fov = 74
+        camera.updateProjectionMatrix()
+        const deg = (Math.atan2(povTarget.x-povEye.x, povEye.z-povTarget.z)*MathUtils.RAD2DEG+360)%360
+        if (Math.abs(deg-heading.current)>.5) {
+          heading.current=deg; useViewStore.setState({headingDeg:Math.round(deg)})
+        }
+        // Keep shared's overview pose intact so the comparison stays readable.
+        return
+      }
+    }
+    if (wasPov.current) {
+      wasPov.current = false
+      camera.fov = originalFov.current
+      c.minDistance = CLOSEST
+      c.maxPolarAngle = 76 * MathUtils.DEG2RAD
+      c.enableDamping = !reducedMotion()
+      camera.updateProjectionMatrix()
+    }
     const t = tween.current
     if (t) {
       const u = t.ms ? MathUtils.clamp((performance.now() - t.at) / t.ms, 0, 1) : 1, k = 1 - (1 - u) ** 4
@@ -121,7 +179,6 @@ export function CameraRig({ map }: { map: string }) {
       camera.position.copy(shared.pos); c.target.copy(shared.target)
     }
     if (!twin) keys.step(camera.position, c.target, Math.min(dt, .1), reducedMotion())
-    const view = useViewStore.getState()
     if (!twin && view.tracking && live.selectedVehicleId) {
       const car = motion.tracks.get(live.selectedVehicleId)
       if (car && !car.leaving) {
@@ -153,10 +210,11 @@ export function CameraRig({ map }: { map: string }) {
 
   // Keep listener callbacks stable. Snapshot updates must not dispose controls
   // while the user is dragging or scrolling.
-  return <MapControls ref={controls} makeDefault enablePan enableZoom enableRotate
+  return <MapControls ref={controls} makeDefault enabled={!povId && !panelOpen} enablePan enableZoom enableRotate
+    panSpeed={panSensitivity} rotateSpeed={orbitSensitivity}
     mouseButtons={MOUSE_BUTTONS} touches={TOUCH_ACTIONS} screenSpacePanning={false}
-    enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9}
-    minDistance={22} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD}
+    enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9 * zoomSensitivity * (invertScroll ? -1 : 1)}
+    minDistance={CLOSEST} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD}
     onStart={startManualMove} />
 }
 const pan = { armed: false }

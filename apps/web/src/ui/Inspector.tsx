@@ -1,4 +1,4 @@
-import { Bus, CarFront, ChevronLeft, ChevronRight, LocateFixed, Truck, X, type LucideIcon } from 'lucide-react'
+import { Bus, CarFront, ChevronLeft, ChevronRight, LocateFixed, Truck, Video, X, type LucideIcon } from 'lucide-react'
 import type { VehicleClass } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
 import { middleOf } from '../render/lanes'
@@ -28,7 +28,7 @@ export function Inspector() {
   const { scene, snapshot, laneId, selectLane } = other
     ? { scene: twin.referenceScene, snapshot: twin.frames.at(-1) ?? null, laneId: twin.selectedLaneId, selectLane: selectReferenceLane }
     : { scene: main.scene, snapshot: main.snapshot, laneId: main.selectedLaneId, selectLane: main.selectLane }
-  const { go, tracking, setTracking } = useViewStore()
+  const { go, tracking, setTracking, povVehicleId, enterPov, exitPov } = useViewStore()
   if (!scene || (!laneId && !vehicleId)) return null
   const close = <button type="button" className="icon" aria-label="Clear selection" title="Clear selection (Esc)" onClick={() => { main.selectLane(null); twin.selectLane(null) }}><X aria-hidden="true" /></button>
 
@@ -49,7 +49,11 @@ export function Inspector() {
             if (tracking) return setTracking(false)
             go({ kind: 'vehicle', vehicleId })
             setTracking(true)
-          }}><LocateFixed aria-hidden="true" />{tracking ? 'Following' : 'Follow'}</button>
+          }} disabled={!!povVehicleId}><LocateFixed aria-hidden="true" />{tracking ? 'Following' : 'Follow'}</button>
+          <button type="button" aria-pressed={povVehicleId === vehicleId} onClick={() => {
+            if (povVehicleId === vehicleId) exitPov()
+            else enterPov(vehicleId)
+          }}><Video aria-hidden="true" />{povVehicleId === vehicleId ? 'Exit POV' : 'Vehicle POV'}</button>
         </div>
       </> : <p className="panel-sub">This vehicle has left the network.</p>}
     </section>

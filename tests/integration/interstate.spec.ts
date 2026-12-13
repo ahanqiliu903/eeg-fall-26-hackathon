@@ -95,6 +95,9 @@ test('real traffic, camera controls, incidents and synchronized comparison', asy
     expect(box).not.toBeNull()
     const pointer = { x: box!.x + box!.width * .58, y: box!.y + box!.height * .66 }
     await page.mouse.move(pointer.x, pointer.y)
+    // The button zoom is still gliding. Let it finish, or it moves the starting point.
+    let settled = NaN
+    await expect.poll(async () => { const now = distance(await probe(page)), same = Math.abs(now - settled) < .01; settled = now; return same }, { intervals: [400] }).toBe(true)
     const beforeWheel = distance(await probe(page))
     await page.mouse.wheel(0, -400)
     await expect.poll(async () => distance(await probe(page))).toBeLessThan(beforeWheel * .98)

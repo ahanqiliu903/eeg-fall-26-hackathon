@@ -204,11 +204,13 @@ The camera supports left-drag panning, right-drag orbit and scroll-wheel zoom.
 On the keyboard, left and right arrows turn the view, up and down tilt it, WASD moves,
 N (or the compass) faces north and H returns home.
 The + button moves closer and − moves farther. Comparisons share a camera.
+Controls settings rebinds the keys and sets pan, orbit and zoom speed. They are stored in the browser
+under `interstate-controls-v1`. Vehicle POV shows the road from a selected vehicle. Escape leaves it.
 The 1×–120× slider changes the authoritative server speed for both universes.
 
 `npm run test:e2e` starts isolated API and web processes on ports 8001 and 5174.
 `E2E_GPU=1 npm run test:e2e` draws with the Mac's own graphics, which is much faster. CI has no graphics
-card and skips `design.spec.ts`, so run that one locally.
+card and skips `design.spec.ts` and `controls-pov.spec.ts`, so run those locally.
 Local checks use Google Chrome. CI installs Chromium. It exercises home, actual
 vehicle flow, the speed slider, lane closure, rollover, X-Ray, clear, comparison,
 zoom, drag and reconnect behavior. Playwright failure artifacts may contain

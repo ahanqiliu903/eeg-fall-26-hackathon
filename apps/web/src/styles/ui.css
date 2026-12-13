@@ -275,8 +275,15 @@
 
 .map-tools { position: absolute; right: var(--gap); bottom: var(--gap); display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
 .camera { display: grid; justify-items: center; gap: 0; padding: 6px; }
-.sign button.compass { display: grid; justify-items: center; align-content: center; gap: 0; font-size: 11px; line-height: 1.1; }
-.compass svg { width: 18px; height: 18px; fill: currentColor; }
+.sign button.compass { position: relative; width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .45); }
+.sign button.compass svg { position: absolute; inset: 0; width: 16px; height: 16px; margin: auto; fill: currentColor; }
+.dial { position: absolute; inset: 0; }
+.dial b { position: absolute; inset: 3px; font-size: 11.5px; font-weight: 750; line-height: 14px; text-align: center; pointer-events: none; }
+.dial b:nth-child(2) { transform: rotate(90deg); }
+.dial b:nth-child(3) { transform: rotate(180deg); }
+.dial b:nth-child(4) { transform: rotate(270deg); }
+.dial i { display: inline-block; width: 14px; height: 14px; font-style: normal; }
+.dial b:first-child { color: var(--yellow); }
 .legend { width: 244px; padding: 11px 14px 10px; }
 .legend h2 { font-size: 15px; font-weight: 750; }
 .ramp { height: 10px; margin-top: 5px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(255 255 255 / .7); }

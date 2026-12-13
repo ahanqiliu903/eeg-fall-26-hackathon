@@ -23,6 +23,9 @@ interface ViewState {
   move: (CameraMove & { nonce: number }) | null
   /** Keep the camera on the selected vehicle. Any manual pan switches it off. */
   tracking: boolean
+  povVehicleId: string | null
+  enterPov(vehicleId: string): void
+  exitPov(): void
   /** Compass heading the camera looks toward, degrees clockwise from north. */
   headingDeg: number
   /** The next map opens on its home view. Otherwise the camera stays where it was. */
@@ -36,8 +39,11 @@ export const useViewStore = create<ViewState>(set => ({
   marks: [], twinMarks: [],
   move: null,
   tracking: false,
+  povVehicleId: null,
+  enterPov: povVehicleId => set({povVehicleId,tracking:false,move:null}),
+  exitPov: () => set({povVehicleId:null,tracking:false,move:{kind:'home',nonce:++nonce}}),
   headingDeg: 0,
   opening: true,
-  go: move => set({ move: { ...move, nonce: ++nonce }, ...(move.kind === 'north' ? {} : { tracking: false }) }),
+  go: move => set({ povVehicleId:null, move: { ...move, nonce: ++nonce }, ...(move.kind === 'north' ? {} : { tracking: false }) }),
   setTracking: tracking => set({ tracking }),
 }))

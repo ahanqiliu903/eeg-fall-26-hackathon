@@ -3,6 +3,8 @@ import { useThree } from '@react-three/fiber'
 import { Raycaster, Vector2, Vector3, Mesh } from 'three'
 import { releaseOnPan } from './CameraRig'
 import { useStage } from './context'
+import { useViewStore } from '../render/view'
+import { useControls } from '../render/controls'
 import { useBuildStore } from '../build'
 import { BuildPreview } from './build/BuildPreview'
 import { pickBuildRoad } from './build/picking'
@@ -41,12 +43,15 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       }
       return best
     }
+    const blocked = () => !!useViewStore.getState().povVehicleId || useControls.getState().panelOpen
     const onDown = (e: PointerEvent) => {
+      if (blocked()) return
       if (down) { down.moved = true; return } // A two-finger gesture is never a pick.
       cancelAnimationFrame(queued); queued = 0
       down = { x: e.clientX, y: e.clientY, moved: false, button: e.button, pointerId: e.pointerId }
     }
     const onMove = (e: PointerEvent) => {
+      if (blocked()) { live.hoverLaneId = null; return }
       if (down) {
         if (e.pointerId !== down.pointerId) return
         if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) {
@@ -73,6 +78,7 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
       })
     }
     const onUp = (e: PointerEvent) => {
+      if (blocked()) { down = null; return }
       if (down && e.pointerId !== down.pointerId) return
       const click = down && !down.moved && down.button === 0 && e.type !== 'pointercancel'
       down = null; el.style.cursor = 'grab'

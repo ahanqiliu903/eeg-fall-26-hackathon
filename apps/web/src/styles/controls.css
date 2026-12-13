@@ -1,0 +1,28 @@
+.controls-backdrop { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 18px; background: #001d174d; pointer-events: auto; }
+.controls-panel.sign { width: min(490px, 100%); max-height: calc(100dvh - 36px); overflow-y: auto; padding: 17px 20px; background: #fff; color: var(--ink); }
+.controls-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.controls-heading h2 { font-size: 20px; }
+.controls-panel.sign button { color: var(--green); }
+.controls-panel.sign button:hover:not(:disabled) { background: #e3eee8; }
+.controls-panel.sign button.primary { background: var(--green); color: white; }
+.controls-help { color: #52645b; font-size: 12px; line-height: 1.4; margin: 7px 0 !important; }
+.controls-panel fieldset { min-width: 0; margin: 13px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid #d5e2da; }
+.controls-panel legend { padding: 0 8px 0 0; color: #075e45; font-size: 14px; font-weight: 750; }
+.controls-sensitivity { display: grid; grid-template-columns: 135px minmax(50px, 1fr) 34px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+.controls-sensitivity input { min-width: 0; width: 100%; cursor: pointer; }
+.controls-sensitivity output { font-size: 12px; text-align: right; }
+.controls-scroll { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 10px 0; }
+.controls-scroll input { width: 16px; height: 16px; margin: 0; }
+.controls-bindings { display: grid; gap: 4px; }
+.controls-binding { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; min-height: 31px; }
+.controls-binding button { min-width: 118px; min-height: 30px !important; border: 1px solid #c3d7ca !important; }
+.controls-binding kbd { font: 600 12px Overpass, system-ui, sans-serif; }
+.controls-panel.sign button[aria-pressed=true] { background: #e4f1e9; color: #00573f; box-shadow: inset 0 0 0 1px var(--green); }
+.controls-feedback { min-height: 30px; font-size: 12px; color: #285b42; margin-top: 10px; }
+.controls-feedback [role=alert] { color: #a01e22; }
+.controls-footer { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #d5e2da; padding-top: 12px; }
+@media(max-width: 540px) {
+  .controls-backdrop { padding: 10px; }
+  .controls-panel.sign { padding: 13px 14px; max-height: calc(100dvh - 20px); }
+  .controls-sensitivity { grid-template-columns: 116px minmax(30px, 1fr) 32px; gap: 6px; font-size: 12px; }
+}

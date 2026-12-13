@@ -34,9 +34,16 @@
 .lane-links b { margin-inline-end: 4px; }
 .lane-links .link-layout { border-inline-start: 3px solid #ffc66b; padding-inline-start: 7px; }
 .lane-links summary { cursor: pointer; }
+.lane-traffic-heading, .lane-destinations li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lane-traffic-heading { flex-wrap: wrap; }
+.lane-traffic-heading span, .lane-traffic-note { color: var(--on-green-soft); font-size: 12px; }
+.lane-destinations { list-style: none; padding: 5px 0 0; margin: 0; }
+.lane-traffic-extra { display: grid; gap: 3px; font-size: 12px; }
 .link-totals { display: flex; justify-content: space-between; }
 .lane-links .link-list { display: grid; gap: 5px; list-style: none; padding: 0; margin: 0; }
 .link-list button { display: grid; gap: 3px; inline-size: 100%; text-align: start; font-size: 12px; padding: 7px; border: 1px solid var(--on-green-soft); }
+.link-list button.link-turn { grid-template-columns: 1fr auto; align-items: center; border-inline-start: 3px solid #31dcff; }
+.link-count { padding: 2px 6px; border-radius: 4px; background: var(--green-deep); font-variant-numeric: tabular-nums; }
 .link-list button[aria-pressed='true'] { outline: 2px solid #ffc66b; outline-offset: -2px; }
 .link-state { font-size: 12px; font-weight: 750; }
 .link-state[data-state='draft'] { color: #ffc66b; }

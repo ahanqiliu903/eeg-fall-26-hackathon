@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUp, CircleCheck, CircleX, Equal, Scale, X } from 'lucide-react'
 import type { MovementTotals, RunReport } from '@interstate/contracts'
 import { NO_VALUE, count } from '../format'
-import { arrivals, biggestChanges, comparable, fateOf, goalOf, mainProblem, verdictOf, type Places, type Verdict } from './text'
+import { objectiveProblem } from './objectives'
+import { arrivals, biggestChanges, comparable, fateOf, goalOf, verdictOf, type Places, type Verdict } from './text'
 
 const MEASURES: [label: string, key: keyof MovementTotals][] = [
   ['Planned trips', 'requested'], ['Due to leave so far', 'due'], ['Got onto the road', 'admitted'], ['Arrived', 'completed'],
@@ -27,7 +28,8 @@ export function Results({ report, other, otherName, outdated, time, places, onCl
   // Halfway through, a few early arrivals prove nothing. The verdict waits for the end.
   const verdict = final && before ? VERDICT[verdictOf(report, before, places)] : null
   const goal = goalOf(report, places), Icon = goal ? goal.met ? CircleCheck : CircleX : verdict?.icon
-  const jam = before && mainProblem(before.alerts), now = mainProblem(report.alerts.filter(a => a.state === 'active'))
+  const jam = before && objectiveProblem(before.alerts, report.test.id)
+  const now = objectiveProblem(report.alerts.filter(a => a.state === 'active'), report.test.id)
   const onTheWay = t.traveling + t.removed
   return <section className="sign results" aria-label="Results">
     <div className="panel-head">{Icon && <Icon aria-hidden="true" className="verdict" />}<h2>{goal ? goal.met ? 'Goal met' : 'Goal missed' : verdict ? verdict.title : final ? 'Test finished' : 'Results so far'}</h2>

@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, RotateCw, TriangleAlert } from 'lucide-react'
 import type { SceneSummary, SessionRequest, TestDefinition } from '@interstate/contracts'
+import { useBuildStore } from '../build'
 import { useViewStore } from '../render/view'
 import { useSimulationStore } from '../simulation'
 import { startSession, useControl } from './control'
 import { formatDate, formatTime, toInstant } from './format'
 import { clockOf, eveningOf } from './fifth/streets'
+import { FIRST_OBJECTIVE, OBJECTIVES } from './results/objectives'
 import { loadTests, useReports } from './results/reports'
 import { canBuild } from './results/retest'
 import { MiniMap, Overview, useOverviewScene } from './Overview'
@@ -41,6 +43,7 @@ export function RoadCard({ choice: { scenario, summary }, selected, catalogReady
 
 const DAY = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long' })
 const span = (t: TestDefinition) => `${formatTime(t.startTimeISO)} to ${formatTime(new Date(Date.parse(t.startTimeISO) + t.cutoffSec * 1000).toISOString())}`
+const objectiveTitle = (id: string) => OBJECTIVES[id]?.title ?? id.replace(/[-_]/g, ' ')
 
 export function Home() {
   const scenes = useSimulationStore(s => s.scenes)
@@ -51,6 +54,7 @@ export function Home() {
   const [form, setForm] = useState(DEFAULT_START)
   const [problem, setProblem] = useState<string | null>(null)
   const [recordedOpen, setRecordedOpen] = useState(false)
+  const [objectiveId, setObjectiveId] = useState(FIRST_OBJECTIVE)
 
   useEffect(() => useViewStore.setState({ opening: true }), [])
   useEffect(() => { if (scenes.length) void loadTests() }, [scenes])
@@ -58,7 +62,9 @@ export function Home() {
   const recorded = !!roadId && !!scenarioOf(roadId).recording && !scenes.some(s => s.id === roadId)
   const place = recorded ? undefined : pickRoad(scenes, roadId)
   const overview = useOverviewScene(place)
-  const test = useReports(s => s.tests.find(t => t.sceneId === place?.id))
+  const catalog = useReports(s => s.tests)
+  const objectives = catalog.filter(t => t.sceneId === place?.id)
+  const test = objectives.find(t => t.id === objectiveId) ?? objectives[0]
   const evening = eveningOf(place)
   const road = scenarioOf((recorded ? roadId : place?.id) ?? DEFAULT_ROAD, place?.name)
 
@@ -76,9 +82,14 @@ export function Home() {
     useControl.setState({ roadId: place.id })
     void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 1, ...streets })
   }
-  function take(t: TestDefinition) {
+  async function take(t: TestDefinition) {
+    setProblem(null)
     useControl.setState({ roadId: t.sceneId })
-    void startSession({ sceneId: t.sceneId, seed: t.seed, startTimeISO: t.startTimeISO, speedTarget: 60, testId: t.id })
+    const request = { sceneId: t.sceneId, seed: t.seed, startTimeISO: t.startTimeISO, speedTarget: 60, testId: t.id }
+    await startSession(request)
+    if (useControl.getState().request === request && useSimulationStore.getState().session) {
+      useBuildStore.setState(useBuildStore.getInitialState())
+    }
   }
   const edit = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm({ ...form, [key]: e.target.value })
@@ -107,10 +118,17 @@ export function Home() {
           <h2>{road.spoken && <span className="sr">{road.spoken}</span>}
             {road.sign.map(text => <span key={text} className="sign-line">{text}</span>)}</h2>
 
+          {test && objectives.length > 1 && <div className="objective-choice">
+            <label htmlFor="objective">Objective</label>
+            <select id="objective" value={test.id} onChange={e => setObjectiveId(e.currentTarget.value)}>
+              {objectives.map(t => <option key={t.id} value={t.id}>{objectiveTitle(t.id)}</option>)}
+            </select>
+          </div>}
+
           {recorded
             ? <button className="start" type="button" onClick={() => setRecordedOpen(true)}>Open the recording <ArrowRight aria-hidden="true" /></button>
             : place && test
-            ? <button className="start" type="button" onClick={() => take(test)}>Start building <ArrowRight aria-hidden="true" /></button>
+            ? <button className="start" type="button" onClick={() => void take(test)}>Start building <ArrowRight aria-hidden="true" /></button>
             : place ? <button className="start" type="submit">{evening ? 'See before and after' : 'Start simulation'} <ArrowRight aria-hidden="true" /></button>
             : status === 'offline'
               ? <button className="start" type="button" onClick={() => void loadScenes()}><RotateCw aria-hidden="true" /> Retry connection</button>
@@ -118,7 +136,7 @@ export function Home() {
           {evening && <button className="free-play" type="button" onClick={() => begin({ layout: 'existing' })}>Look at one street</button>}
           {recorded && <p className="sign-note">{status === 'loading' ? 'Looking for the simulation engine.' : 'The live street is not available right now.'} This is a recording of five simulated minutes, with the street today and the city’s proposal.</p>}
           {place && <p className="sign-note">{evening ? `${DAY.format(new Date(evening.startTimeISO))}, ${formatDate(evening.startTimeISO).replace(/^\w+, /, '')}, from ${formatTime(clockOf(evening, evening.openSec))}. Today’s street on the left and the city’s proposal on the right, with the same travelers.`
-            : test ? `${DAY.format(new Date(test.startTimeISO))}, ${span(test)}. Find the jam, draw a road, test it with the same drivers.`
+            : test ? `${DAY.format(new Date(test.startTimeISO))}, ${span(test)}. ${OBJECTIVES[test.id]?.brief ?? 'Find the jam, edit the roads, and test with the same drivers.'}`
             : canBuild(place.id) ? 'Watch the traffic, then build a road to relieve it.' : 'Watch the traffic and try events here. To build roads, choose the NJ Turnpike.'}</p>}
 
           {!recorded && <details>

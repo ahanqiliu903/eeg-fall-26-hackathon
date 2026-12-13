@@ -120,7 +120,7 @@ function BuildPanel() {
   }, [confirming])
 
   const hint = tool === 'ramp' ? start ? 'Point to a receiving lane to preview. Click to connect.' : 'Click the lane where the ramp should start.'
-    : tool === 'connection' ? start ? 'Click the start of the outgoing lane.' : 'Click the end of the incoming lane.'
+    : tool === 'connection' ? start ? `Click an outgoing marker to ${connectionAction} a link.` : 'Click an incoming lane to see where it leads.'
     : 'Click a road to edit its settings or remove it.'
 
   return <section className="sign build-panel" aria-label="Build roads">
@@ -148,7 +148,7 @@ function BuildPanel() {
     {tool === 'connection' ? <>
       <p className="build-hint">{hint}</p>
       {notice && <p className="build-hint" role="status">{notice}</p>}
-      {start && <button type="button" onClick={() => controls().activate(tool)}>Cancel placement</button>}
+      {start && <button type="button" onClick={() => controls().activate(tool)}>Clear incoming lane</button>}
       <LaneLinksPanel />
     </> : <>
       <p className="build-hint" role="status">{notice ?? hint}</p>

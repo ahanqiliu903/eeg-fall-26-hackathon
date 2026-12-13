@@ -1,4 +1,4 @@
-import type { CompiledBundleReference, DesignEdit, DesignRevision, RoadScene } from '@interstate/contracts'
+import type { CompiledBundleReference, DesignEdit, DesignRevision, Point, RoadScene } from '@interstate/contracts'
 import { logicalLaneIndex, pickBaseRoad, type RoadPick } from './geometry'
 
 export type LaneLink = Extract<DesignEdit, { type: 'setConnection' }>
@@ -6,7 +6,7 @@ interface LinkRow { key: string; link: LaneLink; status: 'draft' | 'active' | 'u
 type LaneRef = LaneLink['from']
 const laneKey = ({ roadId, laneIndex }: LaneRef) => `${roadId}:${laneIndex}`
 const linkKey = ({ from, to }: Pick<LaneLink, 'from' | 'to'>) => `${laneKey(from)}>${laneKey(to)}`
-export const existingLinkKey = (from: RoadPick, to: RoadPick) => `existing:${linkKey({ from, to })}`
+export const existingLinkKey = (from: RoadPick, to: RoadPick) => `existing:${from.laneId}>${to.laneId}`
 const roadPair = (from: string, to: string) => `${from}>${to}`
 
 function roadEdits(revision: DesignRevision | null) {
@@ -32,6 +32,9 @@ function linkLayout(scene: RoadScene | null, bundle: CompiledBundleReference | n
   const lanes = new Map(scene?.lanes.map(lane => [lane.id, lane]))
   const mapped = new Map(Object.entries(bundle?.roadLaneMap ?? {}).flatMap(([roadId, ids]) => ids.map(id => [id, roadId] as const)))
   const starts: RoadPick[] = [], ends: RoadPick[] = []
+  const startsById = new Map<string, RoadPick>(), endsById = new Map<string, RoadPick>()
+  const outgoing = new Map<string, RoadPick[]>()
+  const paths = new Map<string, Point[]>()
   const links = new Map<string, LaneLink>(), pairs = new Set<string>()
   const external = new Map<string, LaneRef>()
   const startNodes = new Map<string, Set<string>>(), endNodes = new Map<string, Set<string>>()
@@ -52,30 +55,49 @@ function linkLayout(scene: RoadScene | null, bundle: CompiledBundleReference | n
       external.set(laneId, { roadId, laneIndex: logicalLaneIndex(laneId) })
       const start = pickBaseRoad(scene, laneId, lane.centerline[0])
       const end = pickBaseRoad(scene, laneId, lane.centerline.at(-1)!)
-      if (start) starts.push({ ...start, roadId, point: lane.centerline[0], target: { kind: 'endpoint', endpoint: 'start' } })
-      if (end) ends.push({ ...end, roadId, point: lane.centerline.at(-1)!, target: { kind: 'endpoint', endpoint: 'end' } })
+      if (start) {
+        const pick: RoadPick = { ...start, roadId, point: lane.centerline[0], target: { kind: 'endpoint', endpoint: 'start' } }
+        starts.push(pick)
+        startsById.set(laneId, pick)
+      }
+      if (end) {
+        const pick: RoadPick = { ...end, roadId, point: lane.centerline.at(-1)!, target: { kind: 'endpoint', endpoint: 'end' } }
+        ends.push(pick)
+        endsById.set(laneId, pick)
+      }
     }
   }
   for (const [id, from] of external) {
-    const pending = (lanes.get(id)?.nextLaneIds ?? []).map(next => ({ next, node: /^:(.+)_\d+_\d+$/.exec(next)?.[1] }))
+    const targets: RoadPick[] = []
+    const pending = (lanes.get(id)?.nextLaneIds ?? []).map(next => ({
+      next, node: /^:(.+)_\d+_\d+$/.exec(next)?.[1], via: [] as Point[],
+    }))
     const seen = new Set<string>()
-    for (const { next, node } of pending) {
+    for (const { next, node, via } of pending) {
       if (seen.has(next)) continue
       seen.add(next)
       if (node) remember(endNodes, id, node)
       const to = external.get(next)
       if (to) {
         if (node) remember(startNodes, next, node)
+        const pick = startsById.get(next)
+        if (pick) {
+          targets.push(pick)
+          const incoming = endsById.get(id)
+          if (incoming && via.length) paths.set(existingLinkKey(incoming, pick), [incoming.point, ...via, pick.point])
+        }
         if (from.roadId === to.roadId) continue
         const link: LaneLink = { type: 'setConnection', from, to, action: 'add' }
         links.set(linkKey(link), link)
         pairs.add(roadPair(from.roadId, to.roadId))
       } else if (next.startsWith(':')) {
-        pending.push(...(lanes.get(next)?.nextLaneIds ?? []).map(next => ({ next, node })))
+        const lane = lanes.get(next)
+        if (lane) pending.push(...lane.nextLaneIds.map(next => ({ next, node, via: [...via, ...lane.centerline] })))
       }
     }
+    if (targets.length) outgoing.set(id, targets)
   }
-  return { names, starts, ends, links, pairs, lanes, startNodes, endNodes }
+  return { names, starts, ends, endsById, startsById, outgoing, paths, links, pairs, lanes, startNodes, endNodes }
 }
 
 function projectLinks(base: RoadScene | null, revision: DesignRevision | null, defaults: Map<string, LaneLink>) {
@@ -134,9 +156,12 @@ export function createLaneLinkView(base: RoadScene | null, displayed: RoadScene 
       return start ? 'Click a receiving lane marker where the lane begins beyond the merge.'
         : 'Click an incoming lane marker where the lane ends before the merge.'
     }
-    if (stale.has(pick.roadId) || (start && stale.has(start.roadId))) return 'Retest to see the current lanes on this road.'
-    if (pick.laneIndex < 0 || pick.laneIndex >= pick.laneCount) return 'This lane was removed from the draft. Test the design to see its lanes.'
     if (!start) return null
+    if (stale.has(pick.roadId) || stale.has(start.roadId)) return 'Retest to see the current lanes on this road.'
+    if ([start, pick].some(lane => discarded.has(lane.roadId) || lane.laneIndex < 0 ||
+        lane.laneIndex >= (showingTest ? lane.laneCount : changes.counts.get(lane.roadId) ?? lane.laneCount))) {
+      return 'This lane was removed from the draft. Test the design to see its lanes.'
+    }
     const incoming = start.laneId && layout.lanes.get(start.laneId)
     const outgoing = pick.laneId && layout.lanes.get(pick.laneId)
     const fromNodes = incoming && layout.endNodes.get(incoming.segmentId)
@@ -153,6 +178,19 @@ export function createLaneLinkView(base: RoadScene | null, displayed: RoadScene 
     if (action === 'add' && exists) return 'These lanes are already linked.'
     if (action === 'remove' && !exists) return 'There is no link between these lanes to remove.'
     return null
+  }
+
+  function incomingChoice(start: RoadPick | null, pick: RoadPick | null) {
+    if (!pick?.laneId || (start && (pick.laneId === start.laneId ||
+        (pick.target.kind === 'endpoint' && pick.target.endpoint === 'start')))) return undefined
+    return layout.endsById.get(pick.laneId)
+  }
+
+  function lanesForTurn(fromLaneId: string, toLaneId: string) {
+    const segmentId = layout.lanes.get(fromLaneId)?.segmentId
+    if (!segmentId) return []
+    return layout.ends.filter(lane => lane.laneId && layout.lanes.get(lane.laneId)?.segmentId === segmentId &&
+      layout.outgoing.get(lane.laneId)?.some(to => to.laneId === toLaneId))
   }
 
   let lastMarkers: { start: RoadPick | null; action: LaneLink['action']; picks: RoadPick[] } | undefined
@@ -195,10 +233,11 @@ export function createLaneLinkView(base: RoadScene | null, displayed: RoadScene 
     ]
   })
 
-  const existing = (start: RoadPick) => [...new Map(layout.starts.filter(to => linked({ from: start, to }))
-    .map(to => [laneKey(to), to])).values()]
-
-  return { rows, endpoints, markers, existing, connectionError, lanes: layout.lanes,
+  return { rows, endpoints, markers, connectionError, incomingChoice, lanesForTurn, lanes: layout.lanes,
+    incoming: (laneId: string) => layout.endsById.get(laneId),
+    receiving: (laneId: string) => layout.startsById.get(laneId),
+    outgoing: (laneId?: string) => laneId ? layout.outgoing.get(laneId) ?? [] : [],
+    connectionPath: (key: string) => layout.paths.get(key),
     name: (roadId: string) => active.names.get(roadId) ?? original.names.get(roadId) ?? authoredNames.get(roadId) ?? roadId,
     oldLayout: stale.size > 0,
     originalLayout: !showingTest && draftLayout.size > 0,

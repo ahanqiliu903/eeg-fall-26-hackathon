@@ -11,6 +11,7 @@ from subprocess import DEVNULL, Popen, TimeoutExpired
 from tempfile import TemporaryDirectory
 from threading import Lock
 from time import monotonic, sleep
+from typing import TypedDict
 from xml.sax.saxutils import quoteattr
 from zoneinfo import ZoneInfo
 
@@ -40,6 +41,25 @@ FLEET = {
     "bus": (12, 27, 1.5, 4, .05),
 }
 _START = Lock()
+
+
+class LaneTurn(TypedDict):
+    laneId: str
+    vehicles: int
+
+
+class LaneDestination(TypedDict):
+    portalId: str
+    vehicles: int
+
+
+class LaneTraffic(TypedDict):
+    laneId: str
+    simSec: int
+    simTimeISO: str
+    vehicles: int
+    nextLanes: list[LaneTurn]
+    destinations: list[LaneDestination]
 
 
 def _portals(scene, net, kind):
@@ -226,6 +246,26 @@ class Engine:
 
     def _length(self, trip):
         return FLEET[trip.vehicleClass][0]
+
+    def lane_traffic(self, lane_id: str) -> LaneTraffic:
+        """Read SUMO's current next links for the vehicles occupying one lane."""
+        if lane_id not in self._lanes or lane_id.startswith(":"):
+            raise KeyError(lane_id)
+        next_lanes: Counter[str] = Counter()
+        destinations: Counter[str] = Counter()
+        for vid in self._conn.lane.getLastStepVehicleIDs(lane_id):
+            if vid.startswith(self._barrier):
+                continue
+            destinations[self._releases[self._index(vid)].toPortalId] += 1
+            links = self._conn.vehicle.getNextLinks(vid)
+            if links and links[0][0] in self._lanes:
+                next_lanes[links[0][0]] += 1
+        return {
+            "laneId": lane_id, "simSec": self.sim_sec, "vehicles": sum(destinations.values()),
+            "simTimeISO": (self._start + timedelta(seconds=self.sim_sec)).astimezone(NY).isoformat(),
+            "nextLanes": [{"laneId": target, "vehicles": count} for target, count in sorted(next_lanes.items())],
+            "destinations": [{"portalId": target, "vehicles": count} for target, count in sorted(destinations.items())],
+        }
 
     def _read_vehicles(self, *variables):
         """(vehicle, lane, *values) for each vehicle on the road, obstructions included."""

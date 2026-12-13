@@ -18,7 +18,7 @@ from . import demand
 from .traffic_info import build_info, fingerprint
 from .contracts import (AdvancePayload, CommandAck, RunReport, SessionInfo, SessionRequest,
                         SimulationCommand, SimulationSnapshot, SpeedPayload, TestDefinition)
-from .engine import Engine
+from .engine import Engine, LaneTraffic
 from .runs import Finished, Run, run_key
 from .scenarios import Bundle, Scenario
 from .street import StreetEngine, load_trips
@@ -114,6 +114,7 @@ class Session:
         self.stop = asyncio.Event()
         self.acknowledged: dict[str, tuple[SimulationCommand, CommandAck]] = {}
         self.commands = RateLimit(20, 1)
+        self.lane_reads = RateLimit(8, 1)
         self.viewers = 0
         self.frames: dict[str, SimulationSnapshot] = {}
         with ExitStack() as stack:
@@ -149,6 +150,18 @@ class Session:
     async def report(self, key: str) -> RunReport:
         async with self.lock:
             return self.runs[key].report(self.info.odScheduleHash)
+
+    async def lane_traffic(self, key: str, lane_id: str) -> LaneTraffic:
+        if self.info.sceneId != "turnpike14":
+            raise HTTPException(404, "Lane inspection is available on Exit 14")
+        self.lane_reads.check()
+        async with self.lock:
+            if self.stop.is_set():
+                raise HTTPException(410, "Session closed")
+            try:
+                return await to_thread.run_sync(self.engines[key].lane_traffic, lane_id)
+            except KeyError:
+                raise HTTPException(404, "Lane not found") from None
 
     def _advance(self, seconds: int, behind: bool):
         batches = list(self.pool.map(lambda engine: engine.step(seconds), self.engines.values()))

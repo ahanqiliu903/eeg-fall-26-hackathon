@@ -8,7 +8,7 @@ import { useBuildStore } from '../../build'
 import { useSimulationStore } from '../../simulation'
 import { useTwinStore } from '../compare/twin'
 import { retestSession, useControl } from '../control'
-import { cancelRetest, retest, stopFor, useRetest } from './retest'
+import { cancelRetest, editDesign, retest, stopFor, useRetest } from './retest'
 
 const base = RoadScene.parse(sceneJson), frame = SimulationSnapshot.parse(framesJson[0])
 // The same ids on a rebuilt road: demo_0 has moved, demo_1 has not, ramp_0 is new.
@@ -69,6 +69,12 @@ afterEach(() => {
   useTwinStore.getState().stop(); sim().disconnect()
   useBuildStore.setState(useBuildStore.getInitialState(), true)
   vi.unstubAllGlobals()
+})
+
+it('starts a fresh editor with the straight ramp shape', () => {
+  editDesign()
+  expect(build()).toMatchObject({ active: true, shape: 'straight' })
+  expect(build().draft?.edits).toEqual([])
 })
 
 describe('replacing a run', () => {

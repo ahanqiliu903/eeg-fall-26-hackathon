@@ -1,0 +1,38 @@
+{
+  "id": "exit14-northbound-shortcut",
+  "version": "1",
+  "sceneId": "turnpike14",
+  "startTimeISO": "2026-12-14T17:00:00-05:00",
+  "seed": 42,
+  "warmupSec": 0,
+  "measureSec": 1200,
+  "cutoffSec": 1200,
+  "routingPolicy": "fastest",
+  "movementGroups": [
+    {
+      "id": "outer-turnpike-to-bay",
+      "movements": [{ "origin": "i95_nb_outer_in", "destination": "hce_eb_out" }]
+    },
+    {
+      "id": "inner-turnpike-to-bay",
+      "movements": [{ "origin": "i95_nb_inner_in", "destination": "hce_eb_out" }]
+    },
+    {
+      "id": "newark-to-bay",
+      "movements": [
+        { "origin": "i78_eb_express_in", "destination": "hce_eb_out" },
+        { "origin": "i78_eb_local_in", "destination": "hce_eb_out" },
+        { "origin": "us19_in", "destination": "hce_eb_out" },
+        { "origin": "i95_sb_exit14_in", "destination": "hce_eb_out" }
+      ]
+    }
+  ],
+  "objectives": [
+    { "id": "outer-arrivals", "movementGroupId": "outer-turnpike-to-bay", "metric": "completed", "operator": "gte", "required": 175 },
+    { "id": "inner-arrivals", "movementGroupId": "inner-turnpike-to-bay", "metric": "completed", "operator": "gte", "required": 125 },
+    { "id": "newark-arrivals", "movementGroupId": "newark-to-bay", "metric": "completed", "operator": "gte", "required": 550 },
+    { "id": "outer-routes", "movementGroupId": "outer-turnpike-to-bay", "metric": "unreachable", "operator": "lte", "required": 0 },
+    { "id": "inner-routes", "movementGroupId": "inner-turnpike-to-bay", "metric": "unreachable", "operator": "lte", "required": 0 },
+    { "id": "newark-routes", "movementGroupId": "newark-to-bay", "metric": "unreachable", "operator": "lte", "required": 0 }
+  ]
+}

@@ -74,8 +74,8 @@ function LinkMarkers({ picks, color }: { picks: RoadPick[]; color: string }) {
   </instancedMesh>
 }
 
-function LinkArrow({ from, to, color, dashed, focused = false }: {
-  from: RoadPick; to: RoadPick; color: string; dashed: boolean; focused?: boolean
+function LinkArrow({ from, to, color, dashed, focused = false, points }: {
+  from: RoadPick; to: RoadPick; color: string; dashed: boolean; focused?: boolean; points?: Point[]
 }) {
   const [x, y, z] = to.point
   const [dx, dy] = to.tangent
@@ -85,8 +85,8 @@ function LinkArrow({ from, to, color, dashed, focused = false }: {
     toWorld(to.point, .8),
     toWorld([tail[0] + dy * 1.25, tail[1] - dx * 1.25, z], .8),
   ]
-  const path = sampleShape({ type: 'reshapeRoad', roadId: from.roadId, shape: 'curved',
-    controlPoints: rampShape(from, to, 'curved') }).map(point => toWorld(point, .8))
+  const path = (points ?? sampleShape({ type: 'reshapeRoad', roadId: from.roadId, shape: 'curved',
+    controlPoints: rampShape(from, to, 'curved') })).map(point => toWorld(point, .8))
   const width = focused ? 5 : 2.5
   return <>
     <Line points={path} color={color} lineWidth={width} dashed={dashed} dashSize={2.5} gapSize={1.5}
@@ -112,9 +112,10 @@ export function BuildPreview() {
     ? sampleShape({ type: 'reshapeRoad', roadId: 'preview', shape, controlPoints: rampShape(start, hover, shape) })
     : null
   const links = tool === 'connection' ? laneLinkView(scene, displayed, accepted, testedDraft, draft) : null
-  const existingFocus = start && focusedLink?.startsWith('existing:')
-    ? links?.existing(start).find(to => existingLinkKey(start, to) === focusedLink) : null
-  const invalid = hover && (links ? links.connectionError(start, hover, connectionAction)
+  const incoming = start ?? hover
+  const outgoing = links?.outgoing(incoming?.laneId) ?? []
+  const inspecting = links?.incomingChoice(start, hover)
+  const invalid = hover && (links ? !inspecting && links.connectionError(start, hover, connectionAction)
     : start && tool === 'ramp' && rampError(start, hover, ownLane, shape))
   const previewColor = invalid ? RED : CYAN
   const deleted = new Set(draft.edits.flatMap(edit => edit.type === 'deleteRoad' ? [edit.roadId] : []))
@@ -138,11 +139,17 @@ export function BuildPreview() {
         const lane = entry && entry.pick.laneId && links.lanes.get(entry.pick.laneId)
         return entry && lane ? <RoadRibbon key={i} points={lane.centerline} width={lane.widthM} color={entry.color} alpha={.38} direction /> : null
       })}
-      {start && hover && !invalid && <LinkArrow from={start} to={hover} color={CYAN} dashed />}
-      {start && existingFocus && <LinkArrow from={start} to={existingFocus} color={CYAN} dashed={false} focused />}
+      {start && hover && !inspecting && !invalid && <LinkArrow from={start} to={hover} color={CYAN} dashed />}
+      {incoming && outgoing.map(to => {
+        const key = existingLinkKey(incoming, to)
+        return <LinkArrow key={key} from={incoming} to={to} color={focusedLink === key ? ORANGE : CYAN}
+          points={links.connectionPath(key)} dashed={false} focused={focusedLink === key} />
+      })}
       {links.rows.map(row => {
         const endpoints = links.endpoints(row.link, row.status !== 'draft')
         if (!endpoints || row.status === 'unavailable') return null
+        if (row.status === 'active' && row.link.action === 'add' && focusedLink !== row.key &&
+          endpoints.from.laneId === incoming?.laneId && outgoing.some(to => to.laneId === endpoints.to.laneId)) return null
         const color = row.link.action === 'remove' ? RED : row.status === 'active' ? CYAN : ORANGE
         return <LinkArrow key={row.key} {...endpoints} color={color} dashed={row.status === 'draft' || row.link.action === 'remove'}
           focused={focusedLink === row.key} />

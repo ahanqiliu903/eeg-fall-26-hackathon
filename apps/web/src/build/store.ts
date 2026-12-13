@@ -124,6 +124,12 @@ export const useBuildStore = create<BuildState>((set, get) => {
       if (tool === 'select') { set({ selected: pick, notice: null }); return }
       if (tool === 'connection') {
         const view = laneLinkView(scene, useSimulationStore.getState().scene, accepted, testedDraft, draft)
+        // Receiving markers edit a link. Clicking another lane's body changes the lane being inspected.
+        const incoming = view.incomingChoice(start, pick)
+        if (incoming) {
+          set({ start: incoming, selected: incoming, notice: null, focusedLink: null })
+          return
+        }
         const error = view.connectionError(start, pick, connectionAction)
         if (error || !pick) { set({ notice: error }); return }
         if (!start) { set({ start: pick, selected: pick, notice: null, focusedLink: null }); return }

@@ -29,6 +29,7 @@ export function pickBuildRoad(ray: Ray, hit: { laneId: string; point: Vector3; d
       if (distance < nearest) { marker = pick; nearest = distance }
     }
     if (marker) return marker
+    if (!start) return hit ? view.incoming(hit.laneId) ?? null : null
     if (compiled && displayed && roadFromBundle && hit && hitPoint) {
       const pick = pickBaseRoad(displayed, hit.laneId, hitPoint)
       if (pick) return { ...pick, roadId: roadFromBundle }

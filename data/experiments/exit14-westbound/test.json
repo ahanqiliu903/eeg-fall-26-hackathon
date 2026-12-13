@@ -1,0 +1,40 @@
+{
+  "id": "exit14-westbound-split",
+  "version": "1",
+  "sceneId": "turnpike14",
+  "startTimeISO": "2026-12-14T17:00:00-05:00",
+  "seed": 42,
+  "warmupSec": 0,
+  "measureSec": 1200,
+  "cutoffSec": 1200,
+  "routingPolicy": "fastest",
+  "movementGroups": [
+    {
+      "id": "westbound-express",
+      "movements": [{ "origin": "hce_wb_in", "destination": "i78_wb_express_out" }]
+    },
+    {
+      "id": "westbound-to-south",
+      "movements": [
+        { "origin": "hce_wb_in", "destination": "i95_sb_inner_out" },
+        { "origin": "hce_wb_in", "destination": "i95_sb_outer_out" }
+      ]
+    },
+    {
+      "id": "other-bay-drivers",
+      "movements": [
+        { "origin": "hce_wb_in", "destination": "i78_wb_local_out" },
+        { "origin": "hce_wb_in", "destination": "i95_nb_exit14_out" },
+        { "origin": "hce_wb_in", "destination": "us19_out" }
+      ]
+    }
+  ],
+  "objectives": [
+    { "id": "express-arrivals", "movementGroupId": "westbound-express", "metric": "completed", "operator": "gte", "required": 250 },
+    { "id": "southbound-arrivals", "movementGroupId": "westbound-to-south", "metric": "completed", "operator": "gte", "required": 295 },
+    { "id": "other-arrivals", "movementGroupId": "other-bay-drivers", "metric": "completed", "operator": "gte", "required": 170 },
+    { "id": "express-routes", "movementGroupId": "westbound-express", "metric": "unreachable", "operator": "lte", "required": 0 },
+    { "id": "southbound-routes", "movementGroupId": "westbound-to-south", "metric": "unreachable", "operator": "lte", "required": 0 },
+    { "id": "other-routes", "movementGroupId": "other-bay-drivers", "metric": "unreachable", "operator": "lte", "required": 0 }
+  ]
+}

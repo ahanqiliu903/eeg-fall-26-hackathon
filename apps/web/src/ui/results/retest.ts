@@ -6,8 +6,9 @@ import { useViewStore } from '../../render/view'
 import { useSimulationStore } from '../../simulation'
 import { retestSession, setSpeed, stopCompare, useControl, waitFor } from '../control'
 import { base } from '../net'
+import { OBJECTIVES, objectiveProblem } from './objectives'
 import { matchingTest, useReports } from './reports'
-import { mainProblem, spotOf } from './text'
+import { spotOf } from './text'
 
 // Draft to compiled roads to a running test. The run on screen stays until its replacement exists.
 export type Stage = 'idle' | 'building' | 'starting' | 'running' | 'seeking'
@@ -88,7 +89,7 @@ async function run(against: Against | null, pickStop: (request: SessionRequest, 
   const same = () => current() && (draftOf(build().draft, mapId)?.revisionId ?? null) === (draft?.revisionId ?? null)
   const stop = (patch: Partial<RetestState>) => { if (current()) set({ stage: 'idle', ...patch }) }
 
-  const problem = chosen ?? mainProblem(snapshot?.alerts ?? useReports.getState().main?.alerts ?? []) ?? goal
+  const problem = chosen ?? objectiveProblem(snapshot?.alerts ?? useReports.getState().main?.alerts ?? [], request.testId) ?? goal
   const until = pickStop(request, snapshot?.simSec ?? 0, problem)
   set({ stage: draft ? 'building' : 'starting', sent: draft?.revisionId ?? null, error: null, note: null, until })
   useSimulationStore.setState({ replaceError: null })
@@ -144,17 +145,19 @@ const HOP_SEC = 60
 /** Skip the quiet minutes at the start. The engine finds problems as it goes, so this looks in short hops. */
 export async function jumpToJam(): Promise<void> {
   const { request } = useControl.getState(), mine = ++ticket, current = () => mine === ticket
-  const end = request && testOf(request)?.cutoffSec
-  if (!end) return
+  const test = request && testOf(request)
+  if (!test) return
+  const { id, cutoffSec: end } = test
   set({ stage: 'seeking', error: null, note: null })
   try {
-    let found = mainProblem(sim().snapshot?.alerts ?? [])
+    let found = objectiveProblem(sim().snapshot?.alerts ?? [], id)
     while (current() && !found && (sim().snapshot?.simSec ?? 0) < end) {
       await skip(Math.min(end, (sim().snapshot?.simSec ?? 0) + HOP_SEC), current)
-      found = mainProblem(sim().snapshot?.alerts ?? [])
+      found = objectiveProblem(sim().snapshot?.alerts ?? [], id)
     }
     if (!current()) return
-    set({ stage: 'idle', note: found ? null : 'No lasting jam formed in this test.' })
+    const quiet = OBJECTIVES[id]?.atProblem ? 'No lasting jam formed on the roads for this objective.' : 'No lasting jam formed in this test.'
+    set({ stage: 'idle', note: found ? null : quiet })
     if (found) showProblem(found)
   } catch {
     if (current()) set({ stage: 'idle', error: 'The run could not skip ahead. Press play to continue.' })
@@ -171,7 +174,11 @@ export const canBuild = (mapId: string | null) => mapId === 'turnpike14'
 export function editDesign(): void {
   if (useControl.getState().compare !== 'off') stopCompare()
   const { mapId, scene, snapshot } = sim()
-  if (!mapId || !scene || !build().begin(mapId, scene)) return
+  if (!mapId || !scene) return
+  const fresh = build().draft?.baseSceneId !== mapId
+  if (!build().begin(mapId, scene)) return
+  // Curved ramps require more clearance than most first attempts can provide.
+  if (fresh) build().setShape('straight')
   useViewStore.getState().setTracking(false)
   set({ error: null, note: null })
   if (snapshot?.speedTarget) void setSpeed(0)

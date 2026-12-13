@@ -18,8 +18,9 @@ from . import demand
 from .traffic_info import build_info
 from .contracts import TrafficProfileInfo
 from .compiler import CompileError, bundle_cache_dir, compile_design
-from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, LayoutId, Metrics, RoadScene,
+from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, Id, LayoutId, Metrics, RoadScene,
                         RunReport, SceneSummary, SessionInfo, SessionRequest, SimulationCommand, TestDefinition)
+from .engine import LaneTraffic
 from .runs import load_tests, original
 from .scenarios import Bundle, Scenario, load_bundle, load_scenarios
 from .sessions import FRAME_SEC, MAX_VIEWERS, RateLimit, Sessions
@@ -197,6 +198,10 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     @app.get("/api/sessions/{key}/metrics")
     async def metrics(key: str) -> Metrics:
         return registry.get(key).frames[key].metrics
+
+    @app.get("/api/sessions/{key}/lane-traffic")
+    async def lane_traffic(key: str, laneId: Id) -> LaneTraffic:
+        return await registry.get(key).lane_traffic(key, laneId)
 
     @app.get("/api/sessions/{key}/report")
     async def report(key: str, final: bool = False) -> RunReport:

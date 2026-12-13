@@ -7,6 +7,8 @@ from fastapi.testclient import TestClient
 from app import demand
 from app.contracts import RoadScene, SimulationSnapshot
 from app.main import create_app
+from test_advance import wait_for
+from test_api import command, start
 
 
 def test_real_paired_session(monkeypatch):
@@ -57,3 +59,28 @@ def test_real_paired_session(monkeypatch):
         assert not latest(key).events
         assert client.delete(path).status_code == 204
         assert client.app.state.sessions.used == 0
+
+
+def test_lane_traffic_reports_current_sumo_vehicles_and_next_lanes(monkeypatch, tmp_path):
+    monkeypatch.setenv("INTERSTATE_BUNDLE_CACHE", str(tmp_path / "bundles"))
+    monkeypatch.setenv("INTERSTATE_DEMAND", "traffic")
+    with TestClient(create_app()) as client:
+        info = start(client, testId="exit14-northbound-shortcut", speedTarget=0)
+        key = info["scenarioId"]
+        path = f"/api/sessions/{key}/lane-traffic"
+        lane = "plaza_wb_2"
+        assert client.get(path, params={"laneId": "missing"}).status_code == 404
+        empty = client.get(path, params={"laneId": lane}).json()
+        assert empty["vehicles"] == 0 and not empty["destinations"] and not empty["nextLanes"]
+
+        assert command(client, key, "ADVANCE_TO", {"simSec": 1020}).status_code == 200
+        frame = wait_for(client, key, 1020).frames[key]
+        response = client.get(path, params={"laneId": lane})
+        assert response.status_code == 200, response.text
+        reading = response.json()
+        assert reading["laneId"] == lane
+        assert (reading["simSec"], reading["simTimeISO"]) == (frame.simSec, frame.simTimeISO)
+        assert reading["vehicles"] == sum(vehicle.laneId == lane for vehicle in frame.vehicles) > 0
+        assert sum(row["vehicles"] for row in reading["destinations"]) == reading["vehicles"]
+        assert 0 < sum(row["vehicles"] for row in reading["nextLanes"]) <= reading["vehicles"]
+        assert {row["laneId"] for row in reading["nextLanes"]} <= {state.laneId for state in frame.laneState}

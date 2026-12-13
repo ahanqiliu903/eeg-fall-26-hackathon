@@ -93,8 +93,12 @@ export function sharedExit(test: TestDefinition, scenes: Places): string | null 
 /** Named by the trip, since a redesign can change the road but not where people are going. */
 export function groupName(test: TestDefinition, groupId: string, scenes: Places): string {
   const names = (end: 'origin' | 'destination') => [...new Set(ends(test, groupId, end).map(id => portalName(id, scenes)))]
-  if (test.movementGroups.length > 1 && sharedExit(test, scenes))
-    return `drivers from ${list([...new Set(names('origin').map(n => n.split(',')[0]!))])}`
+  if (test.movementGroups.length > 1 && sharedExit(test, scenes)) {
+    const short = (name: string) => name.split(',')[0]!
+    const other = new Set(test.movementGroups.filter(g => g.id !== groupId)
+      .flatMap(g => ends(test, g.id, 'origin').map(id => short(portalName(id, scenes)))))
+    return `drivers from ${list([...new Set(names('origin').map(n => other.has(short(n)) ? n : short(n)))])}`
+  }
   return `drivers to ${list(names('destination'))}`
 }
 

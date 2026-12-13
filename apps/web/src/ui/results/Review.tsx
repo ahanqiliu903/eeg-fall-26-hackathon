@@ -13,11 +13,12 @@ import { formatTime } from '../format'
 import { scenarioOf } from '../scenarios'
 import { ActionBar, type Mode } from './ActionBar'
 import { ObjectiveTracker, type GoalMode } from './ObjectiveTracker'
+import { OBJECTIVES, objectiveProblem } from './objectives'
 import { ProblemList, type ProblemRow } from './ProblemList'
 import { useReportPolling, useReports } from './reports'
 import { Results } from './Results'
 import { canBuild, cancelRetest, compareDesign, draftOf, editDesign, isNewer, jumpToJam, retest, showProblem, useRetest } from './retest'
-import { alertText, conditionsOf, instantAt, mainProblem, portalName, samePlace, sharedExit, spotOf, type Places } from './text'
+import { alertText, conditionsOf, instantAt, portalName, samePlace, sharedExit, spotOf, type Places } from './text'
 
 // Connects the review panels to the live stores. Each renders nothing until the engine sends its data.
 
@@ -75,11 +76,11 @@ function Problems({ snapshot, scene, base }: { snapshot: SimulationSnapshot; sce
 }
 
 function Goal({ snapshot, scene, base }: { snapshot: SimulationSnapshot; scene: RoadScene; base: RoadScene | null }) {
-  const [mode, setMode] = useState<GoalMode>('small')
+  const testId = useControl(s => s.request?.testId)
+  const [mode, setMode] = useState<GoalMode>(() => testId && OBJECTIVES[testId]?.atProblem ? 'pinned' : 'small')
   // The map comes first. Drawing and comparing need the room even when the player had it pinned.
   const tight = useBuildStore(s => s.active), comparing = useControl(s => s.compare === 'on')
   useEffect(() => { if (tight || comparing) setMode(m => m === 'pinned' ? 'small' : m) }, [tight, comparing])
-  const testId = useControl(s => s.request?.testId)
   const report = useReports(s => s.main)
   const test = useReports(s => s.main?.test ?? s.tests.find(t => t.id === testId))
   const progress = snapshot.objectiveProgress ?? report?.objectiveResults
@@ -104,13 +105,13 @@ function RoadStep() {
   // A complaint about a draft that has since been undone or changed no longer applies.
   const error = sent === (draft?.revisionId ?? null) ? failure : null
   const test = useReports(s => s.tests.find(t => t.id === request?.testId))
-  const jam = mainProblem(snapshot?.alerts?.filter(a => a.state === 'active') ?? [])
+  const jam = objectiveProblem(snapshot?.alerts?.filter(a => a.state === 'active') ?? [], test?.id)
   const mode: Mode = !canBuild(mapId) ? 'watch' : compare === 'on' ? 'compare' : newer ? 'draft' : tested ? 'tested' : building ? 'build' : 'observe'
   const buildable = scenes.find(s => canBuild(s.id))
   const hint = note ?? {
     observe: jam ? `Traffic is backing up on ${alertText(jam, [scene, base]).where}. Build a road to relieve it.` : 'Watch where traffic backs up, then build a road to relieve it.',
     build: 'Click a lane to start a ramp, then click the lane it should join.',
-    draft: 'Same drivers, same morning, on your new roads.',
+    draft: 'Same drivers and start time, on your new roads.',
     tested: building ? 'Nothing changed since the last test. Draw or select a road to keep going.' : 'See your roads beside the original, up to the end of the test.',
     compare: 'Same drivers and same time on both sides.',
     watch: compare === 'on' ? 'Same drivers on both sides. Events change only the right one.'

@@ -5,7 +5,7 @@ import sceneFixture from '../../../../packages/contracts/fixtures/scene.json'
 import { pickBuildRoad } from '../scene/build/picking'
 import { useSimulationStore } from '../simulation'
 import { pickBaseRoad } from './geometry'
-import { laneLinkView } from './laneLinks'
+import { existingLinkKey, laneLinkView } from './laneLinks'
 import { useBuildStore } from './store'
 
 const base = RoadScene.parse(sceneFixture)
@@ -61,6 +61,31 @@ describe('construction draft', () => {
     expect(state().draft?.edits[2]).toMatchObject({
       target: { kind: 'endpoint', endpoint: 'start' }, join: 'existing',
     })
+  })
+
+  it('inspects a lane from its body and follows its displayed junction connector', () => {
+    const via = { ...scene.lanes[0], id: ':merge_0_0', segmentId: ':merge', nextLaneIds: ['receive_0'],
+      centerline: [[203, -1, 0], [231, -24, 0]] as Point[] }
+    const displayed = { ...scene, lanes: [
+      { ...scene.lanes[0], nextLaneIds: [via.id] }, ...scene.lanes.slice(1), via,
+    ] }
+    state().begin('turnpike14', displayed)
+    state().activate('connection')
+    const pick = (laneId: string, y: number) => pickBuildRoad(
+      new Ray(new Vector3(80, 30, -y), new Vector3(0, -1, 0)),
+      { laneId, point: new Vector3(80, 0, -y), distance: 30 },
+    )
+    state().click(pick('demo_0', 0))
+    const from = state().start!
+    const view = laneLinkView(displayed, displayed, null, null, state().draft)
+    expect(from).toMatchObject({ laneId: 'demo_0', target: { kind: 'endpoint', endpoint: 'end' } })
+    const [outgoing] = view.outgoing(from.laneId)
+    expect(outgoing.laneId).toBe('receive_0')
+    expect(view.connectionPath(existingLinkKey(from, outgoing))).toEqual([from.point, ...via.centerline, outgoing.point])
+
+    state().click(pick('demo_1', 3.6))
+    expect(state().start?.laneId).toBe('demo_1')
+    expect(state().draft?.edits).toEqual([])
   })
 
   it('links the displayed fourth lane across an existing wide junction after testing', () => {

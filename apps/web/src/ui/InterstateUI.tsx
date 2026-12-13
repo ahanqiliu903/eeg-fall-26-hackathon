@@ -3,6 +3,7 @@ import { Component, lazy, Suspense, useEffect, type MouseEvent, type PropsWithCh
 import { useBuildStore } from '../build'
 import { useSimulationStore } from '../simulation'
 import { Baseline, ChangedPlaque, CompareConfirm } from './Compare'
+import { BuildCursorHint } from './BuildCursorHint'
 import { onShortcut, useControl, watchArmed } from './control'
 import { Dock } from './Dock'
 import { EventList } from './EventList'
@@ -52,7 +53,7 @@ export default function InterstateUI({ children }: PropsWithChildren) {
     <h1 className="sr">Interstate traffic simulation</h1>
     <div className="stage">
       {comparing && <MapBoundary key="baseline"><Baseline /></MapBoundary>}
-      <div className="viewport" key="main"><MapBoundary>{children}</MapBoundary>{comparing && <ChangedPlaque />}</div>
+      <div className="viewport" key="main"><MapBoundary>{children}</MapBoundary><BuildCursorHint />{comparing && <ChangedPlaque />}</div>
     </div>
     <TopBar />
     <CompareConfirm />

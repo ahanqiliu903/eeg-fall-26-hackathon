@@ -1,0 +1,23 @@
+{
+  "formatVersion": 1,
+  "designId": "exit14-westbound-split",
+  "revisionId": "dedicated-westbound-lanes",
+  "parentRevisionId": null,
+  "baseSceneId": "turnpike14",
+  "baseSceneVersion": "exit14-c6d161d1f280",
+  "edits": [
+    { "type": "setRoad", "roadId": "hce_wb_in", "laneCount": 3, "wideningSide": "left" },
+    {
+      "type": "setConnection", "action": "remove",
+      "from": { "roadId": "hce_wb_in", "laneIndex": 1 }, "to": { "roadId": "hxt", "laneIndex": 1 }
+    },
+    {
+      "type": "setConnection", "action": "add",
+      "from": { "roadId": "hce_wb_in", "laneIndex": 2 }, "to": { "roadId": "hxt", "laneIndex": 1 }
+    },
+    {
+      "type": "setConnection", "action": "remove",
+      "from": { "roadId": "hxt", "laneIndex": 0 }, "to": { "roadId": "h_w", "laneIndex": 0 }
+    }
+  ]
+}

@@ -21,9 +21,11 @@ const get = useReports.getState, set = useReports.setState
 export async function loadTests(): Promise<void> {
   try { set({ tests: await request('/api/tests', z.array(TestDefinition).max(64)) }) } catch { /* Free play. */ }
 }
-/** The official test that this start time and seed reproduce. */
-export const matchingTest = (tests: TestDefinition[], r: Pick<SessionRequest, 'sceneId' | 'seed' | 'startTimeISO'>) =>
-  tests.find(t => t.sceneId === r.sceneId && t.seed === r.seed && Date.parse(t.startTimeISO) === Date.parse(r.startTimeISO))
+/** Free play can inherit a test only when its time and seed identify a single one. */
+export function matchingTest(tests: TestDefinition[], r: Pick<SessionRequest, 'sceneId' | 'seed' | 'startTimeISO'>) {
+  const matches = tests.filter(t => t.sceneId === r.sceneId && t.seed === r.seed && Date.parse(t.startTimeISO) === Date.parse(r.startTimeISO))
+  return matches.length === 1 ? matches[0] : undefined
+}
 
 const EVERY_MS = 2000
 

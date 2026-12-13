@@ -94,6 +94,12 @@
 
 .stage { position: absolute; inset: 0; display: flex; }
 .viewport { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.build-cursor-layer { position: absolute; inset: 0; pointer-events: none; }
+.build-cursor-cue { position: absolute; display: flex; align-items: flex-start; gap: 7px; width: 234px; padding: 7px 9px; border: 2px dashed #00573f; border-radius: 6px; background: #fff; color: #14211d; box-shadow: var(--shadow); font-size: 13px; font-weight: 700; line-height: 1.25; }
+.build-cursor-cue svg { flex: none; width: 17px; height: 17px; }
+.build-cursor-cue[data-state='invalid'] { border-style: solid; border-color: var(--red); }
+.build-cursor-cue[data-state='invalid'] svg { color: var(--red); }
+.build-cursor-cue[data-state='ready'] { border-style: solid; }
 [data-compare] .stage { gap: 4px; background: var(--white); } /* divider between the two universes */
 .map-failed { display: grid; height: 100%; place-content: center; padding: 24px; text-align: center; }
 .plaque { position: absolute; top: 102px; left: var(--gap); display: grid; min-width: 180px; padding: 9px 14px 7px; pointer-events: none; }
@@ -333,6 +339,8 @@
 .sign .start:hover:not(:disabled) { background: #dcefe6; }
 .sign .start:active:not(:disabled) { background: #c3e0d3; }
 .sign .start:disabled { background: var(--green-deep); color: var(--on-green-soft); }
+.objective-choice { display: grid; gap: 5px; margin-top: 16px; font-size: 13px; font-weight: 650; }
+.objective-choice select { width: 100%; min-height: 38px; padding: 6px 10px; border: 0; border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; }
 .sign-note { margin-top: 10px; font-size: 13.5px; color: var(--on-green-soft); }
 .exit-sign details { margin-top: 10px; }
 .exit-sign summary { width: fit-content; cursor: pointer; font-weight: 650; text-underline-offset: 3px; }

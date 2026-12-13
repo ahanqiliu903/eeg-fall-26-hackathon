@@ -113,7 +113,26 @@
       "clearedSec": 260,
       "durationSec": 80,
       "peak": 11,
-      "state": "cleared"
+      "state": "cleared",
+      "title": "Eastbound ramp queue",
+      "detail": "The eastbound ramp queue reached 11 vehicles before clearing.",
+      "count": 0,
+      "trend": "shrinking",
+      "tail": [
+        285,
+        -61,
+        13
+      ],
+      "movements": [
+        {
+          "origin": "i95_nb_outer_in",
+          "destination": "hce_eb_out"
+        },
+        {
+          "origin": "i95_nb_inner_in",
+          "destination": "hce_eb_out"
+        }
+      ]
     }
   ],
   "objectiveResults": [

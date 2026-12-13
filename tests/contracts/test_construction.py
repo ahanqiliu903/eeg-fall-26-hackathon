@@ -36,6 +36,13 @@ def test_report_accounting():
         c.MovementCounts.model_validate(dict(report["movements"][0], waiting=3))
 
 
+def test_alert_accepts_original_fields():
+    alert = fixture("run-report")["alerts"][0]
+    for field in ("title", "detail", "count", "trend", "tail", "movements"):
+        del alert[field]
+    assert c.TrafficAlert.model_validate(alert).model_dump(mode="json") == alert
+
+
 def test_session_extensions():
     session = fixture("session")
     report = fixture("run-report")

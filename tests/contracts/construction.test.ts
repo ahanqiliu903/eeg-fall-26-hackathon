@@ -22,6 +22,10 @@ it('round trips a report and rejects inconsistent movement counts', () => {
   expect(wire.RunReport.parse(report)).toEqual(report)
   expect(wire.MovementCounts.safeParse({ ...report.movements[0], waiting: 3 }).success).toBe(false)
 })
+it('accepts an alert with only the original fields', () => {
+  const { title, detail, count, trend, tail, movements, ...legacy } = report.alerts[0]
+  expect(wire.TrafficAlert.parse(legacy)).toEqual(legacy)
+})
 it('round trips the optional revision and test fields on existing session messages', () => {
   const bundleId = report.bundle.bundleId
   const request = { ...session.request, bundleId, referenceBundleId: bundleId, testId: report.test.id }

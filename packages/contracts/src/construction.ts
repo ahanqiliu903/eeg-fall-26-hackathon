@@ -140,6 +140,9 @@ export const TrafficAlert = z.strictObject({
   vehicleClass: vehicleClass.optional(), location: point, bundleId: ContentHash,
   onsetSec: uint, clearedSec: uint.nullable(), durationSec: uint, peak: nonnegative,
   state: z.enum(['active', 'cleared']),
+  title: id.optional(), detail: z.string().min(1).max(512).optional(),
+  count: uint.optional(), trend: z.enum(['growing', 'steady', 'shrinking']).optional(),
+  tail: point.optional(), movements: z.array(Movement).optional(),
 }).refine(a => a.state === 'active' ? a.clearedSec === null :
   a.clearedSec !== null && a.clearedSec === a.onsetSec + a.durationSec, 'Invalid alert clock')
 export type TrafficAlert = z.infer<typeof TrafficAlert>

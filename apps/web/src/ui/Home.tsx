@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, RotateCw, TriangleAlert } from 'lucide-react'
-import type { SceneSummary, TestDefinition } from '@interstate/contracts'
+import type { SceneSummary, SessionRequest, TestDefinition } from '@interstate/contracts'
 import { useViewStore } from '../render/view'
 import { useSimulationStore } from '../simulation'
 import { startSession, useControl } from './control'
-import { formatTime, toInstant } from './format'
+import { formatDate, formatTime, toInstant } from './format'
+import { clockOf, eveningOf } from './fifth/streets'
 import { loadTests, useReports } from './results/reports'
 import { canBuild } from './results/retest'
 import { MiniMap, Overview, useOverviewScene } from './Overview'
@@ -27,14 +28,14 @@ const observations = (quality: SceneSummary['quality']) => quality === 'syntheti
   : 'Published historical counts set the scale of demand. There is no live feed.'
 
 export function RoadCard({ choice: { scenario, summary }, selected, catalogReady }: { choice: RoadChoice; selected: boolean; catalogReady: boolean }) {
-  const scene = useOverviewScene(scenario.recorded ? null : summary)
-  const available = !!summary || scenario.recorded
+  const scene = useOverviewScene(summary)
+  const available = !!summary || scenario.recording
   return <label className="road-card" data-selected={selected || undefined} data-disabled={!available || undefined}>
     <input type="radio" name="road" value={scenario.id} checked={selected} disabled={!available}
       onChange={() => useControl.setState({ roadId: scenario.id })} />
-    <span className="road-map">{scene ? <MiniMap scene={scene} /> : scenario.recorded && scenario.marker(34)}</span>
+    <span className="road-map">{scene ? <MiniMap scene={scene} /> : scenario.recording && scenario.marker(34)}</span>
     <span className="road-name"><b>{scenario.name}</b>
-      <small>{!available && catalogReady ? 'Not in the engine yet' : scenario.region}</small></span>
+      <small>{!available && catalogReady ? 'Not in the engine yet' : !summary && scenario.recording ? 'Recording only' : scenario.region}</small></span>
   </label>
 }
 
@@ -53,22 +54,27 @@ export function Home() {
 
   useEffect(() => useViewStore.setState({ opening: true }), [])
   useEffect(() => { if (scenes.length) void loadTests() }, [scenes])
-  const recorded = roadId ? scenarioOf(roadId).recorded : false
+  // A road the engine cannot run right now, but of which there is a recording.
+  const recorded = !!roadId && !!scenarioOf(roadId).recording && !scenes.some(s => s.id === roadId)
   const place = recorded ? undefined : pickRoad(scenes, roadId)
   const overview = useOverviewScene(place)
   const test = useReports(s => s.tests.find(t => t.sceneId === place?.id))
+  const evening = eveningOf(place)
   const road = scenarioOf((recorded ? roadId : place?.id) ?? DEFAULT_ROAD, place?.name)
 
   function submit(e: FormEvent) {
     e.preventDefault()
-    const startTimeISO = toInstant(form.date, form.time)
+    begin(evening ? { compare: true, layout: 'proposal' } : {})
+  }
+  function begin(streets: Pick<SessionRequest, 'compare' | 'layout'>) {
+    const startTimeISO = evening ? evening.startTimeISO : toInstant(form.date, form.time)
     const seed = Number(form.seed)
     if (!startTimeISO) return setProblem('Enter a valid date and time.')
     if (!/^\d+$/.test(form.seed) || seed > 2147483647) return setProblem('Seed must be a whole number up to 2147483647.')
     if (!place) return
     setProblem(null)
     useControl.setState({ roadId: place.id })
-    void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 1 })
+    void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 1, ...streets })
   }
   function take(t: TestDefinition) {
     useControl.setState({ roadId: t.sceneId })
@@ -77,8 +83,8 @@ export function Home() {
   const edit = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm({ ...form, [key]: e.target.value })
 
-  if (recordedOpen && recorded) {
-    return <Suspense fallback={<main className="home"><p role="status">Opening Fifth Avenue 49th-51st…</p></main>}>
+  if (recordedOpen && road.recording) {
+    return <Suspense fallback={<main className="home"><p role="status">Opening the recording…</p></main>}>
       <FifthComparison onBack={() => setRecordedOpen(false)} />
     </Suspense>
   }
@@ -102,33 +108,36 @@ export function Home() {
             {road.sign.map(text => <span key={text} className="sign-line">{text}</span>)}</h2>
 
           {recorded
-            ? <button className="start" type="button" onClick={() => setRecordedOpen(true)}>Compare this place <ArrowRight aria-hidden="true" /></button>
+            ? <button className="start" type="button" onClick={() => setRecordedOpen(true)}>Open the recording <ArrowRight aria-hidden="true" /></button>
             : place && test
             ? <button className="start" type="button" onClick={() => take(test)}>Start building <ArrowRight aria-hidden="true" /></button>
-            : place ? <button className="start" type="submit">Start simulation <ArrowRight aria-hidden="true" /></button>
+            : place ? <button className="start" type="submit">{evening ? 'See before and after' : 'Start simulation'} <ArrowRight aria-hidden="true" /></button>
             : status === 'offline'
               ? <button className="start" type="button" onClick={() => void loadScenes()}><RotateCw aria-hidden="true" /> Retry connection</button>
               : <button className="start" type="button" disabled>{status === 'loading' ? 'Loading roads' : 'No roads available'}</button>}
-          {place && <p className="sign-note">{test ? `${DAY.format(new Date(test.startTimeISO))}, ${span(test)}. Find the jam, draw a road, test it with the same drivers.`
-            : canBuild(place.id) ? 'Watch the traffic, then build a road to relieve it.' : 'Watch the traffic and try events here. To build roads, choose the other map.'}</p>}
+          {evening && <button className="free-play" type="button" onClick={() => begin({ layout: 'existing' })}>Look at one street</button>}
+          {recorded && <p className="sign-note">{status === 'loading' ? 'Looking for the simulation engine.' : 'The live street is not available right now.'} This is a recording of five simulated minutes, with the street today and the city’s proposal.</p>}
+          {place && <p className="sign-note">{evening ? `${DAY.format(new Date(evening.startTimeISO))}, ${formatDate(evening.startTimeISO).replace(/^\w+, /, '')}, from ${formatTime(clockOf(evening, evening.openSec))}. Today’s street on the left and the city’s proposal on the right, with the same travelers.`
+            : test ? `${DAY.format(new Date(test.startTimeISO))}, ${span(test)}. Find the jam, draw a road, test it with the same drivers.`
+            : canBuild(place.id) ? 'Watch the traffic, then build a road to relieve it.' : 'Watch the traffic and try events here. To build roads, choose the NJ Turnpike.'}</p>}
 
           {!recorded && <details>
-            <summary>{test ? 'Free play' : 'Date, time and seed'}</summary>
+            <summary>{evening ? 'Seed' : test ? 'Free play' : 'Date, time and seed'}</summary>
             <div className="fields">
-              <label>Date<input type="date" value={form.date} onChange={edit('date')} /></label>
-              <label>Local time (ET)<input type="time" value={form.time} onChange={edit('time')} /></label>
+              {!evening && <><label>Date<input type="date" value={form.date} onChange={edit('date')} /></label>
+              <label>Local time (ET)<input type="time" value={form.time} onChange={edit('time')} /></label></>}
               <label>Seed<input inputMode="numeric" value={form.seed} onChange={edit('seed')} /></label>
             </div>
-            <p className="sign-note">Time of day sets demand. The same seed repeats the same vehicles.</p>
+            <p className="sign-note">{evening ? 'Who travels and when is fixed. The seed changes small things, like how fast each person walks.' : 'Time of day sets demand. The same seed repeats the same vehicles.'}</p>
             {place && test && <button className="free-play" type="submit">Start simulation</button>}
           </details>}
           {place && <details>
             <summary>What is real here</summary>
             <dl className="real">
               <div><dt>Roads</dt><dd>{road.facts.roads}</dd></div>
-              <div><dt>Traffic counts</dt><dd>{observations(place.quality)}</dd></div>
-              <div><dt>Vehicles</dt><dd>{trafficQualifier(place.quality)}. Not a forecast.</dd></div>
-              <div><dt>Incidents</dt><dd>Fictional. They happen only when you place them.</dd></div>
+              <div><dt>Traffic counts</dt><dd>{road.facts.traffic ?? observations(place.quality)}</dd></div>
+              <div><dt>{road.facts.travelers ? 'Travelers' : 'Vehicles'}</dt><dd>{road.facts.travelers ?? `${trafficQualifier(place.quality)}. Not a forecast.`}</dd></div>
+              <div><dt>Incidents</dt><dd>{road.facts.incidents ?? 'Fictional. They happen only when you place them.'}</dd></div>
               <div><dt>Scenery</dt><dd>{road.facts.scenery}</dd></div>
             </dl>
             <p className="sign-note">Scene {place.version}</p>
@@ -139,7 +148,8 @@ export function Home() {
       {!recorded && (problem || (status === 'offline' && error)) && <p className="home-alert" role="alert">
         <TriangleAlert aria-hidden="true" />
         {problem ?? (place ? 'The simulation did not start. The engine may be down; try again.'
-          : 'Cannot reach the simulation engine. The Fifth Avenue replay is available from the road selector.')}
+          : 'Cannot reach the simulation engine. A recording of Fifth Avenue still works: choose it above.')}
+        {place && road.recording && <button type="button" onClick={() => setRecordedOpen(true)}>Open the recording</button>}
       </p>}
     </div>
   </main>

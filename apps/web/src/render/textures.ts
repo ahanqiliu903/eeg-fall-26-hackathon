@@ -89,6 +89,30 @@ export function noteLabel(text: string, past: boolean): Label {
   }) }
 }
 
+function wheelman(c: CanvasRenderingContext2D, x: number, y: number, s: number) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = .09; c.lineCap = c.lineJoin = 'round'
+  for (const w of [-.5, .5]) { c.beginPath(); c.arc(w, .25, .27, 0, 7); c.stroke() }
+  c.beginPath(); c.moveTo(-.5, .25); c.lineTo(-.22, -.2); c.lineTo(.28, -.2); c.lineTo(0, .25); c.closePath(); c.moveTo(.5, .25); c.lineTo(.24, -.36); c.lineTo(.4, -.4)
+  c.moveTo(-.22, -.2); c.lineTo(-.28, -.34); c.moveTo(-.38, -.34); c.lineTo(-.16, -.34); c.stroke(); c.restore()
+}
+/** Three road markings side by side: BUS, ONLY and a bicycle. */
+export const roadWords = () => canvas(768, 256, c => {
+  c.fillStyle = c.strokeStyle = '#e9e8e2'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 150px ${FONT}`
+  for (const [i, t] of ['BUS', 'ONLY'].entries()) { const w = c.measureText(t).width; c.save(); c.translate(128 + i * 256, 132); c.scale(230 / w, 1.75); c.fillText(t, 0, 0); c.restore() }
+  c.save(); c.translate(640, 128); c.scale(1, 1.15); wheelman(c, 0, 0, 150); c.restore()
+})
+/** Signal lenses side by side: a disc, a bicycle, a raised hand and a walking figure. White takes the lamp colour. */
+export const signalFaces = () => canvas(512, 128, c => {
+  c.fillStyle = c.strokeStyle = '#fff'; c.beginPath(); c.arc(64, 64, 58, 0, 7); c.fill()
+  wheelman(c, 192, 64, 72)
+  c.save(); c.translate(320, 66); c.lineCap = c.lineJoin = 'round'; c.lineWidth = 13
+  for (const [x, y] of [[-22, -34], [-7, -46], [8, -44], [23, -32]]) { c.beginPath(); c.moveTo(x!, 4); c.lineTo(x!, y!); c.stroke() }
+  c.beginPath(); c.moveTo(-28, 6); c.lineTo(-42, -10); c.stroke(); c.beginPath(); c.roundRect(-29, -6, 59, 52, 20); c.fill(); c.restore()
+  c.save(); c.translate(446, 64); c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.arc(4, -44, 11, 0, 7); c.fill(); c.lineWidth = 17
+  const line = (...p: number[]) => { c.beginPath(); c.moveTo(p[0]!, p[1]!); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i]!, p[i + 1]!); c.stroke() }
+  line(2, -20, 0, 10); c.lineWidth = 11; line(0, 10, 14, 30, 18, 52); line(0, 10, -8, 32, -22, 50); c.lineWidth = 8; line(2, -22, 18, -6, 30, -4); line(0, -22, -16, -8, -18, 8); c.restore()
+})
+
 /** Orange temporary-traffic diamond with a plain pictogram. */
 export const eventSign = (type: string, car = false) => canvas(160, 160, c => {
   c.translate(80, 80); c.rotate(Math.PI / 4)

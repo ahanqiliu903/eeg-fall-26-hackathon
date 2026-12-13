@@ -20,6 +20,8 @@ Nonnegative = Annotated[float, Field(ge=0)]
 Ratio = Annotated[float, Field(ge=0, le=1)]
 VehicleClass = Literal["passenger", "truck", "bus"]
 Quality = Literal["observed", "estimated", "synthetic"]
+TravelMode = Literal["walk", "bike", "bus", "car", "taxi"]
+LayoutId = Literal["existing", "proposal"]
 Point = Annotated[list[float], Field(min_length=3, max_length=3)]
 Polyline = Annotated[list[Point], Field(min_length=2, max_length=10000)]
 
@@ -437,6 +439,34 @@ class RunReport(Wire):
 
 
 
+class Cyclist(Wire):
+    id: Id
+    x: float
+    y: float
+    yaw: float
+    speedMps: Nonnegative
+
+
+# [id, east, north, yaw], front center. There can be a thousand, so they are kept short.
+Walker = tuple[Id, float, float, float]
+
+
+class SignalState(Wire):
+    """G or g is go (g must yield), y is clearing, r is stop. `id` names a `signal:` scenery item."""
+    id: Id
+    state: Literal["G", "g", "y", "r"]
+
+
+class ModeProgress(Wire):
+    """So far, for trips requested since the measured hour began."""
+    mode: TravelMode
+    requested: UInt
+    arrived: UInt
+    waitingToEnter: UInt
+    meanTripSec: Nonnegative | None
+    meanCrossingWaitSec: Nonnegative | None
+
+
 class SimulationSnapshot(Wire):
     scenarioId: Id
     simTimeISO: Instant
@@ -450,6 +480,10 @@ class SimulationSnapshot(Wire):
     movements: list[MovementCounts] = Field(default=None, max_length=65536, exclude_if=lambda v: v is None)
     alerts: list[TrafficAlert] = Field(default=None, max_length=65536, exclude_if=lambda v: v is None)
     objectiveProgress: list[ObjectiveProgress] = Field(default=None, max_length=128, exclude_if=lambda v: v is None)
+    walkers: list[Walker] = Field(default=None, max_length=5000, exclude_if=lambda v: v is None)
+    cyclists: list[Cyclist] = Field(default=None, max_length=5000, exclude_if=lambda v: v is None)
+    signals: list[SignalState] = Field(default=None, max_length=512, exclude_if=lambda v: v is None)
+    modes: list[ModeProgress] = Field(default=None, max_length=5, exclude_if=lambda v: v is None)
 
 
 class ExperimentDefinition(Wire):
@@ -498,11 +532,19 @@ class SimulationCommand(Wire):
         return self
 
 
+class SceneWindow(Wire):
+    startTimeISO: Instant
+    durationSec: UInt = Field(ge=1)
+    openSec: UInt
+
+
 class SceneSummary(Wire):
     id: Id
     name: Id
     version: Id
     quality: Quality
+    layouts: list[LayoutId] = Field(default=None, min_length=2, max_length=2, exclude_if=lambda v: v is None)
+    window: SceneWindow = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class SessionRequest(Wire):
@@ -511,6 +553,7 @@ class SessionRequest(Wire):
     startTimeISO: Instant
     speedTarget: Speed
     compare: bool = Field(default=False, exclude_if=lambda v: not v)
+    layout: LayoutId = Field(default=None, exclude_if=lambda v: v is None)
     bundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
     referenceBundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)
     testId: Id = Field(default=None, exclude_if=lambda v: v is None)
@@ -521,6 +564,7 @@ class SessionInfo(Wire):
     sceneId: Id
     sceneVersion: Id
     baselineId: Id | None = Field(default=None, exclude_if=lambda v: v is None)
+    layout: LayoutId = Field(default=None, exclude_if=lambda v: v is None)
     odScheduleHash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$", exclude_if=lambda v: v is None)
     demandQuality: Quality | None = Field(default=None, exclude_if=lambda v: v is None)
     bundleId: ContentHash = Field(default=None, exclude_if=lambda v: v is None)

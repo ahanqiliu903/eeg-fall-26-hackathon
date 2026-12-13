@@ -6,6 +6,18 @@ export function localHour(iso: string): number {
   return m ? Number(m[1]) + Number(m[2]) / 60 + Number(m[3]) / 3600 : 12
 }
 
+/** Clock time moved to where the December day below has the same light, from the sunrise and sunset of the date itself. */
+export function seasonHour(iso: string, lat: number, lon: number): number {
+  const h = localHour(iso), zone = /([+-]\d\d):(\d\d)$/.exec(iso), day = (Date.parse(iso.slice(0, 10)) - Date.parse(iso.slice(0, 4) + '-01-01')) / 864e5 + 1
+  const tilt = -23.44 * MathUtils.DEG2RAD * Math.cos(2 * Math.PI * (day + 10) / 365), b = 2 * Math.PI * (day - 81) / 364
+  const half = Math.acos(MathUtils.clamp(-Math.tan(lat * MathUtils.DEG2RAD) * Math.tan(tilt), -1, 1)) * MathUtils.RAD2DEG / 15
+  const noon = 12 - lon / 15 + (zone ? Number(zone[1]) : 0) - (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 60
+  const rise = noon - half, set = noon + half
+  if (h < rise) return Math.max(0, RISE + h - rise)
+  return h > set ? Math.min(24, SET + h - set) : RISE + (SET - RISE) * (h - rise) / (set - rise)
+}
+const RISE = 7.17, SET = 16.5
+
 interface Key { h: number; sky: string; sun: string; sunI: number; hemi: string; ground: string; hemiI: number; night: number }
 // Mid-December light at Newark: sunrise about 07:10, sunset about 16:30.
 const KEYS: Key[] = [

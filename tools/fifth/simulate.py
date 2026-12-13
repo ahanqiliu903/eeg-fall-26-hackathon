@@ -216,6 +216,14 @@ class Watcher:
                 break
 
 
+def settings(layout, seed, teleport=600):
+    """The SUMO options that decide how a run unfolds. The live map starts from the same ones."""
+    return ["-n", str(OUT / f"{layout}.net.xml"), "-a", str(OUT / f"{layout}.signals.add.xml"), "--step-length", str(STEP), "--seed", str(seed),
+            "--ignore-route-errors", "--time-to-teleport", str(teleport), "--collision.action", "warn", "--pedestrian.model", "striping",
+            "--pedestrian.striping.reserve-oncoming", str(ONCOMING), "--pedestrian.striping.reserve-oncoming.junctions", str(ONCOMING),
+            "--pedestrian.striping.stripe-width", str(STRIPE_M)]
+
+
 def simulate(layout, trips, seed, until, film=None, curb=(), extra=()):
     binary = Path(sys.executable).parent / "sumo"
     with TemporaryDirectory() as folder:
@@ -224,14 +232,10 @@ def simulate(layout, trips, seed, until, film=None, curb=(), extra=()):
         watch = Watcher(layout, places, film)
         pipe = tmp / "positions.xml"
         os.mkfifo(pipe)
-        command = [str(binary), "-n", str(OUT / f"{layout}.net.xml"), "-r", str(tmp / "trips.rou.xml"),
-                   "-a", str(OUT / f"{layout}.signals.add.xml"), "--fcd-output", str(pipe), "--device.fcd.period", "1",
-                   "--step-length", str(STEP), "--seed", str(seed), "--end", str(until), "--no-step-log",
+        command = [str(binary), *settings(layout, seed), "-r", str(tmp / "trips.rou.xml"),
+                   "--fcd-output", str(pipe), "--device.fcd.period", "1", "--end", str(until), "--no-step-log",
                    "--tripinfo-output", str(tmp / "done.xml"), "--tripinfo-output.write-unfinished", "--stop-output", str(tmp / "stops.xml"),
                    "--vehroute-output", str(tmp / "paths.xml"), "--vehroute-output.write-unfinished",
-                   "--ignore-route-errors", "--time-to-teleport", "600", "--collision.action", "warn", "--pedestrian.model", "striping",
-                   "--pedestrian.striping.reserve-oncoming", str(ONCOMING), "--pedestrian.striping.reserve-oncoming.junctions", str(ONCOMING),
-                   "--pedestrian.striping.stripe-width", str(STRIPE_M),
                    "--duration-log.statistics", "--statistic-output", str(tmp / "stats.xml"), *extra]
         done = {}
 

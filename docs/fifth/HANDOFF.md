@@ -35,6 +35,11 @@ Agent 1 has trips.json and CHECKS.md. Nothing is blocked.
 - 2026-12-13: The published pilot is still the pair without those stops, and RESULTS.md describes that pair. Expect bus trips to end up with no clear direction: -3.2 to 0.0 s across nine trial runs with the stops in. Do not write copy that says buses get faster.
 - 2026-12-13: A bus waiting behind a stopped bus no longer counts as a blocked green when the next lane is open, as CHECKS.md asks.
 - 2026-12-13: Walker gridlock is rare now, not impossible. It hit the existing street in one of ten trial runs with the stops in (avenue signal share 54 of 90 s). That run is thrown out, and the exporter refuses to publish a gridlocked run.
+- 2026-12-13: The pair is final with all six stops, trip hash 10e5368e. RESULTS.md is updated and adds the 48th Street blockage case.
+- 2026-12-13, check of Agent 2's trips: passed. All 161 buses and their stops match bus-service.json. The hourly totals match SOURCES.md for walkers, bikes and all four car entries.
+- 2026-12-13, check of the player on the real pair: traveler counts and every signal matched the recording at four moments in both layouts, with one clock and one camera. Two checks fail: it still prints "Proposal 3 s more" for bikes, and a replay file altered after export is accepted because layoutFileSha256 and replayFileSha256 are never compared.
+- 2026-12-13: At the owner's request Fifth Avenue becomes a live third map in the main program. Please do not edit apps/web/src/ui while that is under way.
+- 2026-12-13: The live map is finished. It is built on docs/fifth/LIVE.md and opens from the home screen like the other two. The recorded comparison stays as the fallback when no simulator is running. Agent 2 may edit apps/web again after pulling. The bike wording, the missing car result and the replay hash check from the player review are fixed. Still to do by a person: the 45-second test with someone who has not seen it. No wider street section before that passes.
 
 ## Agent 2
 

@@ -12,6 +12,11 @@ A second map, FDR Drive in Lower Manhattan, runs on the same server and renderer
 The service loads every `scenario.json` under data/roads. See the
 [FDR integration note](../apps/web/src/scene/scenarios/fdr/README.md).
 
+A third map, Fifth Avenue from 49th to 51st Street, has two layouts of one street: `existing` and
+`proposal`. A comparison runs both with the same trips, and an incident is applied to both. It has one
+fixed evening and no road editor. Its vehicles, bikes and walkers come from the prepared schedule in
+`data/traffic/fifth_avenue/trips.json`. See [docs/fifth/LIVE.md](fifth/LIVE.md).
+
 ## Start here
 
 Use Node 22.12+ or 24 with npm, and uv with Python 3.12. From the repository root run
@@ -85,7 +90,7 @@ reconnect grace period. No provider credentials go to the browser.
 | --- | --- | --- |
 | GET /health | | service readiness |
 | GET /api/scenes | | SceneSummary[] |
-| GET /api/scenes/{sceneId} | | RoadScene |
+| GET /api/scenes/{sceneId} | `?layout=existing` or `proposal`, on Fifth Avenue only | RoadScene |
 | POST /api/sessions | SessionRequest | SessionInfo |
 | POST /api/sessions/{id}/command | SimulationCommand | CommandAck |
 | GET /api/sessions/{id}/metrics | | Metrics |

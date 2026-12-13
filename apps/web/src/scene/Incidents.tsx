@@ -32,7 +32,7 @@ function Cones({ events }: { events: SimulationEvent[] }) {
     for (const id of ids) {
       const p = world.index.byId.get(id)
       if (!p) continue
-      for (const side of [p.left && 1, p.right && -1]) if (side) for (let s = Math.max(4, p.length / 2 - 130); s < p.length / 2 + 9 && n < CONES; s += 11) {
+      for (const side of [p.left && 1, p.right && -1]) if (side) for (let s = Math.max(4, p.length / 2 - 130); s < p.length / 2 + 9 && n < CONES; s += world.street ? 5 : 11) {
         const o = samplePath(p, s), w = p.lane.widthM / 2 * side
         mesh.setMatrixAt(n++, m.makeTranslation(o.x + o.dz * w, o.y + .6, o.z - o.dx * w))
       }
@@ -77,7 +77,7 @@ function Incident({ event, car: carOnly }: { event: SimulationEvent; car: boolea
       <mesh geometry={MODELS[carOnly ? 'sedan' : 'truck'].geometry} castShadow><meshLambertMaterial vertexColors color={carOnly ? '#b8322c' : '#ffffff'} /></mesh></group></group>}
     {event.type === 'FALLEN_TREE' && <FallenTree inner={prop} />}
     {event.type === 'AIRCRAFT_OBSTRUCTION' && <Plane inner={prop} />}
-    <sprite ref={sign} position={[0, event.type === 'HARD_BRAKE' ? 7 : 15, 0]} scale={.062} renderOrder={20}>
+    <sprite ref={sign} position={[0, event.type === 'HARD_BRAKE' ? 7 : world.street ? 8 : 15, 0]} scale={.062} renderOrder={20}>
       <spriteMaterial map={map} sizeAttenuation={false} depthTest={false} transparent toneMapped={false} fog={false} />
     </sprite>
   </group>

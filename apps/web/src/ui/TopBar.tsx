@@ -60,10 +60,11 @@ export function TopBar() {
   const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
   const road = sceneId ? scenarioOf(sceneId, name) : null
   useControls(s => s.bindings) // the tooltips name the current keys
-  const { pendingSpeed, compare, metricsOpen, resultsOpen } = useControl()
+  const { pendingSpeed, compare, metricsOpen, resultsOpen, warming } = useControl()
+  const ready = connected && !warming
   const tested = useRetest(s => !!s.tested && s.stage === 'idle')
   const measured = useReports(s => !!(s.main ?? s.previous))
-  const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? (confirmed ? confirmed + ' simulated seconds per real second' : 'Waiting for clock')
+  const meaning = warming ? 'Warming up' : confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? (confirmed ? confirmed + ' simulated seconds per real second' : 'Waiting for clock')
   const speedClass = (value: Speed) => pendingSpeed === value && confirmed !== value ? 'pending' : undefined
 
   return <header className="topbar">
@@ -81,20 +82,20 @@ export function TopBar() {
       </time><TrafficDataButton /></div>
       <div className="speed">
         <div className="segmented" role="group" aria-label="Simulation speed">
-          <button type="button" aria-label="Pause" title={`Pause or resume ${keyHint('pause')}`} aria-pressed={confirmed === 0} disabled={!connected}
+          <button type="button" aria-label="Pause" title={`Pause or resume ${keyHint('pause')}`} aria-pressed={confirmed === 0} disabled={!ready}
             className={speedClass(0)} onClick={() => void setSpeed(0)}><Pause aria-hidden="true" /></button>
           {SPEEDS.map(s => <button key={s.value} type="button" title={`${s.meaning}. Faster ${keyHint('speedUp')}, slower ${keyHint('speedDown')}`} aria-label={`${s.label}, ${s.meaning}`}
-            aria-pressed={confirmed === s.value} disabled={!connected} className={speedClass(s.value)}
+            aria-pressed={confirmed === s.value} disabled={!ready} className={speedClass(s.value)}
             onClick={() => void setSpeed(s.value)}>{s.label}</button>)}
         </div>
-        <SpeedSlider connected={connected} />
+        <SpeedSlider connected={ready} />
         <span className="speed-meaning">{meaning}</span>
       </div>
     </div>
 
     <div className="sign tools" role="group" aria-label="View">
       <button type="button" aria-pressed={xray} title={`Color lanes by speed ${keyHint('xray')}`} onClick={() => setXray(!xray)}><Layers aria-hidden="true" /><span>X-Ray</span></button>
-      <button type="button" aria-pressed={compare === 'on'} aria-expanded={compare === 'confirm'} disabled={!connected && compare !== 'on'}
+      <button type="button" aria-pressed={compare === 'on'} aria-expanded={compare === 'confirm'} disabled={!ready && compare !== 'on'}
         title={`Parallel Universes ${keyHint('compare')}`} onClick={() => compare === 'off' && tested ? void compareDesign('original') : toggleCompare()}><Columns2 aria-hidden="true" /><span>Compare</span></button>
       <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen, resultsOpen: false })}>
         <ChartNoAxesColumn aria-hidden="true" /><span>Metrics</span></button>

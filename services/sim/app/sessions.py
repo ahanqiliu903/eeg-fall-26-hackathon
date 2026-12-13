@@ -21,6 +21,7 @@ from .contracts import (AdvancePayload, CommandAck, RunReport, SessionInfo, Sess
 from .engine import Engine
 from .runs import Finished, Run, run_key
 from .scenarios import Bundle, Scenario
+from .street import StreetEngine, load_trips
 
 log = logging.getLogger(__name__)
 MAX_ENGINES = 4
@@ -58,6 +59,9 @@ class Session:
     `scenario` decides who travels when. The engines run `design` and `reference`,
     which may be different roads. Both are the scenario itself by default. Naming a
     bundle or a test makes this an experiment, whose frames carry its findings.
+
+    On a street with two layouts, `design` and `reference` are layouts. They share
+    the street's own trips, and an incident happens on both so that the test is fair.
     """
 
     def __init__(self, scenario: Scenario, request: SessionRequest, design: Bundle | None = None,
@@ -66,16 +70,27 @@ class Session:
         self.id = secrets.token_urlsafe(32)
         baseline = secrets.token_urlsafe(32) if request.compare else None
         self.test = test
-        self.duration = test.cutoffSec if test else demand.DEFAULT_DURATION_SEC
+        self.duration = (test.cutoffSec if test else scenario.window.durationSec if scenario.window
+                         else demand.DEFAULT_DURATION_SEC)
+        self.mirrored = bool(design.layout and baseline)
         start = datetime.fromisoformat(request.startTimeISO).astimezone(NY)
         # The trips come from the original road, before any redesign gets a say.
         self.traffic_info = build_info(scenario)
-        releases = demand.freeze(scenario.scene, start, self.duration, request.seed, scenario.profile)
+        if design.layout:
+            releases, opening, schedule_hash = load_trips()
+            if start != opening:
+                raise ValueError("The trips are for another time")
+        else:
+            releases = demand.freeze(scenario.scene, start, self.duration, request.seed, scenario.profile)
+            schedule_hash = demand.schedule_hash(releases)
         if fingerprint(scenario) != self.traffic_info.modelFingerprint:
             raise ValueError('Demand inputs changed while freezing the release schedule')
-        schedule_hash = demand.schedule_hash(releases)
         sides = {self.id: design, **({baseline: reference} if baseline else {})}
         named = {}
+        if design.layout:
+            named["layout"] = design.layout
+            if baseline:
+                named["referenceSceneVersion"] = reference.scene.version
         if design.reference:
             named["bundleId"] = design.reference.bundleId
             if baseline:
@@ -103,8 +118,12 @@ class Session:
         self.frames: dict[str, SimulationSnapshot] = {}
         with ExitStack() as stack:
             for key, bundle in sides.items():
-                engine = Engine(bundle.scene, bundle.network, releases, start, request.seed, key,
-                                routing, isinstance(bundle, Scenario))
+                if bundle.layout:
+                    engine = StreetEngine(bundle.scene, bundle.network, releases, start, request.seed, key,
+                                          bundle.layout)
+                else:
+                    engine = Engine(bundle.scene, bundle.network, releases, start, request.seed, key,
+                                    routing, isinstance(bundle, Scenario))
                 stack.callback(engine.close)
                 self.engines[key] = engine
                 if bundle.reference:
@@ -195,6 +214,23 @@ class Session:
             async with self.lock:
                 await to_thread.run_sync(self.resources.close)
 
+    def _incident(self, cmd: SimulationCommand):
+        """Apply to the main engine, or on a mirrored pair to both or neither.
+
+        There a vehicle may be on one street only. Then only that street is concerned.
+        """
+        if not self.mirrored:
+            self.engines[self.id].apply(cmd)
+            return
+        orders = [(engine, cmd.model_copy(update={"scenarioId": key}))
+                  for key, engine in self.engines.items() if engine.concerns(cmd)]
+        if not orders:
+            raise ValueError("Not on either street")
+        for engine, order in orders:
+            engine.check(order)
+        for engine, order in orders:
+            engine.apply(order)
+
     async def apply(self, cmd: SimulationCommand) -> CommandAck:
         self.commands.check()
         async with self.lock:
@@ -221,7 +257,7 @@ class Session:
             else:
                 self.disturbed = True
                 try:
-                    await to_thread.run_sync(self.engines[self.id].apply, cmd)
+                    await to_thread.run_sync(self._incident, cmd)
                 except ValueError:
                     raise HTTPException(422, "Action unavailable for this target") from None
                 except Exception:

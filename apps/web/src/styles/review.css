@@ -88,3 +88,46 @@
   .review .panel-head h2 { font-size: 15px; }
 }
 @media (max-height: 800px) { .results-slot { bottom: 130px; right: 76px; } }
+
+/* ---- Two streets: the bar that switches them, and the before and after panel */
+
+.sign .street-row { flex-wrap: wrap; }
+.street-row .segmented { flex: none; padding: 3px; border: 1px solid var(--on-green-soft); border-radius: 8px; }
+.street-row .segmented button { min-height: 38px; }
+.sign .street-row .cta { min-width: 112px; padding-inline: 8px; font-size: 16px; }
+.notice progress { display: block; width: 100%; height: 6px; margin-top: 7px; accent-color: var(--green); }
+.metrics.street-results { width: 300px; max-height: calc(100% - 92px - 262px); display: flex; flex-direction: column; }
+.street-scroll { min-height: 0; margin: 4px -6px 0 0; padding-right: 6px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--on-green-soft) transparent; }
+.street-scroll > :first-child { margin-top: 0; }
+.metrics.street-results[data-compare] { width: 400px; max-height: calc(100% - 184px - var(--gap) - 20px); }
+.street-part { margin-top: 12px; }
+.street-part h3 { font-size: 15px; font-weight: 750; }
+.street-part > summary { cursor: pointer; font-weight: 650; }
+.street-table tbody th { white-space: normal; line-height: 1.25; }
+.street-table tbody th svg { width: 17px; height: 17px; margin-right: 6px; vertical-align: -3px; }
+.street-table thead th + th { padding-left: 10px; }
+.street-table tbody th:has(small) { white-space: nowrap; }
+.street-table tbody th small { display: block; margin: 0; }
+.street-table td { vertical-align: top; }
+.street-table [data-waiting] { padding: 2px 4px 0; border-radius: 3px; background: var(--yellow); color: var(--ink); font-weight: 650; }
+.street-table .street-caveat td { padding: 0 0 6px; border: 0; font-size: 13px; font-weight: 500; line-height: 1.3; text-align: left; white-space: normal; }
+.street-table td small span { display: block; width: fit-content; margin-left: auto; white-space: nowrap; }
+.street-table td small { display: block; white-space: normal; margin: 0; font-weight: 500; line-height: 1.3; }
+.findings { margin-top: 6px; }
+.findings li { padding: 7px 0 5px; border-top: 1px solid rgb(255 255 255 / .22); }
+.findings p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; line-height: 1.3; }
+.findings b { font-weight: 650; }
+.findings strong { font-weight: 800; white-space: nowrap; }
+.findings strong[data-kind='worse'] { padding: 2px 7px 0; border-radius: 4px; background: var(--yellow); color: var(--ink); }
+.findings :is(.finding-values, .finding-note) { margin-top: 2px; font-size: 13px; color: var(--on-green-soft); }
+.findings .finding-note { display: block; color: var(--on-green); }
+.street-failed { display: flex; gap: 7px; margin-top: 4px; }
+.street-results .define [role='tooltip'] { top: calc(100% + 8px); right: auto; left: 0; transform: none; }
+@media (max-width: 1320px) { .metrics.street-results[data-compare] { max-height: calc(100% - 184px - 150px); } }
+@media (max-width: 600px) {
+  .results-slot .results { max-height: calc(100dvh - 314px); }
+  .metrics.street-results, .metrics.street-results[data-compare] { width: auto; max-height: calc(100% - 152px - 162px); }
+  .street-row button:not(.cta) svg { display: none; }
+  .sign .street-row .cta { min-width: 80px; }
+  .sign .street-row :is(button, .segmented button) { padding-inline: 8px; }
+}

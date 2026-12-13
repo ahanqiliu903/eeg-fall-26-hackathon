@@ -8,16 +8,17 @@ Interstate is a 3D traffic simulator that runs in your web browser. Pick a real 
 
 ## Pick a road
 
-| New Jersey Turnpike, Exit 14 | FDR Drive, Lower Manhattan |
-| --- | --- |
-| ![Exit 14 beside Newark Airport](docs/images/exit14.jpg) | ![FDR Drive and the East River bridges](docs/images/fdr.jpg) |
-| A tangle of ramps beside Newark Airport. | The East River highway and three famous bridges. |
+| New Jersey Turnpike, Exit 14 | FDR Drive, Lower Manhattan | Fifth Avenue, 49th to 51st Street |
+| --- | --- | --- |
+| ![Exit 14 beside Newark Airport](docs/images/exit14.jpg) | ![FDR Drive and the East River bridges](docs/images/fdr.jpg) | ![Fifth Avenue today beside the city's proposal](docs/images/fifth.jpg) |
+| A tangle of ramps beside Newark Airport. | The East River highway and three famous bridges. | Today's street beside the city's proposed redesign, with people, bikes, buses and cars. |
 
 ## What you can do
 
 - **Cause trouble.** Close a lane, overturn a vehicle, make a driver slam the brakes or drop a tree on the road.
 - **See the jam.** X-Ray colors every lane by speed: green is moving, red is stopped.
 - **Compare two worlds.** Run the same road side by side, one with your incident and one without.
+- **See a street before and after.** On Fifth Avenue, the same people travel on today's street and on the city's proposal, at the same time. Anything you block is blocked on both.
 - **Speed up time.** Watch an hour of traffic in one minute, or in 30 seconds.
 - **See where the traffic estimates come from.** Open **Traffic Data** beside the clock for the hourly profile, published counts and sources retrieved with String.
 
@@ -57,6 +58,7 @@ Then open http://localhost:5173.
 ## Learn more
 
 - [Technical guide](docs/TECHNICAL.md): how it is built and tested
+- [Fifth Avenue before and after](docs/fifth/RESULTS.md): what the comparison found and what it cannot tell you
 - [Exit 14 traffic](data/traffic/calibration_report.md) and [FDR Drive traffic](data/traffic/fdr_lower_manhattan/calibration_report.md): where the numbers come from
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).

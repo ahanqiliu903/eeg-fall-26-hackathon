@@ -7,6 +7,7 @@ import { freeWorld, worldOf } from '../render/build'
 import { newDaylight } from '../render/daylight'
 import { newEnv } from '../render/material'
 import { Motion } from '../render/motion'
+import { Crowd } from '../render/people'
 import { CameraRig } from './CameraRig'
 import { StageContext, type Stage } from './context'
 import { Environment } from './Environment'
@@ -14,8 +15,11 @@ import { Incidents } from './Incidents'
 import { Labels } from './Labels'
 import { Marks } from './Marks'
 import { LaneOverlay } from './Overlay'
+import { People } from './People'
 import { Picker } from './Picker'
 import { Places } from './Places'
+import { Signals } from './Signals'
+import { Street } from './Street'
 import { Vehicles } from './Vehicles'
 
 /** `twin` marks the read-only baseline viewport in Parallel Universes; cameras stay linked. */
@@ -29,14 +33,15 @@ export default function InterstateScene({
   const stage = useMemo<Stage>(() => {
     const world = worldOf(scene)
     return {
-      world, motion: new Motion(world.index), env: newEnv(), light: newDaylight(), twin,
+      world, motion: new Motion(world.index), walkers: new Crowd('walkers'), cyclists: new Crowd('cyclists'), env: newEnv(), light: newDaylight(), twin,
       live: { snapshot: null, selectedLaneId: null, selectedVehicleId: null, hoverLaneId: null, xray: false, labels: [] },
     }
   }, [scene, twin])
   useEffect(() => () => freeWorld(stage.world), [stage])
   useLayoutEffect(() => {
     Object.assign(stage.live, { snapshot, selectedLaneId, selectedVehicleId, xray })
-    if (snapshot) stage.motion.ingest(snapshot, performance.now())
+    if (!snapshot) return
+    for (const moving of [stage.motion, stage.walkers, stage.cyclists]) moving.ingest(snapshot, performance.now())
   }, [stage, snapshot, selectedLaneId, selectedVehicleId, xray])
 
   return <div tabIndex={0} role="application" style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
@@ -50,6 +55,7 @@ export default function InterstateScene({
         <Environment />
         <LaneOverlay />
         <Vehicles />
+        {stage.world.street && <><Street street={stage.world.street} /><Signals heads={stage.world.street.heads} /><People street={stage.world.street} /></>}
         <Incidents events={snapshot?.events ?? NO_EVENTS} scene={scene} />
         <Labels key={scene.version} scene={scene} />
         <Places />
@@ -66,7 +72,7 @@ function Sight({ stage }: { stage: Stage }) {
     if (!import.meta.env.DEV || stage.twin) return
     const w = window as unknown as { __interstate?: { frames: number } }
     w.__interstate = Object.assign(w.__interstate ?? { frames: 0 }, {
-      frames: (w.__interstate?.frames ?? 0) + 1, calls: gl.info.render.calls, triangles: gl.info.render.triangles, vehicles: stage.motion.tracks.size, stage, camera, size,
+      frames: (w.__interstate?.frames ?? 0) + 1, calls: gl.info.render.calls, triangles: gl.info.render.triangles, vehicles: stage.motion.tracks.size, walkers: stage.walkers.people.size, cyclists: stage.cyclists.people.size, stage, camera, size,
     })
   })
   return null

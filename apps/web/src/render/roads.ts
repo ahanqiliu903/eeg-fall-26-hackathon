@@ -63,7 +63,8 @@ function frames(p: LanePath) {
   return out
 }
 
-export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
+/** `city` streets are drawn from their surfaces, so lanes there only carry clicks, X-Ray and closures. */
+export function buildRoads(scene: RoadScene, index: LaneIndex, city = false): RoadGeometry {
   const structure = new Mesh(), asphalt = new Mesh(), paint = new Mesh(), overlay = new Mesh()
   const lamps: number[][] = []
   const names = new Map(scene.roadSegments.map(s => [s.id, s.name]))
@@ -84,6 +85,7 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
       const inset = half - .12
       overlay.quad(at(a, inset, .13), at(b, inset, .13), at(b, -inset, .13), at(a, -inset, .13), WHITE, p.index,
         [a.s - mid, 0, b.s - mid, 0, b.s - mid, 1, a.s - mid, 1])
+      if (city) continue
       const deck = onDeck((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
       for (const side of [1, -1] as const) {
         if (side > 0 ? p.right : p.left) continue
@@ -112,6 +114,7 @@ export function buildRoads(scene: RoadScene, index: LaneIndex): RoadGeometry {
         if (!junction && !toll && !open) edgeLine(a, b, side)
       }
     }
+    if (city) continue
     if (p.left && !junction && !toll) {
       const s0: { x: number; y: number; z: number; dx: number; dy: number; dz: number } = { x: 0, y: 0, z: 0, dx: 1, dy: 0, dz: 0 }
       for (let s = 3; s + 3 < p.length; s += 12.2) { // 10 ft dash, 30 ft gap

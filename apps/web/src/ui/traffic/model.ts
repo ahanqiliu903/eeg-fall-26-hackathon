@@ -18,8 +18,16 @@ export function trafficClock(instant?: string): TrafficClock {
 
 export const hourLabel = (hour: number) => String(hour % 24).padStart(2, '0') + ':00'
 export const number = (value: number) => Math.round(value).toLocaleString('en-US')
+/** The only hours a profile covers, or null when it covers the whole day. Elsewhere a zero means unknown, not empty. */
+export function coveredHours(profile: TrafficProfileInfo): number[] | null {
+  const hours = profile.weekdayHourlyVehPerHour.flatMap((value, hour) => value > 0 ? [hour] : [])
+  return profile.basis === 'illustrative' && hours.length > 0 && hours.length < 24
+    && profile.weekendHourlyVehPerHour.every(value => value === 0) ? hours : null
+}
 export function modeledHour(profile: TrafficProfileInfo, clock: TrafficClock): number | null {
   if (clock.hour === null || clock.day === null) return null
+  const covered = coveredHours(profile)
+  if (covered && !(clock.day === 'weekday' && covered.includes(clock.hour))) return null
   return (clock.day === 'weekday' ? profile.weekdayHourlyVehPerHour : profile.weekendHourlyVehPerHour)[clock.hour] ?? null
 }
 

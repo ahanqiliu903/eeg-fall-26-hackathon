@@ -16,7 +16,9 @@ const shared = { pos: new Vector3(), target: new Vector3(), owner: null as objec
 const MOUSE_BUTTONS = { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }
 const TOUCH_ACTIONS = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }
 
-const CLOSEST = 22 // meters from the point looked at
+/** How the camera behaves on highways, and at the scale of two city blocks. Distances are metres from the point looked at. */
+const HIGHWAY = { closest: 22, farthest: 3600, lowest: 76, near: .6, lane: 260, vehicle: 130, fog: [2300, 1.6, 5200, 2.6], edge: 0 }
+const CITY = { closest: 5, farthest: 620, lowest: 86, near: .2, lane: 60, vehicle: 34, fog: [420, 1.5, 1500, 3], edge: 12 }
 const HOME = { dist: 900, tilt: 57, yaw: 24 } // degrees; tilt 0 looks straight down
 const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: number) => {
   const t = tiltDeg * MathUtils.DEG2RAD, y = yawDeg * MathUtils.DEG2RAD
@@ -25,6 +27,7 @@ const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: numbe
 
 export function CameraRig({ map }: { map: string }) {
   const { world, motion, live, twin } = useStage()
+  const scale = world.street ? CITY : HIGHWAY
   const camera = useThree(s => s.camera) as PerspectiveCamera
   const controls = useRef<Controls>(null)
   const me = useRef({}).current
@@ -107,14 +110,14 @@ export function CameraRig({ map }: { map: string }) {
         const level = Math.acos(MathUtils.clamp(off.y / dist, -1, 1)) < .08
         const yaw = Math.atan2(off.x, off.z) * MathUtils.RAD2DEG
         fly(spherical(from.target, dist, level ? HOME.tilt : .5, level ? HOME.yaw : yaw * 0), from.target.clone())
-      } else if (m.kind === 'zoom') near(from.target.clone(), MathUtils.clamp(dist * m.factor, CLOSEST, c.maxDistance))
+      } else if (m.kind === 'zoom') near(from.target.clone(), MathUtils.clamp(dist * m.factor, scale.closest, c.maxDistance))
       else if (m.kind === 'lane') {
         const p = world.index.byId.get(m.laneId)
-        if (p) { const s = samplePath(p, p.length / 2); near(new Vector3(s.x, s.y, s.z), Math.min(dist, 260)) }
-      } else if (m.kind === 'place') near(new Vector3(...m.at), Math.min(dist, 260))
+        if (p) { const s = samplePath(p, p.length / 2); near(new Vector3(s.x, s.y, s.z), Math.min(dist, scale.lane)) }
+      } else if (m.kind === 'place') near(new Vector3(...m.at), Math.min(dist, scale.lane))
       else {
         const t = motion.tracks.get(m.vehicleId)
-        if (t) near(new Vector3(t.pos.x, t.pos.y, t.pos.z), Math.min(dist, 130))
+        if (t) near(new Vector3(t.pos.x, t.pos.y, t.pos.z), Math.min(dist, scale.vehicle))
       }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -165,8 +168,8 @@ export function CameraRig({ map }: { map: string }) {
     if (wasPov.current) {
       wasPov.current = false
       camera.fov = originalFov.current
-      c.minDistance = CLOSEST
-      c.maxPolarAngle = 76 * MathUtils.DEG2RAD
+      c.minDistance = scale.closest
+      c.maxPolarAngle = scale.lowest * MathUtils.DEG2RAD
       c.enableDamping = !reducedMotion()
       camera.updateProjectionMatrix()
     }
@@ -178,7 +181,7 @@ export function CameraRig({ map }: { map: string }) {
     } else if (shared.owner !== me) {
       camera.position.copy(shared.pos); c.target.copy(shared.target)
     }
-    if (!twin) keys.step(camera.position, c.target, Math.min(dt, .1), reducedMotion())
+    if (!twin) keys.step(camera.position, c.target, Math.min(dt, .1), reducedMotion(), scale.lowest * MathUtils.DEG2RAD)
     if (!twin && view.tracking && live.selectedVehicleId) {
       const car = motion.tracks.get(live.selectedVehicleId)
       if (car && !car.leaving) {
@@ -192,16 +195,16 @@ export function CameraRig({ map }: { map: string }) {
     // Only the viewport being moved decides, since two designs can end in different places.
     if (shared.owner === me) {
       step.copy(c.target)
-      c.target.x = MathUtils.clamp(c.target.x, world.index.min[0], world.index.max[0])
-      c.target.z = MathUtils.clamp(c.target.z, world.index.min[1], world.index.max[1])
+      c.target.x = MathUtils.clamp(c.target.x, world.index.min[0] - scale.edge, world.index.max[0] + scale.edge)
+      c.target.z = MathUtils.clamp(c.target.z, world.index.min[1] - scale.edge, world.index.max[1] + scale.edge)
       camera.position.add(step.subVectors(c.target, step))
     }
     c.update()
     if (shared.owner === me) { shared.pos.copy(camera.position); shared.target.copy(c.target) }
     // Depth precision follows zoom, so painted lines do not flicker from far away.
-    const dist = camera.position.distanceTo(c.target), near = Math.max(.6, dist * .06)
+    const dist = camera.position.distanceTo(c.target), near = Math.max(scale.near, dist * .06)
     if (Math.abs(near - camera.near) > near * .1) { camera.near = near; camera.far = 9000 + dist * 4; camera.updateProjectionMatrix() }
-    if (scene.fog && 'near' in scene.fog) { scene.fog.near = 2300 + dist * 1.6; scene.fog.far = 5200 + dist * 2.6 }
+    if (scene.fog && 'near' in scene.fog) { scene.fog.near = scale.fog[0]! + dist * scale.fog[1]!; scene.fog.far = scale.fog[2]! + dist * scale.fog[3]! }
     if (!twin) {
       const deg = (Math.atan2(c.target.x - camera.position.x, camera.position.z - c.target.z) * MathUtils.RAD2DEG + 360) % 360
       if (Math.abs(deg - heading.current) > .5) { heading.current = deg; useViewStore.setState({ headingDeg: Math.round(deg) }) }
@@ -214,7 +217,7 @@ export function CameraRig({ map }: { map: string }) {
     panSpeed={panSensitivity} rotateSpeed={orbitSensitivity}
     mouseButtons={MOUSE_BUTTONS} touches={TOUCH_ACTIONS} screenSpacePanning={false}
     enableDamping={!reducedMotion()} dampingFactor={.12} zoomSpeed={.9 * zoomSensitivity * (invertScroll ? -1 : 1)}
-    minDistance={CLOSEST} maxDistance={3600} minPolarAngle={0} maxPolarAngle={76 * MathUtils.DEG2RAD}
+    minDistance={scale.closest} maxDistance={scale.farthest} minPolarAngle={0} maxPolarAngle={scale.lowest * MathUtils.DEG2RAD}
     onStart={startManualMove} />
 }
 const pan = { armed: false }

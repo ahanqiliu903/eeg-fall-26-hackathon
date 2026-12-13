@@ -29,15 +29,17 @@ export function useOverviewScene(summary: SceneSummary | null | undefined): Road
 
 const line = (points: Point[]) => 'M' + points.map(([x, y]) => `${x.toFixed(1)} ${(-y).toFixed(1)}`).join('L')
 const FIRST = { land: 'land', water: 'water', park: 'park', pier: 'pier', street: 'street', building: 'building', landmark: 'landmark', bridge: 'bridge' } as const
-const HIDDEN = new Set(['pyramid', 'place', 'camera_home', 'ferry', 'ship', 'barge'])
+const HIDDEN = new Set(['pyramid', 'place', 'camera_home', 'ferry', 'ship', 'barge', 'signal', 'stop', 'tree'])
+const SURFACE: Record<string, string | null> = { 'surface:bus': 'busway', 'surface:bike': 'bikeway', 'surface:roadway': 'roadway', 'surface:crosswalk': null }
 function kindClass(kind: string): string | null {
   const first = kind.split(':')[0]!
   if (HIDDEN.has(first)) return null
+  if (first === 'surface') return kind in SURFACE ? SURFACE[kind]! : 'sidewalk'
   if (first in FIRST) return FIRST[first as keyof typeof FIRST]
   return /water|bay|river/i.test(kind) ? 'water' : /runway|taxi|apron/i.test(kind) ? 'runway' : /rail/i.test(kind) ? 'rail'
     : /build|terminal|shed|hangar|warehouse/i.test(kind) ? 'building' : 'ground'
 }
-const ORDER = ['ground', 'water', 'land', 'park', 'runway', 'rail', 'street', 'pier', 'building', 'landmark', 'bridge']
+const ORDER = ['ground', 'water', 'land', 'park', 'runway', 'rail', 'street', 'pier', 'building', 'landmark', 'sidewalk', 'roadway', 'busway', 'bikeway', 'bridge']
 const OPEN = new Set(['rail', 'street', 'bridge'])
 const SMALLEST = 220 // m². Smaller footprints are under a few pixels here.
 
@@ -48,7 +50,8 @@ function signedArea(p: Point[]) {
 }
 
 interface Layer { key: string; kind: string; d: string; width?: number }
-interface Plan { ground: Layer[]; flat: [number, string][]; raised: [number, string][] }
+/** `close`: a few blocks rather than a highway, so curbs and lanes are wide enough to draw as they are. */
+interface Plan { close: boolean; ground: Layer[]; flat: [number, string][]; raised: [number, string][] }
 const plans = new WeakMap<RoadScene, Plan>()
 /** One path per kind: thousands of buildings would otherwise be thousands of elements. */
 export function planOf(scene: RoadScene): Plan {
@@ -80,6 +83,7 @@ export function planOf(scene: RoadScene): Plan {
     return [...byWidth].map(([w, d]) => [w, d.join('')])
   }
   const plan: Plan = {
+    close: layers.has('roadway'),
     ground: [...layers].map(([key, l]) => ({ key, kind: l.kind, width: l.width, d: l.d.join('') }))
       .sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)),
     flat: roads(false), raised: roads(true),
@@ -98,6 +102,10 @@ function boundsOf(scene: RoadScene) {
 
 /** The sign covers the left third, so the place worth seeing sits right of centre. */
 export function homeView(scene: RoadScene): string {
+  if (planOf(scene).close) {
+    const { x0, x1, y0, y1 } = boundsOf(scene), height = (y1 - y0) * .95, width = height * 1.6
+    return `${Math.round((x0 + x1) / 2 - width * .66)} ${Math.round(-(y0 + y1) / 2 - height / 2)} ${Math.round(width)} ${Math.round(height)}`
+  }
   const home = scene.scenery.find(s => s.kind === 'camera_home')
   if (home) {
     // A long corridor: widen until most of it shows beside the sign.
@@ -115,10 +123,10 @@ export function homeView(scene: RoadScene): string {
 /** Plan view drawn from the same centerlines the simulation drives on. */
 export function Overview({ scene }: { scene: RoadScene }) {
   const viewBox = useMemo(() => homeView(scene), [scene])
-  const { ground, flat, raised } = planOf(scene)
+  const { ground, flat, raised, close } = planOf(scene)
   return <svg className="overview" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {ground.map(g => <path key={g.key} className={`ov-${g.kind}`} d={g.d} strokeWidth={g.width} />)}
-    {[flat, raised].map((level, i) => <g key={i}>
+    {!close && [flat, raised].map((level, i) => <g key={i}>
       {level.map(([w, d]) => <path key={w} className="ov-casing" d={d} strokeWidth={w + 9} />)}
       {level.map(([w, d]) => <path key={w} className="ov-road" d={d} strokeWidth={w + 2.5} />)}
     </g>)}
@@ -131,10 +139,11 @@ export function MiniMap({ scene }: { scene: RoadScene }) {
     const { x0, x1, y0, y1 } = boundsOf(scene), w = Math.max(x1 - x0, (y1 - y0) * 2.2) * 1.12, h = w / 2.2
     return { viewBox: `${(x0 + x1 - w) / 2} ${(-y0 - y1 - h) / 2} ${w} ${h}`, weight: w / 100 }
   }, [scene])
-  const { ground, flat, raised } = planOf(scene)
+  const { ground, flat, raised, close } = planOf(scene)
+  const shown = close ? ['sidewalk', 'roadway', 'busway', 'bikeway', 'park', 'building', 'landmark'] : ['water', 'land', 'park', 'runway', 'bridge']
   return <svg className="mini-map" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    {ground.filter(g => ['water', 'land', 'park', 'runway', 'bridge'].includes(g.kind))
+    {ground.filter(g => shown.includes(g.kind))
       .map(g => <path key={g.key} className={`ov-${g.kind}`} d={g.d} strokeWidth={g.kind === 'bridge' ? weight * .8 : undefined} />)}
-    {[...flat, ...raised].map(([w, d], i) => <path key={`${i}-${w}`} className="ov-road" d={d} strokeWidth={weight} />)}
+    {!close && [...flat, ...raised].map(([w, d], i) => <path key={`${i}-${w}`} className="ov-road" d={d} strokeWidth={weight} />)}
   </svg>
 }

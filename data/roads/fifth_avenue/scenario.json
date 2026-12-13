@@ -1,0 +1,18 @@
+{
+  "id": "fifth_avenue",
+  "displayName": "Fifth Avenue — Rockefeller Center",
+  "region": "New York, New York",
+  "roadScene": "existing.scene.json",
+  "network": "existing.net.xml",
+  "demandProfileId": "fifth_avenue",
+  "provenance": "provenance.json",
+  "proposal": {
+    "roadScene": "proposal.scene.json",
+    "network": "proposal.net.xml"
+  },
+  "window": {
+    "startTimeISO": "2026-10-20T16:45:00-04:00",
+    "durationSec": 5400,
+    "openSec": 1200
+  }
+}

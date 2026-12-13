@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useThree } from '@react-three/fiber'
-import { Raycaster, Vector2, Vector3, Mesh } from 'three'
+import { Raycaster, Vector2, Vector3, Mesh, type PerspectiveCamera } from 'three'
 import { releaseOnPan } from './CameraRig'
 import { useStage } from './context'
 import { useViewStore } from '../render/view'
@@ -34,12 +34,16 @@ export function Picker({ onLaneClick, onVehicleClick }: { onLaneClick(id: string
     }
     const vehicleAt = (p: ReturnType<typeof at>) => {
       let best: string | null = null, d = VEHICLE_PX
+      const { fov } = camera as PerspectiveCamera
       for (const t of motion.tracks.values()) {
         if (t.leaving) continue
         v.set((t.pos.x + t.rear.x) / 2, t.pos.y + 1, (t.pos.z + t.rear.z) / 2).project(camera)
         if (v.z > 1) continue
         const q = Math.hypot((v.x + 1) / 2 * p.w - p.x, (1 - v.y) / 2 * p.h - p.y)
-        if (q < d) { d = q; best = t.id }
+        // Up close in the city a bus is far larger than the hit area, so its body counts too.
+        const body = world.street ? t.lengthM * .3 * p.h / (2 * Math.tan(fov * Math.PI / 360) * camera.position.distanceTo(v.set(t.pos.x, t.pos.y, t.pos.z))) : 0
+        const miss = Math.max(0, q - body) + (body ? q * .01 : 0)
+        if (miss < d) { d = miss; best = t.id }
       }
       return best
     }

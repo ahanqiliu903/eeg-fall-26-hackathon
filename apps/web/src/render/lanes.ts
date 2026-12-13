@@ -25,10 +25,11 @@ export interface LaneIndex {
 export function buildLaneIndex(scene: RoadScene): LaneIndex {
   const byId = new Map<string, LanePath>()
   const min: [number, number] = [Infinity, Infinity], max: [number, number] = [-Infinity, -Infinity]
+  const ahead = new Map(scene.lanes.map(l => [l.id, l.centerline]))
   const list = scene.lanes.map((lane, index) => {
     // Repeated points have no direction, so they are dropped before anything samples a tangent.
     const line = lane.centerline.filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1]![0], p[1] - a[i - 1]![1]) > 1e-3)
-    const clean = line.length > 1 ? line : lane.centerline
+    const clean = line.length > 1 ? line : stub(lane, ahead)
     const pts = new Float32Array(clean.length * 3), cum = new Float32Array(clean.length)
     clean.forEach(([e, n, u], i) => {
       pts.set([e, u, -n], i * 3)
@@ -54,6 +55,15 @@ export function buildLaneIndex(scene: RoadScene): LaneIndex {
     }
   }
   return { byId, list, min, max }
+}
+
+/** SUMO joins two edges with a lane of no length. It borrows the direction of the lane after it. */
+function stub(lane: Lane, lines: Map<string, Lane['centerline']>): Lane['centerline'] {
+  const at = lane.centerline[0]!, next = lines.get(lane.nextLaneIds[0] ?? '')
+  const a = next?.[0], b = next?.find(p => Math.hypot(p[0] - a![0], p[1] - a![1]) > 1e-3)
+  if (!a || !b) return lane.centerline
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) / .02
+  return [at, [at[0] + (b[0] - a[0]) / l, at[1] + (b[1] - a[1]) / l, at[2]]]
 }
 
 /** Signed distance from a's midpoint to b, positive when b is on the right of travel. */

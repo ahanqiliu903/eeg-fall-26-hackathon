@@ -66,6 +66,16 @@ it('does not claim String retrieval or measured counts when they are absent', ()
   expect(markup).not.toContain('calibrated from published observations')
 })
 
+it('says which hours are not modeled instead of drawing them as empty', () => {
+  const profile = fixture()
+  Object.assign(profile, { basis: 'illustrative', weekdayHourlyVehPerHour: Array.from({length: 24}, (_, h) => h === 17 ? 2551 : 0), weekendHourlyVehPerHour: Array(24).fill(0) })
+  const at = (instant: string) => renderToStaticMarkup(<TrafficProfileContent profile={profile} instant={instant} />)
+  expect(at('2026-10-20T17:05:00-04:00')).toContain('2,551')
+  expect(at('2026-10-20T17:05:00-04:00')).toContain('Only 17:00 to 18:00 on a weekday is modeled')
+  expect(at('2026-10-20T18:05:00-04:00')).toContain('<dd>Not modeled</dd>')
+  expect(at('2026-10-20T18:05:00-04:00')).not.toContain('traffic-line')
+})
+
 it('withholds String badge for evidence retrieved by another path', () => {
   const profile = fixture()
   profile.evidence[0]!.retrievedWith = null

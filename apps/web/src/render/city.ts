@@ -16,7 +16,7 @@ const WALL: Record<string, Color[]> = {
   steel: hex('#c6cdd1'),
 }
 const ROOF = hex('#8b857b', '#9d988e', '#706c67', '#a8a297', '#7e776d')
-const PYRAMID: Record<string, Color> = { copper: new Color('#79a894'), gold: new Color('#e0b63e') }
+const PYRAMID: Record<string, Color> = { copper: new Color('#79a894'), gold: new Color('#e0b63e'), stone: new Color('#c9c0ae') }
 const LAND = new Color('#a9a69b'), STREET = new Color('#686a6b'), PARK = new Color('#6d8052'), PIER = new Color('#b3a78f')
 const TILE = 640
 const EXPECTED = /^(land|park|pier|street:|building:|pyramid:|landmark:|bridge:|place$|camera_home$|ferry$|ship$|barge$)/
@@ -33,7 +33,8 @@ export class City {
   places: Place[] = []
   used = false
 
-  constructor(private blocked: (x: number, z: number, below: number) => boolean) {}
+  /** `tags` numbers buildings that can be cut away on their own. Their rooftop tanks then join the wall mesh. */
+  constructor(private blocked: (x: number, z: number, below: number) => boolean, private tags?: Map<string, number>, private churches?: Set<number>) {}
 
   /** Returns false for kinds this map does not know. */
   add(item: Item): boolean {
@@ -51,7 +52,7 @@ export class City {
       if (kind === 'land') this.flats.polygon(p, -.3, LAND)
       else if (kind === 'park') { this.flats.polygon(p, -.22, PARK); this.parks.push(p) }
       else if (kind === 'pier') { this.flats.polygon(p, item.heightM, PIER); this.walls(this.flats, p, -.4, item.heightM, PIER, false) }
-      else this.building(kind, style, p, base, item.heightM)
+      else this.building(kind, style, p, base, item.heightM, this.tags?.get(item.id))
     }
     return true
   }
@@ -59,11 +60,11 @@ export class City {
   private tile(p: Vector2[]) {
     const key = Math.floor(p[0]!.x / TILE) + ',' + Math.floor(p[0]!.y / TILE)
     let s = this.tiles.get(key)
-    if (!s) this.tiles.set(key, s = new Soup())
+    if (!s) { this.tiles.set(key, s = new Soup()); if (this.tags) s.tags = [] }
     return s
   }
   private walls(m: Soup, p: Vector2[], y0: number, y1: number, c: Color, windows: boolean) {
-    let u = Math.floor(Math.abs(p[0]!.x * 7 + p[0]!.y * 3)) % 40 * 10
+    let u = Math.floor(Math.abs(p[0]!.x * 7 + p[0]!.y * 3)) % 40 * 10 + (this.churches?.has(m.tag) ? 20000 : 0)
     for (let i = 0; i < p.length; i++) {
       const a = p[i]!, b = p[(i + 1) % p.length]!, l = a.distanceTo(b)
       m.quad([a.x, y0, -a.y], [b.x, y0, -b.y], [b.x, y1, -b.y], [a.x, y1, -a.y], c,
@@ -71,8 +72,9 @@ export class City {
       u += Math.ceil(l / 10) * 10 + 10
     }
   }
-  private building(kind: string, style: string, p: Vector2[], base: number, top: number) {
+  private building(kind: string, style: string, p: Vector2[], base: number, top: number, tag = 0) {
     const m = this.tile(p), y0 = base > 0 ? base : -.3
+    m.tag = tag
     const hash = Math.floor(Math.abs(Math.sin(p[0]!.x * 12.9 + p[0]!.y * 78.2) * 43758.5)), pick = <T,>(a: T[]) => a[hash % a.length]!
     const mid = p.reduce((s, q) => s.add(q), new Vector2()).divideScalar(p.length)
     if (kind === 'pyramid') {
@@ -81,6 +83,7 @@ export class City {
       return
     }
     if (base <= 0) { const key = Math.floor(mid.x / 100) + ',' + Math.floor(mid.y / 100), a = this.footprints.get(key); if (a) a.push(p); else this.footprints.set(key, [p]) }
+    if (kind === 'landmark' && style === 'rink') return this.rink(m, p, top)
     if (kind === 'landmark' && style === 'one_wtc') return this.oneWtc(m, p, mid, top)
     if (kind === 'landmark' && style === 'pier17') {
       this.walls(m, p, y0, top * .72, WALL.glass![0]!, true)
@@ -88,11 +91,23 @@ export class City {
       return m.polygon(p, top, new Color('#8fa873')) // the rooftop lawn and stage
     }
     if (style === 'steel') this.ripple(m, p, y0, top)
-    else this.walls(m, p, y0, top, pick(WALL[style] ?? WALL.city!), true)
+    else this.walls(m, p, y0, top, pick(WALL[style] ?? WALL.city!), !this.tags || top > 6) // statue bases have no windows
     m.polygon(p, top, pick(ROOF))
     const area = ShapeUtils.area(p)
     if (top > 17 && top < 90 && base <= 0 && area > 170 && area < 2500 && hash % 10 < 3 && style !== 'glass' && inside(p, mid.x, mid.y))
-      this.tanks.push([mid.x, top, -mid.y, hash % 6, 1 + hash % 4 * .12])
+      if (this.tags) bakeTank(m, mid.x, top, -mid.y, 1 + hash % 4 * .12)
+      else this.tanks.push([mid.x, top, -mid.y, hash % 6, 1 + hash % 4 * .12])
+  }
+  /** Ice inside a low rail, with a worn centre circle and lines. */
+  private rink(m: Soup, p: Vector2[], y: number) {
+    const ice = new Color('#dcecf3'), line = new Color('#8fb6cc'), rail = new Color('#e9e5da'), at = (q: Vector2, h: number): [number, number, number] => [q.x, h, -q.y]
+    const mid = p.reduce((s, q) => s.add(q), new Vector2()).divideScalar(p.length)
+    m.polygon(p, y, ice)
+    p.forEach((a, i) => { const b = p[(i + 1) % p.length]!; m.beam(at(a, y + .45), at(b, y + .45), .3, 1.1, rail) })
+    for (let i = 0; i < 24; i++) {
+      const c = (k: number, r: number) => at(new Vector2(mid.x + Math.cos(k / 12 * Math.PI) * r, mid.y + Math.sin(k / 12 * Math.PI) * r), y + .02)
+      m.quad(c(i, 4), c(i, 4.35), c(i + 1, 4.35), c(i + 1, 4), line)
+    }
   }
   /** 8 Spruce Street's folded steel skin. */
   private ripple(m: Soup, p: Vector2[], y0: number, top: number) {
@@ -173,6 +188,12 @@ export class City {
   }
 }
 
+const WOOD = new Color('#7a573f'), LOW = [[-3, -1], [-3, -1], [-3, -1]] // marks parts that vanish into a cut-away roof
+function bakeTank(m: Soup, x: number, y: number, z: number, scale: number) {
+  const g = tankGeometry().toNonIndexed(), p = g.attributes.position!
+  for (let i = 0; i < p.count; i += 3) m.tri([0, 1, 2].map(k => [x + p.getX(i + k) * scale, y + p.getY(i + k) * scale, z + p.getZ(i + k) * scale]), WOOD, LOW)
+  g.dispose()
+}
 /** Rooftop water tank: the small detail that says New York from low altitude. */
 export function tankGeometry(): BufferGeometry {
   const drum = new CylinderGeometry(2, 2, 3.6, 9); drum.translate(0, 5, 0)

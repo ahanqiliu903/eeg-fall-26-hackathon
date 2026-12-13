@@ -18,12 +18,11 @@ function at(originTime: string, elapsedSec: number) {
 }
 
 const formatMetric = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
-function Outcome({ metric, layout, window, stepSec }: {
-  metric: FifthOutcome; layout: LayoutId; window: string; stepSec: number
+function Outcome({ metric, layout, window }: {
+  metric: FifthOutcome; layout: LayoutId; window: string
 }) {
   const value = metric.values[layout]
   const other = metric.values[layout === 'existing' ? 'proposal' : 'existing']
-  const delta = metric.difference
   const hasValue = value !== null
   return <div className="fifth-outcome">
     <h3>{metric.label}</h3>
@@ -31,11 +30,8 @@ function Outcome({ metric, layout, window, stepSec }: {
     {other !== null && <p className="fifth-other-value">
       {layout === 'existing' ? 'Proposal' : 'Existing'} {formatMetric.format(other)} {metric.unit}
     </p>}
-    <p className="fifth-difference">{delta === null ? 'Comparison unavailable'
-      : delta === 0 ? `Little or no change · 0 ${metric.unit} difference`
-      : Math.abs(delta) <= stepSec ? 'Little or no change'
-      : `Proposal ${formatMetric.format(Math.abs(delta))} ${metric.unit} ${delta < 0 ? 'less' : 'more'}`}
-    </p>
+    <p className="fifth-difference">{metric.verdict}</p>
+    {metric.note && <p className="fifth-note">{metric.note}</p>}
     <p className="fifth-window">{count(metric.sampleSize)} matched {metric.cohort} · {window}</p>
     <p className="fifth-assumption">{metric.assumption}</p>
   </div>
@@ -78,7 +74,7 @@ function Playback({ pair, onBack }: { pair: FifthPair; onBack(): void }) {
     <header className="fifth-header">
       <button className="fifth-back" type="button" onClick={onBack}><ArrowLeft aria-hidden="true" /> Roads</button>
       <div className="fifth-heading">
-        <p>Fifth Avenue · 49th-51st</p>
+        <p>Fifth Avenue · 49th-51st · Recording</p>
         <h1>Compare this place</h1>
       </div>
       <div className="sign fifth-layouts">
@@ -120,7 +116,7 @@ function Playback({ pair, onBack }: { pair: FifthPair; onBack(): void }) {
           </span></p>
           <p>Proposal adds a southbound protected bike lane.</p>
         </div>
-        {pair.outcomes.map(metric => <Outcome key={metric.label} metric={metric} layout={layout} stepSec={pair.stepSec}
+        {pair.outcomes.map(metric => <Outcome key={metric.label} metric={metric} layout={layout}
           window={metric.windowSec
             ? `${formatTime(at(timeOriginISO, metric.windowSec[0]))} to ${formatTime(at(timeOriginISO, metric.windowSec[1]))} ET`
             : 'Window unavailable'} />)}
@@ -165,7 +161,7 @@ export default function FifthComparison({ onBack }: { onBack(): void }) {
   return <main className="fifth-page fifth-empty">
     <button className="fifth-back" type="button" onClick={onBack}><ArrowLeft aria-hidden="true" /> Roads</button>
     <h1>Compare this place</h1>
-    <p>Fifth Avenue · 49th-51st</p>
+    <p>Fifth Avenue · 49th-51st · Recording</p>
     {error ? <p role="alert">{error}</p> : <p role="status">Loading recorded layouts…</p>}
   </main>
 }

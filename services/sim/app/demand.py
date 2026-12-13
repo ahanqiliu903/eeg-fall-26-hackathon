@@ -62,9 +62,15 @@ def _fdr():
     return iter_releases
 
 
+def _fifth():
+    from .street import iter_releases
+    return iter_releases
+
+
 # Manifests may only name a profile listed here. Each loader returns
 # iter_releases(start_time, duration_sec, seed), imported on first use.
-PROFILES = {"turnpike14": _turnpike, "fdr_lower_manhattan": _fdr}
+PROFILES = {"turnpike14": _turnpike, "fdr_lower_manhattan": _fdr, "fifth_avenue": _fifth}
+FIXED = {"fifth_avenue"}  # one evening of trips from a file, whatever the provider
 
 
 def quality(profile: str = "turnpike14") -> str:
@@ -73,7 +79,7 @@ def quality(profile: str = "turnpike14") -> str:
     provider = os.getenv("INTERSTATE_DEMAND", "traffic")
     if provider not in {"synthetic", "traffic"}:
         raise ValueError("Unknown demand provider")
-    return "estimated" if provider == "traffic" else "synthetic"
+    return "estimated" if provider == "traffic" or profile in FIXED else "synthetic"
 
 
 def check_profile(profile: str):

@@ -2,6 +2,7 @@ import {
   ReplayManifest, StreetLayout, StreetReplay, unpack,
   type LayoutId, type ReplayActor,
 } from '@interstate/contracts'
+import { noteOf, verdictOf } from './results'
 import type { MapActor, MapCamera, MapGeometry, MapSignal, MapSurface } from './map'
 
 export type { LayoutId }
@@ -23,7 +24,8 @@ export type FifthOutcome = {
   sampleSize: number
   assumption: string
   values: Record<LayoutId, number | null>
-  difference: number | null
+  verdict: string
+  note: string | null
   windowSec: [number, number] | null
 }
 export type FifthPair = {
@@ -137,15 +139,16 @@ export function readPair(manifestData: unknown, files: Record<LayoutId, { layout
   if (!fixture && (registeredTime < startSec || registeredTime > endSec)) {
     throw new Error('The recording does not include the registered opening time of 5:05 p.m.')
   }
-  const selected = ['walk.crossing_wait', 'bike.trip_time']
+  const selected = ['walk.crossing_wait', 'bike.trip_time', 'car.trip_time']
   const outcomes = selected.map((id): FifthOutcome => {
     const result = manifest.results.find(entry => entry.id === id)
     if (!result) throw new Error(`The replay result ${id} is missing.`)
     const notes = result.assumptionIds.map(assumptionId => manifest.assumptions.find(a => a.id === assumptionId)?.text)
-    const mode = result.mode === 'walk' ? 'crossing observations' : 'cyclists'
+    const mode = { walk: 'crossing observations', bike: 'cyclists', bus: 'buses', car: 'cars', taxi: 'taxis' }[result.mode]
     return {
       label: result.label, unit: result.unit, cohort: mode, sampleSize: result.matched ?? 0,
-      values: { existing: result.existing.value, proposal: result.proposal.value }, difference: result.difference,
+      values: { existing: result.existing.value, proposal: result.proposal.value },
+      verdict: verdictOf(result), note: noteOf(result, manifest),
       windowSec: result.windowSec,
       assumption: notes[0] ?? 'Operating assumptions are listed under How this was modeled.',
     }
@@ -161,6 +164,16 @@ export function readPair(manifestData: unknown, files: Record<LayoutId, { layout
       'Inputs include September 2026 pedestrian counts, summer 2019 bicycle counts, 2017 vehicle counts and October 2026 MTA schedules.',
     cohortNote: 'Outcomes compare matched observations. The sample size appears beside each value.',
   }
+}
+
+/** The bytes must be the ones the manifest was written for. An altered recording is not shown. */
+export async function readChecked(file: string, bytes: ArrayBuffer, sha256: string): Promise<unknown> {
+  if (!globalThis.crypto?.subtle) throw new Error('This browser can check the recording only on a secure (https) page, so it is not shown.')
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  if (Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('') !== sha256) {
+    throw new Error(`The recording file ${file} does not match its manifest, so it is not shown.`)
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
 }
 
 export async function loadFifthPair(signal: AbortSignal): Promise<FifthPair> {
@@ -180,15 +193,15 @@ export async function loadFifthPair(signal: AbortSignal): Promise<FifthPair> {
     throw new Error('The two layouts have different demand hashes. The comparison is unavailable.')
   }
   const manifest = ReplayManifest.parse(raw)
-  async function readFile(file: string): Promise<unknown> {
+  async function readFile(file: string, sha256: string): Promise<unknown> {
     if (!file.endsWith('.json')) throw new Error('The replay manifest has an invalid filename.')
     const response = await fetchJSON(location + file)
     if (!response.ok) throw new Error(`The Fifth Avenue file ${file} failed to load.`)
-    return response.json()
+    return readChecked(file, await response.arrayBuffer(), sha256)
   }
   async function readLayout(id: LayoutId) {
     const record = manifest.layouts[id]
-    const [layout, replay] = await Promise.all([readFile(record.layoutFile), readFile(record.replayFile)])
+    const [layout, replay] = await Promise.all([readFile(record.layoutFile, record.layoutFileSha256), readFile(record.replayFile, record.replayFileSha256)])
     return { layout, replay }
   }
   const [existing, proposal] = await Promise.all([readLayout('existing'), readLayout('proposal')])

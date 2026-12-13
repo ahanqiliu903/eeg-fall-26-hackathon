@@ -6,17 +6,22 @@ const BLANK = [[-1, -1], [-1, -1], [-1, -1]]
 /** Loose triangles for one merged static mesh, in Three.js space. */
 export class Soup {
   pos: number[] = []; col: number[] = []; uv: number[] = []
+  /** Set to mark the triangles that follow with `tag`, which shaders read as `aTag`. */
+  tags: number[] | null = null
+  tag = 0
   tri(p: number[][], c: Color, uv: number[][] = BLANK) {
+    this.tags?.push(this.tag, this.tag, this.tag)
     for (let i = 0; i < 3; i++) { this.pos.push(...p[i]!); this.col.push(c.r, c.g, c.b); this.uv.push(...uv[i]!) }
   }
   quad(a: number[], b: number[], c: number[], d: number[], color: Color, uv?: number[][]) {
     this.tri([a, b, c], color, uv && [uv[0]!, uv[1]!, uv[2]!]); this.tri([a, c, d], color, uv && [uv[0]!, uv[2]!, uv[3]!])
   }
   /** Flat polygon facing up. Points are east, north. */
-  polygon(p: Vector2[], y: number, c: Color) {
+  polygon(p: Vector2[], y: number, c: Color, uv?: (p: Vector2) => number[]) {
     for (const t of ShapeUtils.triangulateShape(p, [])) {
       const v = t.map(i => [p[i]!.x, y, -p[i]!.y])
-      this.tri(ShapeUtils.area([p[t[0]!]!, p[t[1]!]!, p[t[2]!]!]) > 0 ? v : v.reverse(), c)
+      const at = uv && t.map(i => uv(p[i]!)), up = ShapeUtils.area([p[t[0]!]!, p[t[1]!]!, p[t[2]!]!]) > 0
+      this.tri(up ? v : v.reverse(), c, up ? at : at?.reverse())
     }
   }
   /** Square-section bar from a to b. `side` fixes its roll and is needed for vertical bars. */
@@ -44,6 +49,7 @@ export class Soup {
     g.setAttribute('position', new BufferAttribute(new Float32Array(this.pos), 3))
     g.setAttribute('color', new BufferAttribute(new Float32Array(this.col), 3))
     g.setAttribute('uv', new BufferAttribute(new Float32Array(this.uv), 2))
+    if (this.tags) g.setAttribute('aTag', new BufferAttribute(new Float32Array(this.tags), 1))
     g.computeVertexNormals()
     return g
   }

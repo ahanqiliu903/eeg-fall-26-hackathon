@@ -3,6 +3,7 @@
 No requests to String or official websites occur on this path. Source refresh
 is a separate manual task and the app remains usable with an empty source cache.
 """
+from datetime import timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -18,7 +19,30 @@ FILES = {
     'fdr_lower_manhattan': ('data/traffic/fdr_lower_manhattan/demand_profiles.json',
                           'data/traffic/fdr_lower_manhattan/od_daily.csv', 'tools/traffic/fdr/schedule.py',
                           'tools/traffic/schedule.py'),
+    'fifth_avenue': ('data/traffic/fifth_avenue/trips.json', 'data/traffic/fifth_avenue/vehicle-counts.csv',
+                     'data/traffic/fifth_avenue/bus-service.json', 'tools/traffic/fifth/schedule.py'),
 }
+COUNTS = 'https://data.cityofnewyork.us/Transportation/Automated-Traffic-Volume-Counts/7ym2-wayt/data'
+# Read by hand from the city's open data and kept in vehicle-counts.csv. See SOURCES.md there.
+FIFTH_COUNTS = [
+    dict(id='atr-27347-35846', value=1097., direction='Southbound', segment='Fifth Avenue, East 52nd to East 51st Street',
+         evidenceNote='Tuesday, December 12, 2017, 5 to 6 p.m., all motor vehicles. The median of five weekdays, '
+                      '1,056 to 1,251. Sets how many vehicles the model sends in from the north.'),
+    dict(id='atr-27335-127616', value=626., direction='Westbound', segment='East 49th Street, between Lexington Avenue and the alley',
+         evidenceNote='Thursday, November 30, 2017, 5 to 6 p.m., all motor vehicles. Outside this map. The model '
+                      'assumes 49th and 51st Streets carry about as much at Fifth.'),
+]
+FIFTH_ASSUMPTIONS = [
+    'Only one hour is modeled, a fall Tuesday from 5 to 6 p.m. Every other hour is shown as zero because nothing is '
+    'known about it here, not because the street is empty. The same goes for the weekend chart.',
+    'The chart counts cars and buses asking to enter, not those that got in. People on foot and bikes are not in it.',
+    'The 4:45 to 5 p.m. warm-up repeats a quarter of that hour to fill the street. It is left out of the chart.',
+    'Cars follow historic city counts from December 2017, less the scheduled buses. They are not a count of 2026 traffic.',
+    'No count exists for 49th, 50th and 51st Streets at Fifth. Their traffic comes from counts near Lexington Avenue, '
+    'and the share of cars that turn is assumed.',
+    'Buses follow the MTA timetable for Tuesday, October 20, 2026. Each stop takes an assumed 20 seconds.',
+    'Both layouts get exactly the same trips. Nobody changes route, time or mode because of the street or an incident.',
+]
 
 
 def fingerprint(scenario):
@@ -34,6 +58,12 @@ def fingerprint(scenario):
 
 
 def _profiles(scenario):
+    if scenario.profile == 'fifth_avenue':
+        from .street import MEASURED_SEC, load_trips, motor_trips
+        trips, start, _ = load_trips()
+        hour = (start + timedelta(seconds=MEASURED_SEC)).hour
+        known = sum(r.departSec >= MEASURED_SEC for r in motor_trips(trips))
+        return [known if h == hour else 0 for h in range(24)], [0] * 24
     if demand.quality(scenario.profile) == 'synthetic':
         lanes = sum(len(p.laneIds) * demand.FEEDER_FACTOR.get(p.id, 1)
                     for p in scenario.scene.portals if p.kind == 'entry')
@@ -79,11 +109,26 @@ def _evidence(road_id):
     return evidence[:2]
 
 
+def _fifth_info(scenario, weekday, weekend, before):
+    evidence = [TrafficEvidence(sourceName='NYC DOT Automated Traffic Volume Counts', sourceUrl=COUNTS, sourceYear=2017,
+                                retrievedAt='2026-12-13T00:00:00-05:00', retrievedWith=None, quality='observed',
+                                metric='hourly_count', units='vehicles per hour', **count) for count in FIFTH_COUNTS]
+    return TrafficProfileInfo(
+        roadId=scenario.id, roadName=scenario.manifest.displayName, profileId=scenario.profile,
+        basis='illustrative', metricLabel='Requested cars and buses',
+        scope='Fifth Avenue from the north and 49th, 50th and 51st Streets, in their one-way directions. Vehicles per hour.',
+        weekdayHourlyVehPerHour=weekday, weekendHourlyVehPerHour=weekend, assumptions=FIFTH_ASSUMPTIONS,
+        evidence=evidence, retrievedAt=evidence[0].retrievedAt, modelFingerprint=before,
+    )
+
+
 def build_info(scenario):
     before = fingerprint(scenario)
     weekday, weekend = _profiles(scenario)
     if fingerprint(scenario) != before:
         raise ValueError('Demand inputs changed while reading the profile')
+    if scenario.profile == 'fifth_avenue':
+        return _fifth_info(scenario, weekday, weekend, before)
     synthetic = demand.quality(scenario.profile) == 'synthetic'
     evidence = _evidence(scenario.id)
     assumptions = [

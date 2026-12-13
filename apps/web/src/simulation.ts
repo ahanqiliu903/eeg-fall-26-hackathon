@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { z } from 'zod'
 import {
   CommandAck, RoadScene, SceneSummary, SessionInfo, SessionRequest,
-  SimulationCommand, SimulationSnapshot, type CommandInput,
+  SimulationCommand, SimulationSnapshot, type CommandInput, type LayoutId,
 } from '@interstate/contracts'
 
 export interface SceneProps {
@@ -75,9 +75,10 @@ async function request<T>(path: string, schema: z.ZodType<T>, body?: unknown): P
   return schema.parse(await res.json())
 }
 
-/** A compiled design brings its own roads. Without one, the base map's. */
-export const loadScene = (sceneId: string, bundleId?: string): Promise<RoadScene> =>
-  request(bundleId ? `/api/bundles/${pathId(bundleId)}/scene` : '/api/scenes/' + pathId(sceneId), RoadScene)
+/** A compiled design brings its own roads. Without one, the base map's, in the given layout where a road has two. */
+export const loadScene = (sceneId: string, bundleId?: string, layout?: LayoutId): Promise<RoadScene> =>
+  request(bundleId ? `/api/bundles/${pathId(bundleId)}/scene`
+    : '/api/scenes/' + pathId(sceneId) + (layout ? `?layout=${layout}` : ''), RoadScene)
 
 /** The server also answers 503 when an engine crashes on startup. Closing the old run would not help there. */
 const isFull = (e: unknown) => e instanceof HttpError && e.status === 503 && !/startup failed/i.test(e.detail)
@@ -215,7 +216,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => {
       set({ status: 'loading' })
       try {
         const body = SessionRequest.parse(input)
-        const scene = await loadScene(body.sceneId, body.bundleId)
+        const scene = await loadScene(body.sceneId, body.bundleId, body.layout)
         if (token !== generation) return
         const session = await request('/api/sessions', SessionInfo, body)
         if (token !== generation) return void release(session)
@@ -240,7 +241,7 @@ export const useSimulationStore = create<SimulationState>((set, get) => {
       let session: SessionInfo | undefined, fetched: RoadScene
       try {
         const body = SessionRequest.parse(input)
-        fetched = await loadScene(body.sceneId, body.bundleId)
+        fetched = await loadScene(body.sceneId, body.bundleId, body.layout)
         if (token !== generation) return 'superseded'
         const open = () => request('/api/sessions', SessionInfo, body)
         session = await open().catch(async error => {

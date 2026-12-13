@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { id, ids, instant, nonnegative, point, positive, quality, seed, speed, uint, vehicleClass } from './primitives'
 import { ContentHash, MovementCounts, ObjectiveProgress, TrafficAlert } from './construction'
+import { layoutId, travelMode } from './replay'
 export * from './construction'
 export * from './replay'
 
@@ -60,12 +61,29 @@ export const SimulationEvent = z.strictObject({
 }).refine(e => e.type !== 'AIRCRAFT_OBSTRUCTION' || e.fictional)
   .refine(e => e.type !== 'HARD_BRAKE' || e.vehicleId !== undefined)
 export type SimulationEvent = z.infer<typeof SimulationEvent>
+// City streets also carry people on foot, bicycles and signals. Only roads that have them send these.
+export const Cyclist = z.strictObject({ id, x: z.number(), y: z.number(), yaw: z.number(), speedMps: nonnegative })
+export type Cyclist = z.infer<typeof Cyclist>
+/** [id, east, north, yaw], front center. There can be a thousand, so they are kept short. */
+export const Walker = z.tuple([id, z.number(), z.number(), z.number()])
+export type Walker = z.infer<typeof Walker>
+/** G or g is go (g must yield), y is clearing, r is stop. `id` names a `signal:` scenery item. */
+export const SignalState = z.strictObject({ id, state: z.enum(['G', 'g', 'y', 'r']) })
+export type SignalState = z.infer<typeof SignalState>
+/** So far, for trips requested since the measured hour began. Means are null until somebody finishes. */
+export const ModeProgress = z.strictObject({
+  mode: travelMode, requested: uint, arrived: uint, waitingToEnter: uint,
+  meanTripSec: nonnegative.nullable(), meanCrossingWaitSec: nonnegative.nullable(),
+})
+export type ModeProgress = z.infer<typeof ModeProgress>
 export const SimulationSnapshot = z.strictObject({
   scenarioId: id, simTimeISO: instant, simSec: uint, speedTarget: speed,
   catchingUp: z.boolean(), vehicles: z.array(VehicleState).max(5000),
   laneState: z.array(LaneState).max(50000), metrics: Metrics, events: z.array(SimulationEvent).max(128),
   movements: z.array(MovementCounts).max(65536).optional(), alerts: z.array(TrafficAlert).max(65536).optional(),
   objectiveProgress: z.array(ObjectiveProgress).max(128).optional(),
+  walkers: z.array(Walker).max(5000).optional(), cyclists: z.array(Cyclist).max(5000).optional(),
+  signals: z.array(SignalState).max(512).optional(), modes: z.array(ModeProgress).max(5).optional(),
 })
 export type SimulationSnapshot = z.infer<typeof SimulationSnapshot>
 export const ExperimentDefinition = z.strictObject({
@@ -90,15 +108,20 @@ export type SimulationCommand = z.infer<typeof SimulationCommand>
 type Input<T> = T extends unknown ? Omit<T, keyof typeof envelope> : never
 export type CommandInput = Input<SimulationCommand>
 
-export const SceneSummary = z.strictObject({ id, name: id, version: id, quality })
+/** `layouts`: the road exists in these versions and a comparison shows one beside the other.
+ * `window`: its only prepared period. `openSec` is where a visitor should join, after the warm-up. */
+export const SceneSummary = z.strictObject({
+  id, name: id, version: id, quality, layouts: z.array(layoutId).min(2).max(2).optional(),
+  window: z.strictObject({ startTimeISO: instant, durationSec: uint.min(1), openSec: uint }).optional(),
+})
 export type SceneSummary = z.infer<typeof SceneSummary>
 export const SessionRequest = z.strictObject({
   sceneId: id, seed, startTimeISO: instant, speedTarget: speed, compare: z.boolean().optional(),
-  bundleId: ContentHash.optional(), referenceBundleId: ContentHash.optional(), testId: id.optional(),
+  layout: layoutId.optional(), bundleId: ContentHash.optional(), referenceBundleId: ContentHash.optional(), testId: id.optional(),
 })
 export type SessionRequest = z.infer<typeof SessionRequest>
 export const SessionInfo = z.strictObject({
-  scenarioId: id, sceneId: id, sceneVersion: id, baselineId: id.optional(),
+  scenarioId: id, sceneId: id, sceneVersion: id, baselineId: id.optional(), layout: layoutId.optional(),
   odScheduleHash: z.string().regex(/^[a-f0-9]{64}$/).optional(), demandQuality: quality.optional(),
   bundleId: ContentHash.optional(), referenceBundleId: ContentHash.optional(), referenceSceneVersion: id.optional(),
 })

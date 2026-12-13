@@ -5,6 +5,8 @@ import { useSimulationStore } from '../simulation'
 import { frameAt, useTwinStore } from './compare/twin'
 import { useControl } from './control'
 import { NO_VALUE, count, duration, mph } from './format'
+import { StreetResults } from './fifth/StreetResults'
+import { useEvening } from './fifth/streets'
 import { trafficQualifier } from './Home'
 
 interface Row {
@@ -78,7 +80,9 @@ export function MetricsPanel() {
   const quality = useSimulationStore(s => s.session?.demandQuality ?? s.scenes.find(x => x.id === s.session?.sceneId)?.quality)
   const frames = useTwinStore(s => s.frames)
   const { metricsOpen, compare } = useControl()
+  const evening = useEvening()
   if (!metricsOpen) return null
+  if (evening) return <StreetResults />
   const baseline = compare === 'on' && snapshot ? frameAt(frames, snapshot.simSec).snapshot?.metrics ?? null : undefined
   const m = snapshot?.metrics
   return <section className="sign metrics" data-compare={baseline !== undefined || undefined} aria-label="Traffic metrics">

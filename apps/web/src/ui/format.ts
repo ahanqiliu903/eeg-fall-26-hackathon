@@ -1,7 +1,7 @@
 import type { RoadScene, SimulationEvent, SimulationSnapshot } from '@interstate/contracts'
 import { isCarRollover } from '../render/traits'
 
-// Everything here is in New York time, which covers both roads, whatever the viewer's browser is set to.
+// Everything here is in New York time, which covers every road, whatever the viewer's browser is set to.
 const ZONE = 'America/New_York'
 const part = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-US', { timeZone: ZONE, ...options })
@@ -81,6 +81,7 @@ export function roadIndex(scene: RoadScene): { name: string; laneId: string }[] 
   const lanes = new Map(scene.lanes.map(l => [l.id, l]))
   const best = new Map<string, { laneId: string; length: number }>()
   for (const segment of scene.roadSegments) {
+    if (segment.id.startsWith(':')) continue // inside a junction, so not a road anybody looks for
     const lane = lanes.get(segment.laneIds[0]), name = segment.name === segment.id ? NEW_ROAD : segment.name
     if (lane && lane.lengthM > (best.get(name)?.length ?? 0))
       best.set(name, { laneId: lane.id, length: lane.lengthM })

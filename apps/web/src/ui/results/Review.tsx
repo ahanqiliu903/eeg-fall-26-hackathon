@@ -7,6 +7,8 @@ import { useViewStore, type Mark } from '../../render/view'
 import { useSimulationStore } from '../../simulation'
 import { useTwinStore } from '../compare/twin'
 import { useControl } from '../control'
+import { StreetBar } from '../fifth/StreetBar'
+import { STREETS, useEvening } from '../fifth/streets'
 import { formatTime } from '../format'
 import { scenarioOf } from '../scenarios'
 import { ActionBar, type Mode } from './ActionBar'
@@ -66,9 +68,10 @@ function Problems({ snapshot, scene, base }: { snapshot: SimulationSnapshot; sce
   const otherScene = useTwinStore(s => s.referenceScene) ?? scene
   const alerts = snapshot.alerts ?? report?.alerts ?? [], otherAlerts = other?.alerts?.filter(a => a.onsetSec <= snapshot.simSec) ?? []
   useMarks(alerts, otherAlerts, snapshot.simSec)
-  const rows = rowsOf(alerts, [scene, base], snapshot, 'main')
+  const rows = rowsOf(alerts, [scene, base], snapshot, 'main'), evening = useEvening()
+  const [right, left] = evening ? [STREETS.proposal.name, STREETS.existing.name] : ['Right side', 'Left side']
   return <ProblemList key={String(comparing || building)} folded={comparing || building}
-    groups={comparing ? [{ label: 'Right side', rows }, { label: 'Left side', rows: rowsOf(otherAlerts, [otherScene, base], snapshot, 'reference') }] : [{ label: null, rows }]} />
+    groups={comparing ? [{ label: right!, rows }, { label: left!, rows: rowsOf(otherAlerts, [otherScene, base], snapshot, 'reference') }] : [{ label: null, rows }]} />
 }
 
 function Goal({ snapshot, scene, base }: { snapshot: SimulationSnapshot; scene: RoadScene; base: RoadScene | null }) {
@@ -88,6 +91,11 @@ function Goal({ snapshot, scene, base }: { snapshot: SimulationSnapshot; scene: 
 
 /** The bottom centre of the screen: what state the roads are in, and the one thing to do next. */
 export function NextStep() {
+  const evening = useEvening()
+  return evening ? <StreetBar evening={evening} /> : <RoadStep />
+}
+
+function RoadStep() {
   const { stage, error: failure, sent, note, tested, earlier, until } = useRetest()
   const { mapId, scene, snapshot, status, scenes } = useSimulationStore()
   const { compare, eventsOpen, request } = useControl()

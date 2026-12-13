@@ -131,6 +131,8 @@ class Engine:
     an error unless `strict` is off, as it is for redesigns.
     """
 
+    _barrier = "b"  # how the SUMO ids of obstructions begin, unlike those of trips
+
     def __init__(self, scene: RoadScene, net_path: Path, releases: tuple[TripRelease, ...],
                  start_time: datetime, seed: int, scenario_id: str,
                  routing: str = "fastest", strict: bool = True):
@@ -168,13 +170,23 @@ class Engine:
         self._tmp = TemporaryDirectory(prefix="interstate-")
         try:
             routes = Path(self._tmp.name) / "schedule.rou.xml"
-            self.routes, self._free_flow = _routes(scene, self._net, releases, routes, seed, strict)
-            self._launch(net_path, routes, ROUTING[routing])
+            self.routes, self._free_flow = self._plan(scene, routes, strict)
+            self._launch(self._options(net_path, routes, routing))
+            self._subscribe()
         except BaseException:
             self.close()
             raise
 
-    def _launch(self, net_path, routes, options):
+    def _plan(self, scene, path, strict):
+        return _routes(scene, self._net, self._releases, path, self._seed, strict)
+
+    def _options(self, net_path, routes, routing):
+        return ["-n", str(net_path), "-r", str(routes), "--seed", str(self._seed),
+                "--step-length", "1", "--route-steps", "120", "--max-num-vehicles", "5000",
+                "--time-to-teleport", "-1", "--max-depart-delay", "-1", "--collision.action", "warn",
+                *ROUTING[routing]]
+
+    def _launch(self, options):
         # TraCI's module globals are intentionally unused. Serialize the socket
         # reservation until SUMO binds it, then let scenarios run independently.
         with _START:
@@ -182,10 +194,7 @@ class Engine:
             if not port:
                 raise RuntimeError("No local TraCI port available")
             self._proc = Popen([
-                sumolib.checkBinary("sumo"), "-n", str(net_path), "-r", str(routes),
-                "--remote-port", str(port), "--seed", str(self._seed),
-                "--step-length", "1", "--route-steps", "120", "--max-num-vehicles", "5000",
-                "--time-to-teleport", "-1", "--max-depart-delay", "-1", "--collision.action", "warn",
+                sumolib.checkBinary("sumo"), "--remote-port", str(port),
                 "--no-step-log", "--no-warnings", *options,
             ], stdout=DEVNULL)
             deadline = monotonic() + 10
@@ -200,25 +209,40 @@ class Engine:
         c = self._conn
         if c.getVersion()[1] != "SUMO 1.29.0":
             raise RuntimeError("SUMO 1.29.0 is required")
+        self._anchor, self._view = [n.getID() for n in self._net.getNodes()[:2]]
+        self._radius = self._net.getBBoxDiameter() + 100
+
+    def _subscribe(self):
+        c = self._conn
         c.simulation.subscribe([tc.VAR_DEPARTED_VEHICLES_IDS, tc.VAR_ARRIVED_VEHICLES_IDS])
         # Poll halting counts on every physics tick. Avoid decoding thousands
         # of vehicle poses during ticks which have no rendered frame.
-        self._anchor, self._view = [n.getID() for n in self._net.getNodes()[:2]]
-        self._radius = self._net.getBBoxDiameter() + 100
         c.junction.subscribeContext(self._anchor, tc.CMD_GET_LANE_VARIABLE,
                                     self._radius, [tc.LAST_STEP_VEHICLE_HALTING_NUMBER])
 
+    def _index(self, vid):
+        """Which release a SUMO vehicle belongs to."""
+        return int(vid[1:])
+
+    def _length(self, trip):
+        return FLEET[trip.vehicleClass][0]
+
     def _read_vehicles(self, *variables):
-        """(vehicle, lane, *values) for each vehicle on the road, obstructions included.
+        """(vehicle, lane, *values) for each vehicle on the road, obstructions included."""
+        return self._read(tc.CMD_GET_VEHICLE_VARIABLE, tc.VAR_LANE_ID, *variables)
+
+    def _read(self, domain, place, *variables, near=None, radius=None):
+        """(id, place, *values) for everything of one kind, or only what is close to junction `near`.
 
         Equivalent to a context subscription, but TraCI's own decoder spends longer
         on a frame than SUMO does on a step. The layout is that of the pinned 1.29.
         """
         c = self._conn
-        result = c._sendCmd(tc.CMD_SUBSCRIBE_JUNCTION_CONTEXT, (tc.INVALID_DOUBLE_VALUE,) * 2, self._view,
-                            "uD" + "u" * (len(variables) + 2), tc.CMD_GET_VEHICLE_VARIABLE, self._radius,
-                            len(variables) + 1, *variables, tc.VAR_LANE_ID)
-        c.junction.unsubscribeContext(self._view, tc.CMD_GET_VEHICLE_VARIABLE, self._radius)
+        near, radius = near or self._view, radius or self._radius
+        result = c._sendCmd(tc.CMD_SUBSCRIBE_JUNCTION_CONTEXT, (tc.INVALID_DOUBLE_VALUE,) * 2, near,
+                            "uD" + "u" * (len(variables) + 2), domain, radius,
+                            len(variables) + 1, *variables, place)
+        c.junction.unsubscribeContext(near, domain, radius)
         result.readLength()
         result.read("!B")
         result.readString()
@@ -245,7 +269,7 @@ class Engine:
         for trip_id, vid in list(self._active.items()):
             if vid not in running:
                 del self._active[trip_id], self._entered[vid]
-                self._removed[_key(self._releases[int(vid[1:])])] += 1
+                self._removed[_key(self._releases[self._index(vid)])] += 1
         if present != len(self._active):
             raise RuntimeError("Vehicles do not match the trips on the road")
 
@@ -254,7 +278,7 @@ class Engine:
         traffic = defaultdict(list)
         present = 0
         for vid, lane_id, at, speed in self._read_vehicles(tc.VAR_LANEPOSITION, tc.VAR_SPEED):
-            if not vid.startswith("b"):
+            if not vid.startswith(self._barrier):
                 traffic[lane_id].append((at, speed))
                 present += 1
         self._reconcile(present)
@@ -301,7 +325,7 @@ class Engine:
             c.route.add(route_id, [edge])
             self._block_routes[edge] = route_id
         self._block_seq += 1
-        barrier = f"b{self._block_seq}"
+        barrier = f"{self._barrier}{self._block_seq}"
         # Slow admission until SUMO can safely place a stationary object in a
         # gap. Normal safe insertion and braking checks stay on throughout.
         c.lane.setMaxSpeed(lane_id, .1)
@@ -332,37 +356,55 @@ class Engine:
             for lane_id in event.affectedLaneIds:
                 self._remove(lane_id)
 
-    def apply(self, command: SimulationCommand):
+    def concerns(self, command: SimulationCommand) -> bool:
+        """Whether the vehicle or event that a command names is on this road now."""
+        p = command.payload
+        if command.type == "HARD_BRAKE":
+            return p.vehicleId in self._active
+        return command.type != "CLEAR" or not p.eventId or p.eventId in self._events
+
+    def _edge_lanes(self, lane_id):
+        return [l.getID() for l in self._net.getLane(lane_id).getEdge().getLanes()]
+
+    def check(self, command: SimulationCommand) -> list[str]:
+        """The lanes a command would affect. Raises ValueError when it cannot be applied."""
         if command.scenarioId != self._scenario_id:
             raise ValueError("Command targets a different session")
         kind, p = command.type, command.payload
         if kind == "SET_SPEED":
+            return []
+        if kind == "CLEAR":
+            if not self.concerns(command):
+                raise ValueError("Event is not active")
+            return []
+        if len(self._events) >= 128 or command.commandId in self._events:
+            raise ValueError("Duplicate event or too many incidents")
+        if kind == "HARD_BRAKE":
+            if not self.concerns(command) or any(e.vehicleId == p.vehicleId for e in self._events.values()):
+                raise ValueError("Vehicle unavailable")
+            return [self._conn.vehicle.getLaneID(self._active[p.vehicleId])]
+        if p.laneId not in self._lanes or p.laneId.startswith(":"):
+            raise ValueError("Select a non-junction lane")
+        affected = self._edge_lanes(p.laneId) if kind == "AIRCRAFT_OBSTRUCTION" else [p.laneId]
+        if any(l not in self._lanes or l in self._blocks or self._lanes[l].lengthM < 10 for l in affected):
+            raise ValueError("Lane too short, unavailable or already obstructed")
+        return affected
+
+    def apply(self, command: SimulationCommand):
+        affected = self.check(command)
+        kind, p = command.type, command.payload
+        if kind == "SET_SPEED":
             return
         if kind == "CLEAR":
-            if p.eventId and p.eventId not in self._events:
-                raise ValueError("Event is not active")
             for key in [p.eventId] if p.eventId else list(self._events):
                 self._clear(key)
             return
-        if len(self._events) >= 128 or command.commandId in self._events:
-            raise ValueError("Duplicate event or too many incidents")
         vehicle_id = None
         if kind == "HARD_BRAKE":
             vehicle_id = p.vehicleId
-            if vehicle_id not in self._active or any(e.vehicleId == vehicle_id for e in self._events.values()):
-                raise ValueError("Vehicle unavailable")
-            target = self._active[vehicle_id]
-            affected = [self._conn.vehicle.getLaneID(target)]
             # SUMO retains its standard speed mode, including maximum deceleration.
-            self._conn.vehicle.slowDown(target, 0., float(p.durationSec))
+            self._conn.vehicle.slowDown(self._active[vehicle_id], 0., float(p.durationSec))
         else:
-            if p.laneId not in self._lanes or p.laneId.startswith(":"):
-                raise ValueError("Select a non-junction lane")
-            affected = [p.laneId]
-            if kind == "AIRCRAFT_OBSTRUCTION":
-                affected = [l.getID() for l in self._net.getLane(p.laneId).getEdge().getLanes()]
-            if any(l not in self._lanes or l in self._blocks or self._lanes[l].lengthM < 10 for l in affected):
-                raise ValueError("Lane too short, unavailable or already obstructed")
             try:
                 for lane_id in affected:
                     self._place(lane_id)
@@ -379,24 +421,33 @@ class Engine:
                                         assumptions=["User-triggered hypothetical event"]),
         )
 
+    def _advance(self):
+        """One simulated second. The vehicles that entered and those that arrived."""
+        self._conn.simulationStep()
+        movement = self._conn.simulation.getSubscriptionResults()
+        return movement[tc.VAR_DEPARTED_VEHICLES_IDS], movement[tc.VAR_ARRIVED_VEHICLES_IDS]
+
+    def _longest_queue(self):
+        counts = self._conn.junction.getContextSubscriptionResults(self._anchor)
+        return max((v[tc.LAST_STEP_VEHICLE_HALTING_NUMBER] - (lid in self._stopped)
+                    for lid, v in counts.items()), default=0)
+
     def step(self, seconds: int) -> list[Observation]:
         """Advance, returning one observation per CADENCE_SEC of simulated time."""
         if seconds < 0:
             raise ValueError("Cannot reverse time")
         observations = []
         for _ in range(seconds):
-            self._conn.simulationStep()
+            departures, arrivals = self._advance()
             self.sim_sec += 1
             while self._next < len(self._releases) and self._releases[self._next].departSec < self.sim_sec:
                 key = _key(self._releases[self._next])
                 self._due[key] += 1
                 self._backlog += bool(self.routes[key])
                 self._next += 1
-            movement = self._conn.simulation.getSubscriptionResults()
-            arrivals = movement[tc.VAR_ARRIVED_VEHICLES_IDS]
             entries = 0
-            for vid in movement[tc.VAR_DEPARTED_VEHICLES_IDS]:
-                if vid.startswith("b"):
+            for vid in departures:
+                if vid.startswith(self._barrier):
                     for lane_id, barrier in self._blocks.items():
                         if barrier == vid:
                             self._stopped.add(lane_id)
@@ -405,26 +456,23 @@ class Engine:
                 # Both departure and arrival notifications report the end
                 # of the tick. Subtract like timestamps for trip duration.
                 self._entered[vid] = self.sim_sec
-                trip = self._releases[int(vid[1:])]
+                trip = self._releases[self._index(vid)]
                 self._active[trip.id] = vid
                 self._admitted[_key(trip)] += 1
                 entries += 1
             self._backlog -= entries
             exits = trips = delay = 0
             for vid in arrivals:
-                if vid.startswith("b"):
+                if vid.startswith(self._barrier):
                     continue
-                i = int(vid[1:])
+                i = self._index(vid)
                 self._active.pop(self._releases[i].id)
                 self._completed[_key(self._releases[i])] += 1
                 duration = self.sim_sec - self._entered.pop(vid)
                 trips += duration
                 delay += max(0., duration - self._free_flow[i])
                 exits += 1
-            counts = self._conn.junction.getContextSubscriptionResults(self._anchor)
-            largest = max((v[tc.LAST_STEP_VEHICLE_HALTING_NUMBER] - (lid in self._stopped)
-                           for lid, v in counts.items()), default=0)
-            self._history.append((entries, exits, trips, delay, max(0, largest)))
+            self._history.append((entries, exits, trips, delay, max(0, self._longest_queue())))
             if self.sim_sec % CADENCE_SEC == 0:
                 observations.append(self.observe())
             for key, event in list(self._events.items()):
@@ -436,14 +484,14 @@ class Engine:
         vehicles = []
         traffic = defaultdict(list)
         for vid, lane_id, x, y, angle, speed in self._read_vehicles(tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_SPEED):
-            if vid.startswith("b"):
+            if vid.startswith(self._barrier):
                 continue
-            trip = self._releases[int(vid[1:])]
+            trip = self._releases[self._index(vid)]
             if lane_id not in self._lanes:
                 raise RuntimeError("SUMO lane missing from RoadScene")
             vehicle = VehicleState(id=trip.id, vehicleClass=trip.vehicleClass, laneId=lane_id,
                                    x=x, y=y, yaw=radians(90 - angle),
-                                   lengthM=FLEET[trip.vehicleClass][0], speedMps=speed)
+                                   lengthM=self._length(trip), speedMps=speed)
             traffic[lane_id].append(vehicle)
             vehicles.append(vehicle)
         self._reconcile(len(vehicles))

@@ -15,6 +15,8 @@
 .traffic-grid { stroke: #dce5df; stroke-width: 1; }
 .traffic-line { fill: none; stroke-width: 1.7; opacity: .7; }
 .traffic-line[data-active] { stroke-width: 2.8; opacity: 1; }
+.traffic-bar { fill: #006b4b; }
+.traffic-unknown { fill: #eef2ef; }
 .traffic-line.weekday { stroke: #006b4b; }
 .traffic-line.weekend { stroke: #c36b09; stroke-dasharray: 5 3; }
 .traffic-hour-marker line { stroke: #1c3326; stroke-dasharray: 3 3; }

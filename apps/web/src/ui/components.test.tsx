@@ -66,7 +66,7 @@ describe('roads', () => {
     expect(scenarioOf('somewhere', 'Somewhere Else').name).toBe('Somewhere Else')
     expect(roadChoices([ewr, other]).map(c => [c.scenario.id, c.summary !== null]))
       .toEqual([['turnpike14', true], ['fdr_lower_manhattan', false], ['fifth_avenue', false], ['somewhere', true]])
-    expect(scenarioOf('fifth_avenue').recorded).toBe(true)
+    expect(scenarioOf('fifth_avenue').recording).toBe(true)
   })
   it('starts on the turnpike, and never on a road the engine lacks', () => {
     expect(pickRoad([fdr, ewr], null)).toBe(ewr)

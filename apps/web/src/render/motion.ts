@@ -30,7 +30,7 @@ export interface Track {
   fade: number
 }
 
-const hash = (s: string) => {
+export const hash = (s: string) => {
   let h = 2166136261
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
   return (h ^ (h >>> 13)) >>> 0
@@ -38,33 +38,48 @@ const hash = (s: string) => {
 const MAX_HOPS = 12
 const tmp: Sample = { x: 0, y: 0, z: 0, dx: 1, dy: 0, dz: 0 }
 
-export class Motion {
-  readonly tracks = new Map<string, Track>()
+/** Wall time against simulation time: how far between the last two reports the screen should be. */
+export class Clock {
   private session = ''
   private simSec = -1
   private arrived = 0
   private interval = 120
-  private spanSec = 1
+  /** Simulated seconds between the last two reports. */
+  spanSec = 1
+  /** `eager` takes the first measured gap as it is, so people do not dash and wait while the guess settles. */
+  constructor(private eager = false) {}
+  /** True when the frame carries new simulation time. `freeze` fixes the pose on screen before the estimate changes. */
+  accept(snap: Pick<SimulationSnapshot, 'scenarioId' | 'simSec'>, now: number, freeze: () => void, clear: () => void): boolean {
+    if (snap.scenarioId !== this.session || snap.simSec < this.simSec) {
+      // New session: its clock and travellers have nothing to do with what is on screen.
+      clear(); this.simSec = -1; this.interval = 120; this.session = snap.scenarioId
+    }
+    if (snap.simSec === this.simSec) return false
+    const first = this.simSec < 0
+    if (!first) {
+      freeze()
+      // Pauses and reconnects must not teach the clock a very long interval.
+      const gap = Math.min(1200, Math.max(40, now - this.arrived))
+      this.interval = this.spanSec === snap.simSec - this.simSec ? this.interval * 0.7 + gap * 0.3 : gap
+    }
+    this.spanSec = first ? this.eager ? 0 : 1 : snap.simSec - this.simSec
+    this.simSec = snap.simSec
+    this.arrived = now
+    return true
+  }
+  /** 0 at the previous report, 1 at the last one and for as long as nothing newer comes. */
+  at(now: number): number { return Math.min(1, (now - this.arrived) / (this.interval * 1.08)) }
+}
+
+export class Motion {
+  readonly tracks = new Map<string, Track>()
+  private clock = new Clock()
   private routes = new Map<string, string[] | null>()
   constructor(readonly index: LaneIndex) {}
 
   /** Returns true when the frame carried new simulation time. */
   ingest(snap: SimulationSnapshot, now: number): boolean {
-    if (snap.scenarioId !== this.session || snap.simSec < this.simSec) {
-      // New session: its clock and vehicles have nothing to do with what is on screen.
-      this.tracks.clear(); this.simSec = -1; this.interval = 120; this.session = snap.scenarioId
-    }
-    if (snap.simSec === this.simSec) return false
-    const first = this.simSec < 0
-    if (!first) {
-      this.advance(now) // freeze the displayed pose before the clock estimate changes
-      // Pauses and reconnects must not teach the clock a very long interval.
-      const gap = Math.min(1200, Math.max(40, now - this.arrived))
-      this.interval = this.spanSec === snap.simSec - this.simSec ? this.interval * 0.7 + gap * 0.3 : gap
-    }
-    this.spanSec = first ? 1 : snap.simSec - this.simSec
-    this.simSec = snap.simSec
-    this.arrived = now
+    if (!this.clock.accept(snap, now, () => this.advance(now), () => this.tracks.clear())) return false
     const present = new Set<string>()
     for (const v of snap.vehicles) {
       const lane = this.index.byId.get(v.laneId)
@@ -88,7 +103,7 @@ export class Motion {
       t.leaving = true
       t.v0 = t.v1 = 0
       t.jump = null
-      t.pieces = [{ a: at.lane, b: at.lane, from: at.s, to: Math.max(at.s, Math.min(at.lane.length, at.s + t.speed * this.spanSec)) }]
+      t.pieces = [{ a: at.lane, b: at.lane, from: at.s, to: Math.max(at.s, Math.min(at.lane.length, at.s + t.speed * this.clock.spanSec)) }]
       t.total = t.pieces[0]!.to - at.s
     }
     return true
@@ -96,7 +111,7 @@ export class Motion {
 
   /** Move every displayed pose to wall time `now` (ms). */
   advance(now: number): void {
-    const u = Math.min(1, (now - this.arrived) / (this.interval * 1.08))
+    const u = this.clock.at(now)
     for (const t of this.tracks.values()) {
       t.fade = t.leaving ? 1 - u : t.seen < 2 ? u : 1
       const s = this.distance(t, u)
@@ -114,7 +129,7 @@ export class Motion {
 
   /** Cubic progress that matches the reported speeds at both ends, when they agree with the distance. */
   private distance(t: Track, u: number): number {
-    const a = t.v0 * this.spanSec, b = t.v1 * this.spanSec, d = t.total
+    const a = t.v0 * this.clock.spanSec, b = t.v1 * this.clock.spanSec, d = t.total
     if (t.leaving || d <= 0 || a > 2.9 * d || b > 2.9 * d) return d * u
     const u2 = u * u, u3 = u2 * u
     return (u3 - 2 * u2 + u) * a + (3 * u2 - 2 * u3) * d + (u3 - u2) * b

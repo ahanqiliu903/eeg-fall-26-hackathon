@@ -20,9 +20,9 @@ export function Labels({ scene }: { scene: RoadScene }) {
     for (const seg of scene.roadSegments) {
       if (seg.name === seg.id || seg.name.startsWith(':') || /junction|\blink\b/i.test(seg.name)) continue
       const p = world.index.byId.get(seg.laneIds[Math.floor(seg.laneIds.length / 2)]!)
-      if (!p || p.length < 60) continue
+      if (!p || p.length < (world.street ? 20 : 60)) continue
       const e = by.get(seg.name) ?? { name: seg.name, label: null as unknown as Label, spots: [], weight: 0 }
-      for (let s = Math.min(60, p.length / 2); s < p.length; s += 130) { const o = samplePath(p, s); e.spots.push(new Vector3(o.x, o.y + 5, o.z)) }
+      for (let s = Math.min(60, p.length / 2); s < p.length; s += world.street ? 30 : 130) { const o = samplePath(p, s); e.spots.push(new Vector3(o.x, o.y + 5, o.z)) }
       e.weight += p.length * seg.laneIds.length
       by.set(seg.name, e)
     }

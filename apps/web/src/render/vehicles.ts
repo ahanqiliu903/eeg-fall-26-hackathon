@@ -48,9 +48,29 @@ export const MODELS = {
     geometry: body([[0, .5, 0, 2.3, 1.1, 2.3, '#c9ccd0'], [-.9, 1.6, 0, 1.4, 1.2, 2.25, GLASS, .12], [-1.15, 2.75, 0, 1.6, .5, 2.2, '#c9ccd0', .2], [-2.3, .55, 0, 1.3, .35, 1.2, TRIM],
       [-3.1, 1.1, 0, 13.4, 2.85, 2.6, PAINT], [-3.3, .8, 0, 13, .3, 1.3, TRIM], ...wheels([-.7, -3, -4, -13.4, -14.5], 2.5, 1), ...lamps(16.5, 2.4, .8)]),
   },
+  /** City traffic. The paint is fixed, so the instance colour stays white. */
+  cab: {
+    length: 4.85, width: 1.88, paints: ['#f2b01e'],
+    geometry: body([[0, .32, 0, 4.85, .64, 1.88, PAINT], [-1.25, .96, 0, 2.75, .52, 1.64, GLASS, .4], [-1.75, 1.46, 0, 1.75, .05, 1.34, PAINT], [-2.3, 1.51, 0, .28, .18, .9, LAMP], ...wheels([-.55, -3.55], 1.88), ...lamps(4.85, 1.88, .6)]),
+  },
+  citybus: {
+    length: 12.2, width: 2.55, paints: ['#ffffff'],
+    geometry: body([[0, .36, 0, 12.2, .62, 2.55, '#1f4f9c'], [0, .98, 0, 12.2, .42, 2.56, '#f1f2ef'], [-.5, 1.4, 0, 11.5, 1.05, 2.5, GLASS], [0, 1.4, 0, .5, 1.5, 2.5, GLASS], [-.5, 2.45, 0, 11.7, .48, 2.55, '#f1f2ef'],
+      [0, 2.5, 0, .5, .36, 2.3, '#22272c'], [.02, 2.56, 0, .06, .24, 1.7, '#ffb43a'], [-.04, .5, 0, .1, .2, 2.4, '#e8b52c'],
+      ...[-.75, -5.4].map((x): Part => [x, .5, 1.24, 1.25, 1.95, .1, '#2b333b']), ...[-3.4, -8, -10].map((x): Part => [x, 1.4, 0, .16, 1.05, 2.54, '#f1f2ef']),
+      [-1.8, 2.93, 0, 2.6, .24, 1.8, '#d9dcda'], [-8.6, 2.93, 0, 2.2, .3, 1.8, '#c5c9c9'], ...wheels([-2.3, -8.9], 2.55, .98), ...lamps(12.2, 2.55, .78)]),
+  },
+  boxtruck: {
+    length: 7.6, width: 2.3, paints: ['#f0efe9', '#e3e0d6', '#8a5a34', '#c8ccce'],
+    geometry: body([[0, .45, 0, 1.9, .85, 2.1, '#d7d9da'], [-.5, 1.3, 0, 1.35, .85, 2.05, GLASS, .16], [-.75, 2.12, 0, 1.1, .08, 1.7, '#d7d9da'], [-2, .75, 0, 5.6, 2.35, 2.3, PAINT], [-2, .5, 0, 5.4, .25, 1.4, TRIM], ...wheels([-.65, -5.6], 2.2, .85), ...lamps(7.6, 2.1, .7)]),
+  },
 } satisfies Record<string, VehicleModel>
 export type ModelKey = keyof typeof MODELS
+export const ROAD_MODELS: ModelKey[] = ['sedan', 'van', 'bus', 'truck'], CITY_MODELS: ModelKey[] = ['sedan', 'van', 'cab', 'citybus', 'boxtruck']
 
 /** The wire has one passenger class; sedan or van is a cosmetic split by vehicle id. */
 export const modelFor = (kind: 'passenger' | 'truck' | 'bus', hash: number): ModelKey =>
   kind === 'passenger' ? (hash % 10 < 6 ? 'sedan' : 'van') : kind
+/** On a Manhattan street buses are city buses, and about one car in four is a yellow cab. Looks only, from the id. */
+export const cityModelFor = (kind: 'passenger' | 'truck' | 'bus', hash: number, id: string): ModelKey =>
+  kind === 'bus' ? 'citybus' : kind === 'truck' ? 'boxtruck' : /taxi|cab/i.test(id) || (hash >>> 8) % 4 === 0 ? 'cab' : modelFor(kind, hash)

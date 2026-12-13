@@ -4,6 +4,7 @@ import type { RoadScene } from '@interstate/contracts'
 import type { LaneIndex } from './lanes'
 import { City, type Place } from './city'
 import { LaneGrid } from './roads'
+import type { Street } from './street'
 import { Soup, inside } from './soup'
 
 type Item = RoadScene['scenery'][number]
@@ -33,15 +34,17 @@ const FLAT: [RegExp, string, number][] = [
   [/runway/, '#4a4e53', -.12], [/taxiway/, '#6b6d6c', -.18], [/airport|apron/, '#8d9381', -.3],
   [/port|yard/, '#85857f', -.3], [/parking/, '#63676a', -.2],
 ]
+/** Drawn by street.ts. */
+const STREET_KIND = /^(surface:|street:|signal:|pier$|stop$|tree$)/
 const STACK = ['#a4503a', '#35688b', '#4b7d5e', '#c08a35', '#8f9396', '#7a4456'].map(col)
 const WALLS = ['#b9ab98', '#a7a49d', '#9b7a68', '#c6c1b5', '#8b929a', '#b08f78'].map(col)
 const ROOFS = ['#77736c', '#8d8a84', '#5f6266', '#989389'].map(col)
 
-export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometry {
+export function buildScenery(scene: RoadScene, index: LaneIndex, street: Street | null = null): SceneryGeometry {
   const flats = new Soup(), water = new Soup(), blocks = new Soup()
   const aircraft: Placed[] = [], built: { p: Vector2[]; box: number[] }[] = []
   const rand = random(1414), grid = new LaneGrid(index)
-  const city = new City((x, z, below) => grid.blocked(x, z, below))
+  const city = new City((x, z, below) => grid.blocked(x, z, below), street?.cut.tags, street?.cut.churches)
 
   const polygon = (soup: Soup, p: Vector2[], y: number, c: Color) => soup.polygon(p, y, c)
   const line = (soup: Soup, f: Item['footprint'], width: number, y: number, c: Color, off = 0) => {
@@ -66,6 +69,7 @@ export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometr
   }
 
   for (const item of scene.scenery) {
+    if (street && STREET_KIND.test(item.kind)) continue
     if (city.add(item)) continue
     const kind = item.kind.toLowerCase()
     if (/rail|\broad|street/.test(kind)) {
@@ -118,7 +122,7 @@ export function buildScenery(scene: RoadScene, index: LaneIndex): SceneryGeometr
   // Trees go only where no road, building, bay or airfield is.
   const trees: Placed[] = city.used ? city.trees(rand, (x, z, r) => grid.clear(x, z, r)) : []
   const [x0, z0] = index.min, [x1, z1] = index.max
-  if (!city.used) for (let i = 0; i < 26000 && trees.length < 4200; i++) {
+  if (!city.used && !street) for (let i = 0; i < 26000 && trees.length < 4200; i++) {
     const x = x0 - 500 + rand() * (x1 - x0 + 1000), z = z0 - 500 + rand() * (z1 - z0 + 1000)
     const grove = Math.sin(x * .011 + Math.sin(z * .007) * 2) + Math.sin(z * .013 + Math.cos(x * .006) * 2)
     if (grove < .35 + rand() * .9 || !grid.clear(x, z, 17)) continue
@@ -172,6 +176,14 @@ export function aircraftGeometry() {
     slab([[5, 0], [-5, 18], [-8, 18], [-4, 0], [-8, -18], [-5, -18]], .5, 3.4, '#d3d6d8'),
     slab([[-14, 0], [-19, 7], [-21, 7], [-19, 0], [-21, -7], [-19, -7]], .4, 5.4, '#d3d6d8'),
   ])!
+}
+/** Street tree: a clear trunk and a narrow crown, so shopfronts and people show beneath it. 8 m tall. */
+export function cityTreeGeometry() {
+  const trunk = new CylinderGeometry(.11, .17, 3.4, 6); trunk.translate(0, 1.7, 0)
+  const crown = [[0, 5.4, 0, 1.6, 1.3], [.95, 4.5, .7, 1.2, .95], [-.95, 4.8, -.6, 1.25, .95], [.75, 5.9, -.8, 1.05, 1], [-.5, 6.2, .75, 1.05, 1], [.1, 6.9, -.1, .95, 1.15]].map(([x, y, z, r, s], i) => {
+    const g = new IcosahedronGeometry(r!, 1); g.scale(1, s!, 1); g.rotateY(i * 1.3); g.translate(x!, y!, z!); g.computeVertexNormals(); return paint(g, ['#f4f4e6', '#dfe6c8', '#e6e8d0', '#fff3cf', '#f2f2dc', '#fffbe6'][i]!)
+  })
+  return mergeGeometries([paint(trunk, '#6a5646'), ...crown])!
 }
 export function treeGeometry() {
   const trunk = new CylinderGeometry(.35, .5, 3, 5); trunk.translate(0, 1.5, 0)

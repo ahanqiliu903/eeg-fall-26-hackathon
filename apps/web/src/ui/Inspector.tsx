@@ -5,6 +5,7 @@ import { middleOf } from '../render/lanes'
 import { useViewStore } from '../render/view'
 import { selectReferenceLane } from './Compare'
 import { useTwinStore } from './compare/twin'
+import { useEvening } from './fifth/streets'
 import { count, mph, perMile, placeOf } from './format'
 import { RoadShield } from './Shield'
 
@@ -22,7 +23,7 @@ function Fact({ name, value, unit }: { name: string; value: string; unit?: strin
 export function Inspector() {
   const main = useSimulationStore()
   const twin = useTwinStore()
-  const { selectedVehicleId: vehicleId } = main
+  const { selectedVehicleId: vehicleId } = main, evening = useEvening()
   // A lane picked on a baseline with its own roads is described by that side's scene and counts.
   const other = !main.selectedLaneId && !vehicleId && !!twin.selectedLaneId
   const { scene, snapshot, laneId, selectLane } = other
@@ -64,9 +65,9 @@ export function Inspector() {
   if (!lane || !place) return null
   const state = snapshot?.laneState.find(l => l.laneId === laneId)
   const step = (by: 1 | -1) => selectLane(place.laneIds[place.position - 1 + by])
-  return <section className="sign inspector" aria-label={other ? 'Selected baseline lane' : 'Selected lane'}>
+  return <section className="sign inspector" aria-label={other ? evening ? 'Selected lane on today’s street' : 'Selected baseline lane' : 'Selected lane'}>
     <div className="panel-head"><RoadShield road={place.road} size={26} /><h2>{place.road}</h2>{close}</div>
-    {other && <p className="panel-sub">On the baseline</p>}
+    {other && <p className="panel-sub">{evening ? 'On today’s street' : 'On the baseline'}</p>}
     <div className="lane-step">
       <button type="button" className="icon" aria-label="Previous lane" disabled={place.position === 1} onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
       <span>Lane {place.position} of {place.total}</span>

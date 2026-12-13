@@ -15,8 +15,10 @@ export interface Scenario {
   short: { title: string; detail: string }
   marker(size: number): ReactNode
   topMarker: ReactNode
-  facts: { roads: string; scenery: string }
-  recorded?: true
+  /** `traffic` and `travelers` replace the general wording where a road has its own sources. */
+  facts: { roads: string; scenery: string; traffic?: string; travelers?: string; incidents?: string }
+  /** A recording stands in while the engine cannot run this road. */
+  recording?: true
 }
 
 /** A plain white plate for a named, unnumbered road. Not a copy of any official marker. */
@@ -53,14 +55,17 @@ export const SCENARIOS: Scenario[] = [
     },
   },
   {
-    id: 'fifth_avenue', name: 'Fifth Avenue · 49th-51st', region: 'New York, New York · recorded replay',
-    sign: ['Fifth Avenue', '49th-51st'], recorded: true,
-    short: { title: 'Fifth Avenue', detail: '49th-51st' },
+    id: 'fifth_avenue', name: 'Fifth Avenue 49th to 51st', region: 'New York, New York',
+    sign: ['Fifth Avenue', '49th to 51st'], recording: true,
+    short: { title: 'Fifth Avenue', detail: '49th to 51st' },
     marker: size => <NamedRoute name="5th" kind="Ave" size={size} />,
     topMarker: <NamedRoute name="5th" kind="Ave" size={32} />,
     facts: {
-      roads: 'Compare the existing street with the modeled city proposal.',
-      scenery: 'The view centers on Fifth Avenue at 50th Street.',
+      roads: 'Today’s widths, lanes, crossings and bus stops come from city plans, the MTA and OpenStreetMap. The proposal is our model of the design the city announced in December 2026. The bike lane’s width is worked out, not published.',
+      traffic: 'City counts from different years: people walking in September 2026, bikes in summer 2019, motor traffic in late 2017. Buses follow the MTA’s October 2026 schedule. There is no live feed.',
+      travelers: 'Modeled from those counts, the same on both streets. Signal timing is assumed, and no result was checked against a measurement of the street. Not a forecast.',
+      incidents: 'Fictional. They happen only when you place them, and side by side they happen on both streets.',
+      scenery: 'Buildings and trees are simplified shapes. Curbs, crossings and signals sit where the model has them.',
     },
   },
 ]

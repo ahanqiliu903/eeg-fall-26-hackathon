@@ -37,6 +37,7 @@ function keepFocusOff(e: MouseEvent) {
 export default function InterstateUI({ children }: PropsWithChildren) {
   const phase = useControl(s => s.phase)
   const comparing = useControl(s => s.compare === 'on')
+  const events = useControl(s => s.eventsOpen)
   const building = useBuildStore(s => s.active) // the editor has its own selection
   const hasScene = useSimulationStore(s => s.scene !== null)
 
@@ -47,7 +48,7 @@ export default function InterstateUI({ children }: PropsWithChildren) {
   }, [])
 
   if (phase === 'home') return <div className="interstate"><Home /></div>
-  return <main className="interstate sim" data-compare={comparing || undefined} onMouseDown={keepFocusOff}>
+  return <main className="interstate sim" data-compare={comparing || undefined} data-events={events || undefined} onMouseDown={keepFocusOff}>
     <h1 className="sr">Interstate traffic simulation</h1>
     <div className="stage">
       {comparing && <MapBoundary key="baseline"><Baseline /></MapBoundary>}

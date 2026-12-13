@@ -4,6 +4,8 @@ import type { RoadScene } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
 import { isCarRollover, traitsOf } from '../render/traits'
 import { clearAll, dropMouseFocus, incident, useControl, type Incident } from './control'
+import { useTwinStore } from './compare/twin'
+import { useEvening } from './fifth/streets'
 import { activeEvents, eventLabel, placeOf } from './format'
 
 const ACTIONS: { type: Incident; label: string; icon: LucideIcon }[] = [
@@ -19,16 +21,18 @@ const CLOSURES = [[300, '5 min'], [900, '15 min'], [1800, '30 min'], [3600, '1 h
 const BRAKES = [[3, '3 s'], [5, '5 s'], [10, '10 s'], [30, '30 s']] as const
 
 function Hint() {
-  const { armed, note } = useControl()
+  const { armed, note, compare } = useControl()
   const scene = useSimulationStore(s => s.scene)
-  const laneId = useSimulationStore(s => s.selectedLaneId)
+  const both = useEvening() !== null && compare === 'on', leftLaneId = useTwinStore(s => s.selectedLaneId)
+  const laneId = useSimulationStore(s => s.selectedLaneId) ?? (both ? leftLaneId : null)
   const vehicleId = useSimulationStore(s => s.selectedVehicleId)
   const place = scene && laneId ? placeOf(scene, laneId) : null
   const text = armed === 'HARD_BRAKE' ? 'Click a vehicle to brake it. Esc cancels.'
     : armed ? 'Click a lane to place it. Esc cancels.'
     : note ? note.text
-    : place ? `Target: ${place.road}, lane ${place.position} of ${place.total}`
+    : place ? both ? `Target: lane ${place.position} of ${place.road}, on both streets` : `Target: ${place.road}, lane ${place.position} of ${place.total}`
     : vehicleId ? 'Target: selected vehicle. Lane incidents use its lane.'
+    : both ? 'Pick an action. It happens on both streets.'
     : 'Pick an action, or select a lane or vehicle first.'
   return <p className="dock-hint" role="status" data-state={armed ? 'armed' : note?.state}>{text}</p>
 }
@@ -48,7 +52,7 @@ export function Dock() {
   const snapshot = useSimulationStore(s => s.snapshot)
   const laneId = useSimulationStore(s => s.selectedLaneId)
   const vehicleId = useSimulationStore(s => s.selectedVehicleId)
-  const { armed, note, closureSec, brakeSec, compare, eventsOpen } = useControl()
+  const { armed, note, closureSec, brakeSec, compare, eventsOpen, warming } = useControl()
   const [chaos, setChaos] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
 
@@ -67,7 +71,7 @@ export function Dock() {
   }, [chaos])
 
   if (!eventsOpen) return null
-  const busy = !connected || note?.state === 'pending' || compare === 'starting'
+  const busy = !connected || note?.state === 'pending' || compare === 'starting' || !!warming
   const closed = !!laneId && !!snapshot?.laneState.find(l => l.laneId === laneId)?.closed
   const braking = armed === 'HARD_BRAKE' || !!vehicleId
   const events = activeEvents(snapshot)

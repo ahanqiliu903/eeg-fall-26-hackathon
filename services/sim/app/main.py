@@ -18,7 +18,7 @@ from . import demand
 from .traffic_info import build_info
 from .contracts import TrafficProfileInfo
 from .compiler import CompileError, bundle_cache_dir, compile_design
-from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, Metrics, RoadScene,
+from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, LayoutId, Metrics, RoadScene,
                         RunReport, SceneSummary, SessionInfo, SessionRequest, SimulationCommand, TestDefinition)
 from .runs import load_tests, original
 from .scenarios import Bundle, Scenario, load_bundle, load_scenarios
@@ -66,6 +66,21 @@ def create_app(roads: Path = ROADS) -> FastAPI:
             return await to_thread.run_sync(load_bundle, bundle_cache_dir() / key, profile)
         except (RuntimeError, ValueError):
             raise HTTPException(404, "Unknown bundle") from None
+
+    def layouts(scenario: Scenario, body: SessionRequest) -> dict:
+        """The layouts that a request names. {} for a road that has only one."""
+        streets = scenario.layouts
+        if not streets:
+            if body.layout:
+                raise HTTPException(422, "This road has one layout")
+            return {}
+        if body.bundleId or body.referenceBundleId or body.testId:
+            raise HTTPException(422, "This road cannot be redesigned")
+        if datetime.fromisoformat(body.startTimeISO) != datetime.fromisoformat(scenario.window.startTimeISO):
+            raise HTTPException(422, "This road has one start time")
+        if body.compare:
+            return dict(design=streets["proposal"], reference=streets["existing"])
+        return dict(design=streets[body.layout or "existing"])
 
     async def experiment(scenario: Scenario, body: SessionRequest) -> dict:
         """The roads and the test that a request names. {} for an ordinary session."""
@@ -123,12 +138,18 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     @app.get("/api/scenes")
     async def catalog() -> list[SceneSummary]:
         return [SceneSummary(id=s.id, name=s.manifest.displayName, version=s.scene.version,
-                             quality=demand.quality(s.profile))
+                             quality=demand.quality(s.profile),
+                             **({"layouts": list(s.layouts), "window": s.window} if s.layouts else {}))
                 for s in app.state.scenarios.values()]
 
     @app.get("/api/scenes/{scene_id}")
-    async def scene(scene_id: str) -> RoadScene:
-        return find(scene_id).scene
+    async def scene(scene_id: str, layout: LayoutId | None = None) -> RoadScene:
+        scenario = find(scene_id)
+        if layout is None:
+            return scenario.scene
+        if layout not in scenario.layouts:
+            raise HTTPException(422, "This road has one layout")
+        return scenario.layouts[layout].scene
 
     @app.get("/api/scenes/{scene_id}/traffic-info")
     async def scene_traffic_info(scene_id: str) -> TrafficProfileInfo:
@@ -159,7 +180,7 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     @app.post("/api/sessions", status_code=201)
     async def create(body: SessionRequest) -> SessionInfo:
         scenario = find(body.sceneId)
-        options = await experiment(scenario, body)
+        options = layouts(scenario, body) or await experiment(scenario, body)
         if test := options.get("test"):
             body = body.model_copy(update=dict(startTimeISO=test.startTimeISO, seed=test.seed))
         if not 2 <= datetime.fromisoformat(body.startTimeISO).year <= 9998:

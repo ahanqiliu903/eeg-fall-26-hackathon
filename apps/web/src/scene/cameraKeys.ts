@@ -13,11 +13,11 @@ const MIN_TILT = .5 * MathUtils.DEG2RAD, MAX_TILT = 76 * MathUtils.DEG2RAD
 const OWN_KEYS = 'input, select, textarea, [contenteditable="true"]'
 
 /** Orbit `pos` about `target`. A positive turn faces further clockwise; a positive tilt looks toward the horizon. */
-export function orbit(pos: Vector3, target: Vector3, turn: number, tilt: number): void {
+export function orbit(pos: Vector3, target: Vector3, turn: number, tilt: number, lowest = MAX_TILT): void {
   const x = pos.x - target.x, y = pos.y - target.y, z = pos.z - target.z, r = Math.hypot(x, y, z)
   if (!r) return
   const yaw = Math.atan2(x, z) - turn, was = Math.acos(MathUtils.clamp(y / r, -1, 1))
-  const polar = tilt ? MathUtils.clamp(was + tilt, MIN_TILT, MAX_TILT) : was
+  const polar = tilt ? MathUtils.clamp(was + tilt, MIN_TILT, lowest) : was
   pos.set(target.x + r * Math.sin(polar) * Math.sin(yaw), target.y + r * Math.cos(polar), target.z + r * Math.sin(polar) * Math.cos(yaw))
 }
 
@@ -58,7 +58,7 @@ export class CameraKeys {
   }
   cancelTurn(): void { this.owed = 0 }
 
-  step(pos: Vector3, target: Vector3, dt: number, instant: boolean): void {
+  step(pos: Vector3, target: Vector3, dt: number, instant: boolean, lowest?: number): void {
     const settings = useControls.getState()
     if (settings.panelOpen || useViewStore.getState().povVehicleId) { this.clear(); return }
     const want = { turn: 0, tilt: 0, right: 0, ahead: 0 }, s = this.speed
@@ -73,7 +73,7 @@ export class CameraKeys {
       const part = instant || Math.abs(this.owed) < .002 ? this.owed : this.owed * (1 - Math.exp(-dt * 7))
       this.owed -= part; turn += part
     }
-    if (turn || s.tilt) orbit(pos, target, turn, s.tilt * TILT * settings.orbitSensitivity * dt)
+    if (turn || s.tilt) orbit(pos, target, turn, s.tilt * TILT * settings.orbitSensitivity * dt, lowest)
     if (s.right || s.ahead) {
       const x = target.x - pos.x, z = target.z - pos.z, flat = Math.hypot(x, z) || 1
       const reach = pos.distanceTo(target) * PAN * settings.panSensitivity * dt

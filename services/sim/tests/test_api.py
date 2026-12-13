@@ -188,3 +188,21 @@ def test_arbitrary_slider_rate_applies_to_both_universes(client):
     assert all(frame.speedTarget == 37 for frame in pair.frames.values())
     assert command(client, key, 'SET_SPEED', {'speedTarget': 121}, 'invalid-speed').status_code == 422
     assert pair.speed == 37
+
+
+def test_traffic_information_is_read_only_and_frozen_with_session(client, monkeypatch):
+    road = '/api/scenes/turnpike14/traffic-info'
+    initial = client.get(road)
+    assert initial.status_code == 200
+    assert len(initial.json()['weekdayHourlyVehPerHour']) == 24
+    key = start(client)['scenarioId']
+    endpoint = f'/api/sessions/{key}/traffic-info'
+    before = client.get(endpoint).json()
+    monkeypatch.setattr(sessions.demand, 'WEEKDAY', (999,) * 24)
+    assert client.get(road).json()['weekdayHourlyVehPerHour'] != before['weekdayHourlyVehPerHour']
+    assert client.get(endpoint).json() == before
+    assert client.post(endpoint, json={}).status_code == 405
+    assert client.get('/api/scenes/unknown/traffic-info').status_code == 404
+    assert client.get('/api/sessions/unknown/traffic-info').status_code == 404
+    assert client.delete(f'/api/sessions/{key}').status_code == 204
+    assert client.get(endpoint).status_code == 404

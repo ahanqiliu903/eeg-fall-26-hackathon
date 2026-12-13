@@ -7,6 +7,7 @@ import { formatDate, formatTime, roadIndex } from './format'
 import { useReports } from './results/reports'
 import { compareDesign, useRetest } from './results/retest'
 import { scenarioOf } from './scenarios'
+import { TrafficDataButton } from './traffic/TrafficData'
 
 const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
   { value: 1, label: '1×', meaning: 'Real time' },
@@ -72,10 +73,10 @@ export function TopBar() {
     </div>
 
     <div className="sign clock">
-      <time dateTime={simTime}>
+      <div className="clock-reading"><time dateTime={simTime}>
         <span className="clock-date">{simTime ? formatDate(simTime) : 'Simulated date'}</span>
         <strong>{simTime ? formatTime(simTime) : '--:--'}</strong>
-      </time>
+      </time><TrafficDataButton /></div>
       <div className="speed">
         <div className="segmented" role="group" aria-label="Simulation speed">
           <button type="button" aria-label="Pause" title="Pause or resume (Space)" aria-pressed={confirmed === 0} disabled={!connected}

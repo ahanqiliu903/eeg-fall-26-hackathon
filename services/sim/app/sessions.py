@@ -15,6 +15,7 @@ from anyio import to_thread
 from fastapi import HTTPException
 
 from . import demand
+from .traffic_info import build_info, fingerprint
 from .contracts import (AdvancePayload, CommandAck, RunReport, SessionInfo, SessionRequest,
                         SimulationCommand, SimulationSnapshot, SpeedPayload, TestDefinition)
 from .engine import Engine
@@ -68,7 +69,10 @@ class Session:
         self.duration = test.cutoffSec if test else demand.DEFAULT_DURATION_SEC
         start = datetime.fromisoformat(request.startTimeISO).astimezone(NY)
         # The trips come from the original road, before any redesign gets a say.
+        self.traffic_info = build_info(scenario)
         releases = demand.freeze(scenario.scene, start, self.duration, request.seed, scenario.profile)
+        if fingerprint(scenario) != self.traffic_info.modelFingerprint:
+            raise ValueError('Demand inputs changed while freezing the release schedule')
         schedule_hash = demand.schedule_hash(releases)
         sides = {self.id: design, **({baseline: reference} if baseline else {})}
         named = {}

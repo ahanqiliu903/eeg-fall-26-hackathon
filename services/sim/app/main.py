@@ -15,6 +15,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import demand
+from .traffic_info import build_info
+from .contracts import TrafficProfileInfo
 from .compiler import CompileError, bundle_cache_dir, compile_design
 from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, Metrics, RoadScene,
                         RunReport, SceneSummary, SessionInfo, SessionRequest, SimulationCommand, TestDefinition)
@@ -127,6 +129,14 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     @app.get("/api/scenes/{scene_id}")
     async def scene(scene_id: str) -> RoadScene:
         return find(scene_id).scene
+
+    @app.get("/api/scenes/{scene_id}/traffic-info")
+    async def scene_traffic_info(scene_id: str) -> TrafficProfileInfo:
+        return build_info(find(scene_id))
+
+    @app.get("/api/sessions/{key}/traffic-info")
+    async def session_traffic_info(key: str) -> TrafficProfileInfo:
+        return registry.get(key).traffic_info
 
     @app.get("/api/tests")
     async def tests() -> list[TestDefinition]:

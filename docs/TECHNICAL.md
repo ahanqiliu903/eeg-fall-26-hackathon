@@ -217,3 +217,41 @@ short-lived disposable session IDs, so they are ignored locally and expire in CI
 The app requires Node, uv, Python and the pinned SUMO packages. No keys or online
 traffic feed are required. Hosting guidance and security boundaries are in
 [infra](../infra/README.md). Publishing requires a chosen frontend and backend host.
+
+## Traffic Data and String retrieval
+
+The clock's Traffic Data button explains the active session's requested demand.
+It works on both maps and closes when the road editor opens. The chart uses New
+York local time to mark the current simulation hour. It sums all entry portals,
+not just the segment named by a published observation.
+
+- `GET /api/scenes/{sceneId}/traffic-info` previews the configured map profile.
+- `GET /api/sessions/{id}/traffic-info` returns the profile captured when that
+  session froze its trips. Both comparison IDs refer to the same captured data.
+- `TrafficProfileInfo` is validated by the shared Zod/Pydantic contracts. Its
+  fingerprint covers the model inputs, provider and profile. The backend calls
+  the existing demand generator's hourly projection, including portal rounding.
+
+String retrieves the two fixed public sources outside the interactive service.
+The reviewed cache contains three published values with years, units, quality,
+source context, retrieval timestamps and short excerpts. Existing model inputs
+are verified against these values. Refresh refuses changed observations rather
+than silently recalibrating traffic. Historical observations, balanced estimates,
+modeled network entries and served throughput retain separate labels.
+
+The initial receipts came from the connected String Web Access tool. The manual
+HTTP refresh client is separately tested offline and requires a server-only
+`STRING_API_KEY` environment value. The playable application requires no String
+key and makes no retrieval calls on clock ticks, panel opens or session frames.
+
+```sh
+.venv/bin/python -m tools.traffic.string_sources.refresh
+.venv/bin/pytest -q tools/traffic/string_sources services/sim/tests/test_traffic_info.py
+npm run test:e2e -- traffic-info.spec.ts
+```
+
+See [retrieval and validation](../tools/traffic/string_sources/README.md),
+[cached provenance](../data/traffic/string_sources/README.md) and the
+[integration review](STRING_REVIEW.md). Source files never store response cookies,
+headers, account identifiers or API keys. Missing or invalid evidence produces
+an unavailable state while the versioned traffic model continues to run.

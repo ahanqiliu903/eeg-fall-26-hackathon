@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "retrievals": [
+    {
+      "id": "njta_exit14",
+      "provider": "string",
+      "transport": "connected-tool",
+      "sourceName": "NJTA NB-HCE Traffic Analysis, Table 7-4",
+      "sourceUrl": "https://www.njta.gov/document/nbhce-final-environmental-assessment-appendix-b-traffic/",
+      "retrievedAt": "2026-12-13T01:59:10+00:00",
+      "responseSha256": "da17445d0feeeaa19d7baf8f9a23b2e000a634aeb53673c068b999663b259dda",
+      "excerptSha256": "aefcc4cca6274876d40445ff53718f42799ef8452a1a2ddfb74eac3e6f86a6bc",
+      "excerpt": "|7:00 AM|Avg.|3,761|1.16|2,917|2,600|\n[Column extracted separately]\n3,238",
+      "citation": "Table 7-4, report p. 47, PDF p. 61; NB-HCE between Interchanges 14 and 14A",
+      "observations": [
+        {
+          "id": "njta_2019_eb_am",
+          "roadId": "turnpike14",
+          "sourceYear": 2019,
+          "metric": "peak_hour_volume",
+          "value": 3761,
+          "units": "veh/hour",
+          "direction": "EB",
+          "segment": "I-78 NB-HCE, Interchanges 14–14A",
+          "quality": "observed",
+          "period": "Typical Tue–Thu 07:00–08:00",
+          "calibrationRole": "historical_comparison",
+          "evidenceNote": "Average 2019 toll-derived count; not a December 2026 observation."
+        },
+        {
+          "id": "njta_2021_eb_am_balanced",
+          "roadId": "turnpike14",
+          "sourceYear": 2021,
+          "metric": "peak_hour_volume",
+          "value": 3238,
+          "units": "veh/hour",
+          "direction": "EB",
+          "segment": "I-78 NB-HCE, Interchanges 14–14A",
+          "quality": "estimated",
+          "period": "Weekday 07:00–08:00",
+          "calibrationRole": "calibration_target",
+          "evidenceNote": "Balanced field-network estimate used by the existing calibration, not a raw count."
+        }
+      ]
+    },
+    {
+      "id": "nyc_fdr_pike",
+      "provider": "string",
+      "transport": "connected-tool",
+      "sourceName": "NYC DOT Traffic Volume Counts, Historical",
+      "sourceUrl": "https://data.cityofnewyork.us/resource/btm5-ppia.json?%24where=segmentid%3D%27240867%27%20AND%20direction%3D%27NB%27&%24limit=50000",
+      "retrievedAt": "2026-12-13T01:59:10+00:00",
+      "responseSha256": "8d5e0fab6de7cc27bb19903fef7d0c48307d36019f361db0c3b2200df12a86bf",
+      "excerptSha256": "ab0470a0cf023d520b5fc989f515ee8f92a2a7e6e305666d0eb15752b0070992",
+      "excerpt": "{\"_7_00_8_00am\": \"3733\", \"date\": \"2014-10-07T00:00:00.000\", \"direction\": \"NB\", \"from\": \"Pike Slip\", \"roadway_name\": \"FDR Drive\", \"segmentid\": \"240867\", \"to\": \"Rutgers Slip\"}",
+      "citation": "Socrata dataset btm5-ppia, segment 240867, NB, 2014-10-07, _7_00_8_00am",
+      "observations": [
+        {
+          "id": "fdr_2014_nb_pike_07",
+          "roadId": "fdr_lower_manhattan",
+          "sourceYear": 2014,
+          "metric": "hourly_count",
+          "value": 3733,
+          "units": "veh/hour",
+          "direction": "NB",
+          "segment": "FDR Drive, Pike Slip to Rutgers Slip",
+          "quality": "observed",
+          "period": "2014-10-07 07:00–08:00 America/New_York",
+          "calibrationRole": "hourly_shape_input",
+          "evidenceNote": "One historical hour in the multi-day observations used to derive the current hourly shape."
+        }
+      ]
+    }
+  ]
+}

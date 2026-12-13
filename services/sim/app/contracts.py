@@ -540,3 +540,34 @@ class TripRelease(Wire):
     vehicleClass: VehicleClass = Field(alias="class")
     fromPortalId: Id
     toPortalId: Id
+
+
+class TrafficEvidence(Wire):
+    id: Id
+    sourceName: str = Field(min_length=1, max_length=256)
+    sourceUrl: HttpUrl
+    sourceYear: int = Field(ge=1900, le=9999)
+    retrievedAt: Instant
+    retrievedWith: Literal['string'] | None
+    quality: Quality
+    metric: Literal['AADT', 'peak_hour_volume', 'hourly_count', 'speed']
+    value: Nonnegative
+    units: str = Field(min_length=1, max_length=128)
+    direction: str = Field(default=None, max_length=128, exclude_if=lambda v: v is None)
+    segment: str = Field(default=None, max_length=512, exclude_if=lambda v: v is None)
+    evidenceNote: str = Field(max_length=4096)
+
+
+class TrafficProfileInfo(Wire):
+    roadId: Id
+    roadName: str = Field(min_length=1, max_length=256)
+    profileId: Id
+    basis: Literal['calibrated', 'illustrative']
+    metricLabel: str = Field(min_length=1, max_length=128)
+    scope: str = Field(min_length=1, max_length=1024)
+    weekdayHourlyVehPerHour: list[Nonnegative] = Field(min_length=24, max_length=24)
+    weekendHourlyVehPerHour: list[Nonnegative] = Field(min_length=24, max_length=24)
+    assumptions: list[Annotated[str, Field(max_length=4096)]] = Field(max_length=128)
+    evidence: list[TrafficEvidence] = Field(max_length=2)
+    retrievedAt: Instant | None
+    modelFingerprint: ContentHash

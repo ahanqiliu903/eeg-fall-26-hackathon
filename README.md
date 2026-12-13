@@ -19,6 +19,7 @@ Interstate is a 3D traffic simulator that runs in your web browser. Pick a real 
 - **See the jam.** X-Ray colors every lane by speed: green is moving, red is stopped.
 - **Compare two worlds.** Run the same road side by side, one with your incident and one without.
 - **Speed up time.** Watch an hour of traffic in one minute, or in 30 seconds.
+- **See where the traffic estimates come from.** Open **Traffic Data** beside the clock for the hourly profile, published counts and sources retrieved with String.
 
 ## Try this first
 

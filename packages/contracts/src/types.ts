@@ -108,3 +108,25 @@ export const TripRelease = z.strictObject({
   id, departSec: uint, class: vehicleClass, fromPortalId: id, toPortalId: id,
 })
 export type TripRelease = z.infer<typeof TripRelease>
+
+export const TrafficEvidence = z.strictObject({
+  id, sourceName: z.string().min(1).max(256), sourceUrl: z.httpUrl(),
+  sourceYear: z.int().min(1900).max(9999), retrievedAt: instant,
+  retrievedWith: z.enum(['string']).nullable(), quality,
+  metric: z.enum(['AADT', 'peak_hour_volume', 'hourly_count', 'speed']),
+  value: nonnegative, units: z.string().min(1).max(128),
+  direction: z.string().max(128).optional(), segment: z.string().max(512).optional(),
+  evidenceNote: z.string().max(4096),
+})
+export type TrafficEvidence = z.infer<typeof TrafficEvidence>
+export const TrafficProfileInfo = z.strictObject({
+  roadId: id, roadName: z.string().min(1).max(256), profileId: id,
+  basis: z.enum(['calibrated', 'illustrative']),
+  metricLabel: z.string().min(1).max(128), scope: z.string().min(1).max(1024),
+  weekdayHourlyVehPerHour: z.array(nonnegative).length(24),
+  weekendHourlyVehPerHour: z.array(nonnegative).length(24),
+  assumptions: z.array(z.string().max(4096)).max(128),
+  evidence: z.array(TrafficEvidence).max(2), retrievedAt: instant.nullable(),
+  modelFingerprint: ContentHash,
+})
+export type TrafficProfileInfo = z.infer<typeof TrafficProfileInfo>

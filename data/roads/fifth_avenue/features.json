@@ -1,0 +1,933 @@
+{
+ "format": 1,
+ "originLatLon": [
+  40.7585437,
+  -73.9772064
+ ],
+ "extent": "49th–51st",
+ "frame": "u is meters south of the middle of 50th Street, v is meters west of the avenue's middle. Positions are [east, north, elevation].",
+ "intersections": [
+  {
+   "id": "51",
+   "name": "Fifth Avenue and 51st Street",
+   "position": [
+    38.093,
+    70.803,
+    0.0
+   ],
+   "signalIds": [
+    "51"
+   ]
+  },
+  {
+   "id": "50",
+   "name": "Fifth Avenue and 50th Street",
+   "position": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "signalIds": [
+    "50"
+   ]
+  },
+  {
+   "id": "49",
+   "name": "Fifth Avenue and 49th Street",
+   "position": [
+    -37.998,
+    -70.627,
+    0.0
+   ],
+   "signalIds": [
+    "49"
+   ]
+  }
+ ],
+ "crossings": [
+  {
+   "id": "51.cross.north",
+   "intersectionId": "51",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "51.cross.east",
+   "intersectionId": "51",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "51.cross.south",
+   "intersectionId": "51",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "51.cross.west",
+   "intersectionId": "51",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "50.cross.north",
+   "intersectionId": "50",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "50.cross.east",
+   "intersectionId": "50",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "50.cross.south",
+   "intersectionId": "50",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "50.cross.west",
+   "intersectionId": "50",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "49.cross.north",
+   "intersectionId": "49",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "49.cross.east",
+   "intersectionId": "49",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "49.cross.south",
+   "intersectionId": "49",
+   "crosses": "avenue",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  },
+  {
+   "id": "49.cross.west",
+   "intersectionId": "49",
+   "crosses": "street",
+   "basis": "observed",
+   "note": "Marked, signalled crossing in OpenStreetMap, 2026-12-13. Not checked on site."
+  }
+ ],
+ "midblockCrossings": {
+  "items": [],
+  "note": "None is mapped between 49th and 51st, so none is modelled."
+ },
+ "openingView": {
+  "intersectionId": "50",
+  "crossingId": "50.cross.north"
+ },
+ "portals": [
+  {
+   "id": "fifth_n",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "entry",
+   "name": "Fifth Avenue from the north",
+   "position": [
+    111.341,
+    206.95,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "A53",
+     "bike": "A53"
+    },
+    "proposal": {
+     "edge": "A53",
+     "bike": "B53"
+    }
+   }
+  },
+  {
+   "id": "fifth_s",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "exit",
+   "name": "Fifth Avenue to the south",
+   "position": [
+    -111.341,
+    -206.95,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "A48",
+     "bike": "A48"
+    },
+    "proposal": {
+     "edge": "A48",
+     "bike": "B48"
+    }
+   }
+  },
+  {
+   "id": "49_w",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "exit",
+   "name": "49th Street, west of Fifth",
+   "position": [
+    -134.868,
+    -18.51,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S49o",
+     "bike": "S49o"
+    },
+    "proposal": {
+     "edge": "S49o",
+     "bike": "S49o"
+    }
+   }
+  },
+  {
+   "id": "walk_49_wn",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 49th Street, west of Fifth",
+   "position": [
+    -131.258,
+    -11.799,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49wn",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W49wn",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_49_ws",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 49th Street, west of Fifth",
+   "position": [
+    -138.478,
+    -25.22,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49ws",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W49ws",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "49_e",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "entry",
+   "name": "49th Street, east of Fifth",
+   "position": [
+    58.872,
+    -122.744,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S49i",
+     "bike": "S49i"
+    },
+    "proposal": {
+     "edge": "S49i",
+     "bike": "S49i"
+    }
+   }
+  },
+  {
+   "id": "walk_49_en",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 49th Street, east of Fifth",
+   "position": [
+    62.482,
+    -116.034,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49en",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W49en",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_49_es",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 49th Street, east of Fifth",
+   "position": [
+    55.261,
+    -129.455,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49es",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W49es",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "50_w",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "entry",
+   "name": "50th Street, west of Fifth",
+   "position": [
+    -96.87,
+    52.117,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S50i",
+     "bike": "S50i"
+    },
+    "proposal": {
+     "edge": "S50i",
+     "bike": "S50i"
+    }
+   }
+  },
+  {
+   "id": "walk_50_wn",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 50th Street, west of Fifth",
+   "position": [
+    -93.26,
+    58.828,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W50wn",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W50wn",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_50_ws",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 50th Street, west of Fifth",
+   "position": [
+    -100.48,
+    45.407,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W50ws",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W50ws",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "50_e",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "exit",
+   "name": "50th Street, east of Fifth",
+   "position": [
+    96.87,
+    -52.117,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S50o",
+     "bike": "S50o"
+    },
+    "proposal": {
+     "edge": "S50o",
+     "bike": "S50o"
+    }
+   }
+  },
+  {
+   "id": "walk_50_en",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 50th Street, east of Fifth",
+   "position": [
+    100.48,
+    -45.407,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W50en",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W50en",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_50_es",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 50th Street, east of Fifth",
+   "position": [
+    93.26,
+    -58.828,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W50es",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W50es",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "51_w",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "exit",
+   "name": "51st Street, west of Fifth",
+   "position": [
+    -58.777,
+    122.92,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S51o",
+     "bike": "S51o"
+    },
+    "proposal": {
+     "edge": "S51o",
+     "bike": "S51o"
+    }
+   }
+  },
+  {
+   "id": "walk_51_wn",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 51st Street, west of Fifth",
+   "position": [
+    -55.167,
+    129.631,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W51wn",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W51wn",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_51_ws",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 51st Street, west of Fifth",
+   "position": [
+    -62.387,
+    116.21,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W51ws",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W51ws",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "51_e",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "kind": "entry",
+   "name": "51st Street, east of Fifth",
+   "position": [
+    134.963,
+    18.686,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "S51i",
+     "bike": "S51i"
+    },
+    "proposal": {
+     "edge": "S51i",
+     "bike": "S51i"
+    }
+   }
+  },
+  {
+   "id": "walk_51_en",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "North sidewalk of 51st Street, east of Fifth",
+   "position": [
+    138.573,
+    25.396,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W51en",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W51en",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_51_es",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "South sidewalk of 51st Street, east of Fifth",
+   "position": [
+    131.353,
+    11.975,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W51es",
+     "at": "far"
+    },
+    "proposal": {
+     "edge": "W51es",
+     "at": "far"
+    }
+   }
+  },
+  {
+   "id": "walk_fifth_nw",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "West sidewalk of Fifth, north end",
+   "position": [
+    58.166,
+    134.495,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W52w",
+     "u": -146.0
+    },
+    "proposal": {
+     "edge": "W52w",
+     "u": -146.0
+    }
+   }
+  },
+  {
+   "id": "walk_fifth_sw",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "West sidewalk of Fifth, south end",
+   "position": [
+    -80.182,
+    -122.65,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49w",
+     "u": 146.0
+    },
+    "proposal": {
+     "edge": "W49w",
+     "u": 146.0
+    }
+   }
+  },
+  {
+   "id": "walk_fifth_ne",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "East sidewalk of Fifth, north end",
+   "position": [
+    80.182,
+    122.65,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W52e",
+     "u": -146.0
+    },
+    "proposal": {
+     "edge": "W52e",
+     "u": -146.0
+    }
+   }
+  },
+  {
+   "id": "walk_fifth_se",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "East sidewalk of Fifth, south end",
+   "position": [
+    -58.166,
+    -134.495,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W49e",
+     "u": 146.0
+    },
+    "proposal": {
+     "edge": "W49e",
+     "u": 146.0
+    }
+   }
+  },
+  {
+   "id": "door_channel_gardens",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "Channel Gardens",
+   "position": [
+    -32.325,
+    -27.917,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "sumo": {
+    "existing": {
+     "edge": "W50w",
+     "u": 39.9
+    },
+    "proposal": {
+     "edge": "W50w",
+     "u": 39.9
+    }
+   }
+  },
+  {
+   "id": "door_saks",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "Saks Fifth Avenue",
+   "position": [
+    -5.578,
+    -42.534,
+    0.0
+   ],
+   "basis": "assumed",
+   "sourceUrl": "https://edc.nyc/sites/default/files/2024-10/Future-of-Fifth-Open-House-Boards-10-29-24.pdf#page=7",
+   "sumo": {
+    "existing": {
+     "edge": "W50e",
+     "u": 40.1
+    },
+    "proposal": {
+     "edge": "W50e",
+     "u": 40.1
+    }
+   }
+  },
+  {
+   "id": "door_cathedral",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "St. Patrick's Cathedral",
+   "position": [
+    32.467,
+    28.181,
+    0.0
+   ],
+   "basis": "assumed",
+   "sourceUrl": "https://edc.nyc/sites/default/files/2024-10/Future-of-Fifth-Open-House-Boards-10-29-24.pdf#page=7",
+   "sumo": {
+    "existing": {
+     "edge": "W51e",
+     "u": -40.2
+    },
+    "proposal": {
+     "edge": "W51e",
+     "u": -40.2
+    }
+   }
+  },
+  {
+   "id": "door_atlas_court",
+   "modes": [
+    "walk"
+   ],
+   "kind": "both",
+   "name": "Rockefeller Center, Atlas courtyard",
+   "position": [
+    5.626,
+    42.622,
+    0.0
+   ],
+   "basis": "assumed",
+   "sourceUrl": "https://edc.nyc/sites/default/files/2024-10/Future-of-Fifth-Open-House-Boards-10-29-24.pdf#page=7",
+   "sumo": {
+    "existing": {
+     "edge": "W51w",
+     "u": -40.2
+    },
+    "proposal": {
+     "edge": "W51w",
+     "u": -40.2
+    }
+   }
+  }
+ ],
+ "stops": [
+  {
+   "id": "450123",
+   "name": "5 Av/W 50 St",
+   "routes": [
+    "M1",
+    "M2",
+    "M3"
+   ],
+   "edge": "A51",
+   "lane": 0,
+   "frontU": -13.69,
+   "lengthM": 27.0,
+   "position": [
+    -1.642,
+    16.428,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  },
+  {
+   "id": "400515",
+   "name": "5 Av/W 49 St",
+   "routes": [
+    "M4",
+    "M5"
+   ],
+   "edge": "A50p",
+   "lane": 0,
+   "frontU": 66.72,
+   "lengthM": 27.0,
+   "position": [
+    -39.741,
+    -54.386,
+    0.0
+   ],
+   "basis": "observed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  }
+ ],
+ "counters": [
+  {
+   "id": "site65",
+   "name": "NYC DOT pedestrian site 65, between 50th and 51st",
+   "mode": "walk",
+   "sides": [
+    "w",
+    "e"
+   ],
+   "u": -40.2,
+   "basis": "assumed",
+   "note": "DOT counts both sidewalks midblock. The exact line is not published, so this one is the block's middle."
+  },
+  {
+   "id": "bike51",
+   "name": "Bicycles passing 51st Street",
+   "mode": "bike",
+   "sides": [
+    "road"
+   ],
+   "u": -66.4,
+   "basis": "assumed",
+   "note": "DOT names 51st Street without a line."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "sources": [
+  {
+   "id": "osm",
+   "version": "2026-12-13T05:31:36Z",
+   "retrieved": "2026-12-13",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "use": "Intersection positions, crossings, turn lanes, Channel Gardens opening",
+   "note": "© OpenStreetMap contributors, ODbL. Volunteer data, not a survey."
+  },
+  {
+   "id": "centerline",
+   "version": "updated 2020-08-28 and later",
+   "retrieved": "2026-12-13",
+   "sourceUrl": "https://data.cityofnewyork.us/d/inkn-q76z",
+   "use": "Roadway widths (54 ft avenue, 30 to 32 ft streets), directions, 25 mph limit"
+  },
+  {
+   "id": "board2024",
+   "version": "2024-10-29",
+   "retrieved": "2026-12-13",
+   "sourceUrl": "https://edc.nyc/sites/default/files/2024-10/Future-of-Fifth-Open-House-Boards-10-29-24.pdf#page=3",
+   "use": "Existing cross-section: 15 + 8 + 10 + 11 + 11 + 11 + 11 + 8 + 15 ft. Carried-over 11 ft lanes and 8.5 ft planting zones",
+   "note": "A typical section. Exceptions on these two blocks were not checked."
+  },
+  {
+   "id": "news2026",
+   "version": "2026-12-10",
+   "retrieved": "2026-12-13",
+   "sourceUrl": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-unveils-transformational-redesign-of-manhattan-s-i",
+   "use": "100 ft street, 21.8 ft clear path each side, two bus lanes, raised southbound bike lane. Its side comes from the rendering"
+  },
+  {
+   "id": "mta_stops",
+   "version": "2026Sep",
+   "retrieved": "2026-12-13",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5",
+   "use": "Stops 450123 and 400515 and their routes"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "signal_timing",
+   "basis": "assumed",
+   "sourceUrl": "https://www.nyc.gov/html/dot/html/infrastructure/signals.shtml",
+   "text": "Signals run an assumed 90-second plan with 50 seconds for the avenue and a 7-second head start for walkers. The city does not publish the timing. Both layouts use the same plan.",
+   "affects": [
+    "walk.crossing_wait",
+    "walk.trip_time",
+    "bike.trip_time",
+    "bus.trip_time",
+    "car.trip_time",
+    "car.queue"
+   ]
+  },
+  {
+   "id": "bike_lane_width",
+   "basis": "derived",
+   "sourceUrl": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-unveils-transformational-redesign-of-manhattan-s-i",
+   "text": "The bike lane is 6.4 ft wide with its buffer. That is what remains of the 100 ft street after the published 21.8 ft walking paths, 11 ft lanes and 8.5 ft planting zones. The city has not published its width.",
+   "affects": [
+    "bike.trip_time"
+   ]
+  },
+  {
+   "id": "lanes_2026",
+   "basis": "derived",
+   "sourceUrl": "https://edc.nyc/sites/default/files/2024-10/Future-of-Fifth-Open-House-Boards-10-29-24.pdf#page=3",
+   "text": "The proposal keeps the 11 ft lanes and 8.5 ft planting zones of the 2024 section, with the bike lane on the east side as in the 2026 rendering.",
+   "affects": [
+    "walk.crossing_distance",
+    "car.trip_time"
+   ]
+  },
+  {
+   "id": "turn_conflict",
+   "basis": "assumed",
+   "sourceUrl": null,
+   "text": "Cars turning left onto 50th Street yield to bikes going straight. There is no separate bike signal.",
+   "affects": [
+    "bike.trip_time",
+    "car.queue"
+   ]
+  },
+  {
+   "id": "stops_kept",
+   "basis": "assumed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5",
+   "text": "Bus stops stay where they are in the proposal.",
+   "affects": [
+    "bus.trip_time",
+    "bus.dwell"
+   ]
+  },
+  {
+   "id": "turns_signs",
+   "basis": "assumed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "text": "Every turn that the one-way streets allow is treated as legal. Signs were not checked on site.",
+   "affects": [
+    "car.queue",
+    "car.trip_time"
+   ]
+  },
+  {
+   "id": "boundary",
+   "basis": "assumed",
+   "sourceUrl": null,
+   "text": "Traffic leaves freely past 48th Street. Signals at 52nd and 48th only pace the avenue.",
+   "affects": [
+    "car.queue",
+    "car.trip_time"
+   ]
+  },
+  {
+   "id": "side_streets",
+   "basis": "assumed",
+   "sourceUrl": "https://data.cityofnewyork.us/d/inkn-q76z",
+   "text": "Side streets are 60 ft between buildings with 10 ft of clear walking path on each side, and do not change in the proposal.",
+   "affects": [
+    "walk.trip_time"
+   ]
+  },
+  {
+   "id": "no_midblock",
+   "basis": "assumed",
+   "sourceUrl": "https://www.openstreetmap.org/",
+   "text": "People cross only at the marked corners.",
+   "affects": [
+    "walk.trip_time"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "note": "Streets are one-way: 49th and 51st run west, 50th runs east, Fifth runs south.",
+ "timing": {
+  "cycleSec": 90,
+  "avenueSec": 50,
+  "streetSec": 40,
+  "walkHeadStartSec": 7,
+  "yellowSec": 3,
+  "allRedSec": 2,
+  "clearAvenueSec": 16,
+  "clearStreetSec": 10,
+  "progressionMps": 8.941,
+  "basis": "assumed",
+  "offsetsSec": {
+   "52": 0,
+   "51": 9,
+   "50": 18,
+   "49": 27,
+   "48": 36
+  }
+ },
+ "movements": [
+  {
+   "id": "49.avenue.through",
+   "intersectionId": "49",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "49.street.through",
+   "intersectionId": "49",
+   "fromPortalId": "49_e",
+   "toPortalId": "49_w",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "49.street.to_avenue",
+   "intersectionId": "49",
+   "fromPortalId": "49_e",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "49.cross.south"
+   ]
+  },
+  {
+   "id": "49.avenue.to_street",
+   "intersectionId": "49",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "49_w",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "49.cross.west"
+   ]
+  },
+  {
+   "id": "50.avenue.through",
+   "intersectionId": "50",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "50.street.through",
+   "intersectionId": "50",
+   "fromPortalId": "50_w",
+   "toPortalId": "50_e",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "50.street.to_avenue",
+   "intersectionId": "50",
+   "fromPortalId": "50_w",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "50.cross.south"
+   ]
+  },
+  {
+   "id": "50.avenue.to_street",
+   "intersectionId": "50",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "50_e",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "50.cross.east",
+    "50.bikeway.through (proposal)"
+   ]
+  },
+  {
+   "id": "51.avenue.through",
+   "intersectionId": "51",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "51.street.through",
+   "intersectionId": "51",
+   "fromPortalId": "51_e",
+   "toPortalId": "51_w",
+   "modes": [
+    "bike",
+    "bus",
+    "car",
+    "taxi"
+   ],
+   "basis": "observed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": []
+  },
+  {
+   "id": "51.street.to_avenue",
+   "intersectionId": "51",
+   "fromPortalId": "51_e",
+   "toPortalId": "fifth_s",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "51.cross.south"
+   ]
+  },
+  {
+   "id": "51.avenue.to_street",
+   "intersectionId": "51",
+   "fromPortalId": "fifth_n",
+   "toPortalId": "51_w",
+   "modes": [
+    "bike",
+    "car",
+    "taxi"
+   ],
+   "basis": "assumed",
+   "note": "One-way directions from NYC Street Centerline. No turn ban is mapped in OpenStreetMap as of 2026-12-13. Signs on site were not checked.",
+   "yieldsTo": [
+    "51.cross.west"
+   ]
+  }
+ ]
+}

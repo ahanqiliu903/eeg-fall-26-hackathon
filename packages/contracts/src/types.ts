@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { id, ids, instant, nonnegative, point, positive, quality, seed, speed, uint, vehicleClass } from './primitives'
 import { ContentHash, MovementCounts, ObjectiveProgress, TrafficAlert } from './construction'
 export * from './construction'
+export * from './replay'
 
 // Wire v1. Local coordinates are [east, north, elevation] in meters.
 // Yaw is radians counterclockwise from east. Vehicle positions are front centers.

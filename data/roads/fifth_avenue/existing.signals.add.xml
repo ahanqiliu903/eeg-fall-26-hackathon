@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <tlLogic id="52" type="static" programID="plan" offset="0">
+    <phase duration="7" state="rrrrr" />
+    <phase duration="38" state="GGGGG" />
+    <phase duration="3" state="yyyyy" />
+    <phase duration="42" state="rrrrr" />
+  </tlLogic>
+  <tlLogic id="51" type="static" programID="plan" offset="9">
+    <phase duration="7" state="rrrrrrrrrrGrG" />
+    <phase duration="28" state="gGGGGGrrrrGrG" />
+    <phase duration="10" state="gGGGGGrrrrrrr" />
+    <phase duration="3" state="yyyyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrr" />
+    <phase duration="7" state="rrrrrrrrrGrGr" />
+    <phase duration="12" state="rrrrrrGGgGrGr" />
+    <phase duration="16" state="rrrrrrGGgrrrr" />
+    <phase duration="3" state="rrrrrryyyrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="50" type="static" programID="plan" offset="18">
+    <phase duration="7" state="rrrrrrrrGrGr" />
+    <phase duration="28" state="rrGGGGGgGrGr" />
+    <phase duration="10" state="rrGGGGGgrrrr" />
+    <phase duration="3" state="rryyyyyyrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrr" />
+    <phase duration="7" state="rrrrrrrrrGrG" />
+    <phase duration="12" state="gGrrrrrrrGrG" />
+    <phase duration="16" state="gGrrrrrrrrrr" />
+    <phase duration="3" state="yyrrrrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="49" type="static" programID="plan" offset="27">
+    <phase duration="7" state="rrrrrrrrrGrG" />
+    <phase duration="28" state="gGGGGGrrrGrG" />
+    <phase duration="10" state="gGGGGGrrrrrr" />
+    <phase duration="3" state="yyyyyyrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrr" />
+    <phase duration="7" state="rrrrrrrrGrGr" />
+    <phase duration="12" state="rrrrrrGgGrGr" />
+    <phase duration="16" state="rrrrrrGgrrrr" />
+    <phase duration="3" state="rrrrrryyrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="48" type="static" programID="plan" offset="36">
+    <phase duration="7" state="rrrrr" />
+    <phase duration="38" state="GGGGG" />
+    <phase duration="3" state="yyyyy" />
+    <phase duration="42" state="rrrrr" />
+  </tlLogic>
+</additional>

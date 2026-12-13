@@ -399,6 +399,12 @@ class TrafficAlert(Wire):
     durationSec: UInt
     peak: Nonnegative
     state: Literal["active", "cleared"]
+    title: Id = Field(default=None, exclude_if=lambda v: v is None)
+    detail: str = Field(default=None, min_length=1, max_length=512, exclude_if=lambda v: v is None)
+    count: UInt = Field(default=None, exclude_if=lambda v: v is None)
+    trend: Literal["growing", "steady", "shrinking"] = Field(default=None, exclude_if=lambda v: v is None)
+    tail: Point = Field(default=None, exclude_if=lambda v: v is None)
+    movements: list[Movement] = Field(default=None, exclude_if=lambda v: v is None)
 
     @model_validator(mode="after")
     def check_clock(self) -> Self:

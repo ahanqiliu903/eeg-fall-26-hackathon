@@ -1,0 +1,145 @@
+.road-card:has([value='fifth_avenue']) .road-map {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(150deg, #d5dfd1 0 16px, #c6d4c3 17px 19px);
+}
+.roads:has([value='fifth_avenue']) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fifth-page {
+  --paper: #f8f6ef;
+  --rule: #d5dcd2;
+  --muted: #455b52;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: var(--paper);
+  overflow: auto;
+}
+
+.fifth-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fifth-heading h1 { font-size: clamp(22px, 3.3vw, 38px); letter-spacing: -.045em; line-height: 1; }
+.fifth-heading > p { margin-bottom: 4px; color: var(--muted); font-weight: 750; }
+.fifth-back, .fifth-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid #a9bbb0;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0 10px;
+}
+.fifth-back:hover, .fifth-play:hover { background: #e6eee5; }
+.fifth-layouts { box-shadow: none; padding: 9px; }
+.fifth-layouts button { padding-inline: 12px; }
+.fifth-layouts > p { padding: 4px 8px 0; text-align: center; }
+
+.fifth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 395px);
+  min-height: 0;
+}
+
+.fifth-stage {
+  position: relative;
+  min-height: 300px;
+  background: #aebda8;
+}
+.fifth-map-fallback { padding: 22px; }
+.fifth-place, .fifth-legend {
+  position: absolute;
+  display: flex;
+  gap: 5px 12px;
+  border: 1px solid #cbd5c8;
+  border-radius: 7px;
+  background: #fbfcf4;
+}
+.fifth-place { top: 18px; left: 18px; flex-direction: column; padding: 10px 14px 8px; }
+.fifth-place strong { font-size: 17px; }
+.fifth-place span { color: var(--muted); }
+.fifth-legend { left: 18px; bottom: 18px; align-items: center; flex-wrap: wrap; padding: 7px 12px; }
+.fifth-legend > span { display: inline-flex; gap: 4px; align-items: center; }
+.fifth-legend svg { width: 17px; height: 17px; stroke-width: 2.1; }
+.fifth-signals { position: relative; border-left: 1px solid var(--rule); padding-left: 9px; }
+.fifth-signals ul { position: absolute; bottom: 25px; right: 0; width: max-content; max-width: min(290px, 75vw);
+  max-height: 210px; overflow: auto; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 5px; background: #fff; }
+
+.fifth-results {
+  display: grid;
+  align-content: start;
+  padding: 8px 20px 15px;
+  border-left: 1px solid var(--rule);
+  overflow: auto;
+}
+.fifth-results h2 { font-size: 25px; letter-spacing: -.03em; }
+.fifth-results h3 { font-size: 15px; }
+.fifth-results-head, .fifth-street-change, .fifth-outcome { padding: 13px 0; }
+.fifth-results-head, .fifth-street-change, .fifth-outcome + .fifth-outcome { border-bottom: 1px solid var(--rule); }
+.fifth-outcome + .fifth-outcome { border-top: 1px solid var(--rule); border-bottom: 0; }
+.fifth-results-head p, .fifth-window, .fifth-other-value, .fifth-street-change span { color: var(--muted); }
+.fifth-street-change strong, .fifth-outcome-value { font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -.04em; }
+.fifth-street-change strong { margin-right: 8px; }
+.fifth-street-change p:last-child { margin-top: 3px; }
+.fifth-difference { margin-top: 4px; color: var(--green-deep); font-weight: 750; }
+.fifth-assumption { margin-top: 7px; color: var(--muted); }
+
+.fifth-foot {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--rule);
+}
+.fifth-foot time { font-weight: 750; white-space: nowrap; }
+.fifth-foot input { width: 100%; margin: 0; }
+.fifth-foot summary, .fifth-signals summary { cursor: pointer; color: var(--green-deep); font-weight: 750; }
+.fifth-method > div {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 64px;
+  width: min(calc(100vw - 40px), 435px);
+  padding: 12px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.fifth-method p + p { margin-top: 5px; }
+.fifth-method code { overflow-wrap: anywhere; }
+.fifth-empty { display: flex; flex-direction: column; gap: 8px; padding: 22px; }
+.fifth-empty [role='alert'] { color: var(--red); }
+
+@media (max-width: 840px) {
+  .fifth-header { gap: 12px; padding: 12px; grid-template-columns: auto 1fr; }
+  .fifth-layouts { grid-column: 1 / -1; justify-self: stretch; }
+  .fifth-layouts .segmented { justify-content: center; }
+  .fifth-results { padding-inline: 12px; }
+  .fifth-foot { gap: 10px; padding-inline: 12px; }
+}
+
+@media (max-width: 665px) {
+  .roads:has([value='fifth_avenue']) .road-name { padding-inline: 7px; }
+  .fifth-page { display: flex; flex-direction: column; }
+  .fifth-grid { display: contents; }
+  .fifth-stage { order: 1; flex: none; height: 49vh; min-height: 310px; }
+  .fifth-results { order: 3; flex: none; border-left: 0; }
+  .fifth-foot { order: 2; grid-template-columns: auto auto 1fr; }
+  .fifth-method { grid-column: 1 / -1; }
+  .fifth-legend { left: 8px; right: 8px; bottom: 8px; }
+  .fifth-place { left: 8px; top: 8px; }
+}

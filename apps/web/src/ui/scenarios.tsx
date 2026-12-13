@@ -16,6 +16,7 @@ export interface Scenario {
   marker(size: number): ReactNode
   topMarker: ReactNode
   facts: { roads: string; scenery: string }
+  recorded?: true
 }
 
 /** A plain white plate for a named, unnumbered road. Not a copy of any official marker. */
@@ -49,6 +50,17 @@ export const SCENARIOS: Scenario[] = [
     facts: {
       roads: 'Alignment and one-way exits come from OpenStreetMap. Deck heights are estimates. Cars reach the Brooklyn Bridge on its own ramps, and the other two bridges over city streets. Trucks are banned on FDR Drive and left off the bridges here too.',
       scenery: 'Buildings, shoreline and bridge towers come from OpenStreetMap. Cables, boats and trees are decorative.',
+    },
+  },
+  {
+    id: 'fifth_avenue', name: 'Fifth Avenue · 49th-51st', region: 'New York, New York · recorded replay',
+    sign: ['Fifth Avenue', '49th-51st'], recorded: true,
+    short: { title: 'Fifth Avenue', detail: '49th-51st' },
+    marker: size => <NamedRoute name="5th" kind="Ave" size={size} />,
+    topMarker: <NamedRoute name="5th" kind="Ave" size={32} />,
+    facts: {
+      roads: 'Compare the existing street with the modeled city proposal.',
+      scenery: 'The view centers on Fifth Avenue at 50th Street.',
     },
   },
 ]

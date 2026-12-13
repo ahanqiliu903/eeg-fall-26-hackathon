@@ -60,12 +60,13 @@ describe('roads', () => {
   const ewr: SceneSummary = { id: 'turnpike14', name: 'Catalog name', version: 'v1', quality: 'estimated' }
   const fdr: SceneSummary = { ...ewr, id: 'fdr_lower_manhattan' }
   const other: SceneSummary = { ...ewr, id: 'somewhere', name: 'Somewhere Else' }
-  it('names both maps and falls back to the catalog for others', () => {
+  it('names the live maps and the offline replay and falls back to the catalog for others', () => {
     expect(scenarioOf('turnpike14', 'x').name).toBe('NJ Turnpike — EWR')
     expect(scenarioOf('fdr_lower_manhattan', 'x').name).toBe('FDR Drive — Lower Manhattan')
     expect(scenarioOf('somewhere', 'Somewhere Else').name).toBe('Somewhere Else')
     expect(roadChoices([ewr, other]).map(c => [c.scenario.id, c.summary !== null]))
-      .toEqual([['turnpike14', true], ['fdr_lower_manhattan', false], ['somewhere', true]])
+      .toEqual([['turnpike14', true], ['fdr_lower_manhattan', false], ['fifth_avenue', false], ['somewhere', true]])
+    expect(scenarioOf('fifth_avenue').recorded).toBe(true)
   })
   it('starts on the turnpike, and never on a road the engine lacks', () => {
     expect(pickRoad([fdr, ewr], null)).toBe(ewr)

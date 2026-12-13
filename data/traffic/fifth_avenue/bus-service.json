@@ -1,0 +1,3547 @@
+{
+  "retrieved": "2026-12-13",
+  "serviceDate": "2026-10-20",
+  "timeZone": "America/New_York",
+  "localWindow": [
+    "16:45:00",
+    "18:00:00"
+  ],
+  "sourceType": "scheduled public MTA GTFS",
+  "status": "estimated",
+  "entryTimeUnit": "seconds after local midnight",
+  "entryReference": {
+    "originLatLon": [
+      40.75885136,
+      -73.97697246
+    ],
+    "boundsGridM": {
+      "east": [
+        -95,
+        95
+      ],
+      "north": [
+        -145,
+        65
+      ]
+    }
+  },
+  "feeds": {
+    "bx": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_bx.zip",
+      "published": "Fri, 16 Oct 2026 15:14:41 GMT",
+      "trips": []
+    },
+    "b": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_b.zip",
+      "published": "Fri, 16 Oct 2026 15:14:43 GMT",
+      "trips": [
+        {
+          "id": "UP_D6-Weekday-SDon-100500_X2737_720",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60628,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-101000_B6_272",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "CONEY ISL SEA GTE via 23 ST-FDR via CROP",
+          "shape": "X380038",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60928,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-101500_X2737_707",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61228,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-102000_X2838_807",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "BENSONHURST CROPSEY AV via 23 ST via FDR",
+          "shape": "X380037",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61528,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-102500_X2737_704",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61828,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-103000_X2838_819",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "CONEY ISL SEA GTE via 23 ST-FDR via CROP",
+          "shape": "X380038",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62128,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-103500_X2737_737",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62428,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-104000_X2737_709",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "BENSONHURST CROPSEY AV via 23 ST via FDR",
+          "shape": "X380037",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62728,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-104500_X2737_714",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63028,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-105000_X2737_711",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "CONEY ISL SEA GTE via 23 ST-FDR via CROP",
+          "shape": "X380038",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63328,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-105500_X2737_717",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63628,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-106000_X2737_715",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "BENSONHURST CROPSEY AV via 23 ST via FDR",
+          "shape": "X380037",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63928,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-106500_X2838_809",
+          "route": "X37",
+          "direction": "1",
+          "headsign": "BAY RIDGE SHORE RD via 23 ST via FDR DR",
+          "shape": "X370025",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64228,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "UP_D6-Weekday-SDon-107000_X2838_821",
+          "route": "X38",
+          "direction": "1",
+          "headsign": "CONEY ISL SEA GTE via 23 ST-FDR via CROP",
+          "shape": "X380038",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64528,
+          "stops": [],
+          "movement": "avenue-southbound"
+        }
+      ]
+    },
+    "m": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip",
+      "published": "Fri, 16 Oct 2026 15:14:42 GMT",
+      "trips": [
+        {
+          "id": "MV_D6-Weekday-SDon-090400_M2_207",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60374,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:47:09",
+              "departure": "16:47:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-093400_M4_430",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60403,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "16:48:03",
+              "departure": "16:48:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-093300_M2_234",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60412,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:47:43",
+              "departure": "16:47:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-094700_M1_124",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60554,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:50:09",
+              "departure": "16:50:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-090800_M5_534",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60594,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "16:51:37",
+              "departure": "16:51:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-100500_M50_357",
+          "route": "M50",
+          "direction": "1",
+          "headsign": "WEST SIDE 42 ST PIER CROSSTOWN",
+          "shape": "M500004",
+          "entry": [
+            95.0,
+            -117.9
+          ],
+          "exit": [
+            -95.0,
+            -124.9
+          ],
+          "entryTime": 60766,
+          "stops": [
+            {
+              "id": "402189",
+              "name": "W 49 ST/5 AV",
+              "lat": 40.758113,
+              "lon": -73.978021,
+              "arrival": "16:54:00",
+              "departure": "16:54:00"
+            }
+          ],
+          "movement": "49th-westbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-095200_M35_305",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M010003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60794,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:54:09",
+              "departure": "16:54:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-099800_M50_359",
+          "route": "M50",
+          "direction": "0",
+          "headsign": "EAST SIDE 49 ST-1 AV CROSSTOWN",
+          "shape": "M500012",
+          "entry": [
+            -95.0,
+            -45.2
+          ],
+          "exit": [
+            95.0,
+            -37.9
+          ],
+          "entryTime": 60845,
+          "stops": [
+            {
+              "id": "402171",
+              "name": "E 50 ST/5 AV",
+              "lat": 40.758431,
+              "lon": -73.977104,
+              "arrival": "16:55:00",
+              "departure": "16:55:00"
+            }
+          ],
+          "movement": "50th-eastbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094100_M2_218",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60892,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:55:43",
+              "departure": "16:55:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-091400_M3_323",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61034,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:58:09",
+              "departure": "16:58:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-091600_M4_413",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61074,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "16:59:37",
+              "departure": "16:59:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-095700_M1_126",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61094,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "16:59:09",
+              "departure": "16:59:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094600_M5_539",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61123,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:00:03",
+              "departure": "17:00:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094900_M3_317",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61372,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:03:43",
+              "departure": "17:03:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-096300_M7_221",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M010003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61454,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:05:09",
+              "departure": "17:05:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-092400_M5_514",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61554,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:07:37",
+              "departure": "17:07:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-092400_M3_318",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61634,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:08:09",
+              "departure": "17:08:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-102000_M50_356",
+          "route": "M50",
+          "direction": "1",
+          "headsign": "WEST SIDE 42 ST PIER CROSSTOWN",
+          "shape": "M500004",
+          "entry": [
+            95.0,
+            -117.9
+          ],
+          "exit": [
+            -95.0,
+            -124.9
+          ],
+          "entryTime": 61666,
+          "stops": [
+            {
+              "id": "402189",
+              "name": "W 49 ST/5 AV",
+              "lat": 40.758113,
+              "lon": -73.978021,
+              "arrival": "17:09:00",
+              "departure": "17:09:00"
+            }
+          ],
+          "movement": "49th-westbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-101300_M50_361",
+          "route": "M50",
+          "direction": "0",
+          "headsign": "EAST SIDE 49 ST-1 AV CROSSTOWN",
+          "shape": "M500012",
+          "entry": [
+            -95.0,
+            -45.2
+          ],
+          "exit": [
+            95.0,
+            -37.9
+          ],
+          "entryTime": 61797,
+          "stops": [
+            {
+              "id": "402171",
+              "name": "E 50 ST/5 AV",
+              "lat": 40.758431,
+              "lon": -73.977104,
+              "arrival": "17:11:00",
+              "departure": "17:11:00"
+            }
+          ],
+          "movement": "50th-eastbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-096900_M1_125",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61814,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:11:09",
+              "departure": "17:11:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-095800_M5_536",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61843,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:12:03",
+              "departure": "17:12:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-095700_M2_223",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61852,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:11:43",
+              "departure": "17:11:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-093200_M4_419",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61974,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:14:37",
+              "departure": "17:14:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-097500_M1_128",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62174,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:17:09",
+              "departure": "17:17:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-093600_M2_208",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62354,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:20:09",
+              "departure": "17:20:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094000_M5_513",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62454,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:22:37",
+              "departure": "17:22:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-097000_M4_418",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62563,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:24:03",
+              "departure": "17:24:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-103500_M50_359",
+          "route": "M50",
+          "direction": "1",
+          "headsign": "WEST SIDE 42 ST PIER CROSSTOWN",
+          "shape": "M500004",
+          "entry": [
+            95.0,
+            -117.9
+          ],
+          "exit": [
+            -95.0,
+            -124.9
+          ],
+          "entryTime": 62566,
+          "stops": [
+            {
+              "id": "402189",
+              "name": "W 49 ST/5 AV",
+              "lat": 40.758113,
+              "lon": -73.978021,
+              "arrival": "17:24:00",
+              "departure": "17:24:00"
+            }
+          ],
+          "movement": "49th-westbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-096500_M2_226",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62572,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:23:43",
+              "departure": "17:23:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-098300_M7_225",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62654,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:25:09",
+              "departure": "17:25:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-102800_M50_360",
+          "route": "M50",
+          "direction": "0",
+          "headsign": "EAST SIDE 49 ST-1 AV CROSSTOWN",
+          "shape": "M500012",
+          "entry": [
+            -95.0,
+            -45.2
+          ],
+          "exit": [
+            95.0,
+            -37.9
+          ],
+          "entryTime": 62697,
+          "stops": [
+            {
+              "id": "402171",
+              "name": "E 50 ST/5 AV",
+              "lat": 40.758431,
+              "lon": -73.977104,
+              "arrival": "17:26:00",
+              "departure": "17:26:00"
+            }
+          ],
+          "movement": "50th-eastbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094800_M4_443",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62994,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:31:37",
+              "departure": "17:31:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-097300_M2_227",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63052,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:31:43",
+              "departure": "17:31:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-094800_M2_229",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63074,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:32:09",
+              "departure": "17:32:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-099100_M1_138",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M010003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63134,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:33:09",
+              "departure": "17:33:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-098500_M5_526",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63463,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:39:03",
+              "departure": "17:39:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-105000_M50_361",
+          "route": "M50",
+          "direction": "1",
+          "headsign": "WEST SIDE 42 ST PIER CROSSTOWN",
+          "shape": "M500004",
+          "entry": [
+            95.0,
+            -117.9
+          ],
+          "exit": [
+            -95.0,
+            -124.9
+          ],
+          "entryTime": 63466,
+          "stops": [
+            {
+              "id": "402189",
+              "name": "W 49 ST/5 AV",
+              "lat": 40.758113,
+              "lon": -73.978021,
+              "arrival": "17:39:00",
+              "departure": "17:39:00"
+            }
+          ],
+          "movement": "49th-westbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-095600_M4_412",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63474,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:39:37",
+              "departure": "17:39:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-098100_M2_236",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63532,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:39:43",
+              "departure": "17:39:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-104300_M50_357",
+          "route": "M50",
+          "direction": "0",
+          "headsign": "EAST SIDE 49 ST-1 AV CROSSTOWN",
+          "shape": "M500012",
+          "entry": [
+            -95.0,
+            -45.2
+          ],
+          "exit": [
+            95.0,
+            -37.9
+          ],
+          "entryTime": 63597,
+          "stops": [
+            {
+              "id": "402171",
+              "name": "E 50 ST/5 AV",
+              "lat": 40.758431,
+              "lon": -73.977104,
+              "arrival": "17:41:00",
+              "departure": "17:41:00"
+            }
+          ],
+          "movement": "50th-eastbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-096000_M3_330",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63734,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:43:09",
+              "departure": "17:43:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-100100_M1_139",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63734,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:43:09",
+              "departure": "17:43:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-096400_M5_527",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63894,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:46:37",
+              "departure": "17:46:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-099100_M3_326",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64132,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:49:43",
+              "departure": "17:49:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-100000_M5_538",
+          "route": "M5",
+          "direction": "1",
+          "headsign": "LIMITED 31 ST 6 AV",
+          "shape": "M050009",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64303,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:53:03",
+              "departure": "17:53:03"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "OF_D6-Weekday-SDon-101100_M1_129",
+          "route": "M1",
+          "direction": "1",
+          "headsign": "SOHO CENTRE ST via 5 AV/ via BROADWAY",
+          "shape": "M010004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64334,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:53:09",
+              "departure": "17:53:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-106500_M50_360",
+          "route": "M50",
+          "direction": "1",
+          "headsign": "WEST SIDE 42 ST PIER CROSSTOWN",
+          "shape": "M500004",
+          "entry": [
+            95.0,
+            -117.9
+          ],
+          "exit": [
+            -95.0,
+            -124.9
+          ],
+          "entryTime": 64366,
+          "stops": [
+            {
+              "id": "402189",
+              "name": "W 49 ST/5 AV",
+              "lat": 40.758113,
+              "lon": -73.978021,
+              "arrival": "17:54:00",
+              "departure": "17:54:00"
+            }
+          ],
+          "movement": "49th-westbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-097200_M3_325",
+          "route": "M3",
+          "direction": "1",
+          "headsign": "EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M030008",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64454,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:55:09",
+              "departure": "17:55:09"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-097400_M4_447",
+          "route": "M4",
+          "direction": "1",
+          "headsign": "MIDTOWN  32 ST & 5 AV via BWAY 5 AV",
+          "shape": "M040003",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64494,
+          "stops": [
+            {
+              "id": "400515",
+              "name": "5 AV/W 49 ST",
+              "lat": 40.758031,
+              "lon": -73.977678,
+              "arrival": "17:56:37",
+              "departure": "17:56:37"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "MQ_D6-Weekday-SDon-105800_M50_356",
+          "route": "M50",
+          "direction": "0",
+          "headsign": "EAST SIDE 49 ST-1 AV CROSSTOWN",
+          "shape": "M500012",
+          "entry": [
+            -95.0,
+            -45.2
+          ],
+          "exit": [
+            95.0,
+            -37.9
+          ],
+          "entryTime": 64497,
+          "stops": [
+            {
+              "id": "402171",
+              "name": "E 50 ST/5 AV",
+              "lat": 40.758431,
+              "lon": -73.977104,
+              "arrival": "17:56:00",
+              "departure": "17:56:00"
+            }
+          ],
+          "movement": "50th-eastbound"
+        },
+        {
+          "id": "MV_D6-Weekday-SDon-100100_M2_244",
+          "route": "M2",
+          "direction": "1",
+          "headsign": "LIMITED EAST VILLAGE 8 ST via 5 AV",
+          "shape": "M020004",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64732,
+          "stops": [
+            {
+              "id": "450123",
+              "name": "5 AV/W 50 ST",
+              "lat": 40.758663,
+              "lon": -73.977155,
+              "arrival": "17:59:43",
+              "departure": "17:59:43"
+            }
+          ],
+          "movement": "avenue-southbound"
+        }
+      ]
+    },
+    "q": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_q.zip",
+      "published": "Fri, 16 Oct 2026 15:14:43 GMT",
+      "trips": []
+    },
+    "si": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_si.zip",
+      "published": "Fri, 16 Oct 2026 15:14:44 GMT",
+      "trips": [
+        {
+          "id": "CA_D6-Weekday-SDon-099800_SIM3_174",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60430,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-100000_SIM8_310",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60469,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-100000_SIM31_371",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60472,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-100500_SIM24_334",
+          "route": "SIM24",
+          "direction": "1",
+          "headsign": "PRINCES BAY via HUGUENOT AV",
+          "shape": "SIM240063",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60563,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-100200_SIM10_586",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60670,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-100400_SIM25_344",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60709,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-100500_MISC_284",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "SUNNYSIDE via FOREST AV",
+          "shape": "SIM300127",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 60840,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-100800_SIM10_587",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61030,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-101000_MISC_124",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61069,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-101000_MISC_305",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61150,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-101500_SIM31_372",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61372,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-101400_MISC_743",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61390,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-101600_SIM25_345",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61429,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-101500_SIM30_182",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "ROSEBANK via FOREST AV",
+          "shape": "SIM300130",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61440,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-102000_SIM23_328",
+          "route": "SIM23",
+          "direction": "1",
+          "headsign": "ANNADALE via ARDEN AV",
+          "shape": "SIM230079",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61463,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-101800_SIM8_311",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61549,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-102000_MISC_362",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61750,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-102000_MISC_726",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61750,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-102500_MISC_138",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 61972,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-102600_MISC_134",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62062,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-102500_SIM30_184",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "SUNNYSIDE via FOREST AV",
+          "shape": "SIM300127",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62078,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-102600_MISC_122",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62110,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-102800_SIM25_343",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62182,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-103000_SIM3_176",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62350,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-103500_SIM24_335",
+          "route": "SIM24",
+          "direction": "1",
+          "headsign": "PRINCES BAY via HUGUENOT AV",
+          "shape": "SIM240063",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62363,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-103200_SIM10_589",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62470,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-103400_SIM8_312",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62542,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-103500_MISC_136",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62572,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-103500_MISC_319",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "ROSEBANK via FOREST AV",
+          "shape": "SIM300130",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62678,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-103800_SIM10_593",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62830,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-104000_MISC_146",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 62902,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-104200_SIM8_314",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63022,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-104200_SIM3_175",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63070,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-104500_SIM31_374",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63172,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-104400_SIM10_594",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63190,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-105000_SIM23_329",
+          "route": "SIM23",
+          "direction": "1",
+          "headsign": "ANNADALE via ARDEN AV",
+          "shape": "SIM230079",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63263,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-104500_MISC_311",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "SUNNYSIDE via FOREST AV",
+          "shape": "SIM300127",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63278,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-105000_SIM8_315",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63502,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-105000_SIM10_595",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63550,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-105200_SIM25_346",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63622,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-105500_SIM31_373",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63772,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-105500_MISC_296",
+          "route": "SIM3",
+          "direction": "1",
+          "headsign": "PORT RICHMOND via WATCHOGUE RD",
+          "shape": "SIM30129",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63850,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-105500_SIM10_590",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63850,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-105800_SIM8_316",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 63982,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-106000_MISC_143",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64150,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-106500_SIM24_336",
+          "route": "SIM24",
+          "direction": "1",
+          "headsign": "PRINCES BAY via HUGUENOT AV",
+          "shape": "SIM240063",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64163,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CA_D6-Weekday-SDon-106000_SIM30_183",
+          "route": "SIM30",
+          "direction": "1",
+          "headsign": "ROSEBANK via FOREST AV",
+          "shape": "SIM300130",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64178,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-106500_SIM25_347",
+          "route": "SIM25",
+          "direction": "1",
+          "headsign": "TOTTENVILLE via ROSSVILLE AV via FOSTER",
+          "shape": "SIM250087",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64402,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "YU_D6-Weekday-SDon-106500_MISC_742",
+          "route": "SIM10",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via HYLAN via RICH",
+          "shape": "SIM100096",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64450,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-106800_SIM8_317",
+          "route": "SIM8",
+          "direction": "1",
+          "headsign": "ARDEN HTS via RICHMOND AV via WOODROW RD",
+          "shape": "SIM80094",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64582,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "CH_D6-Weekday-SDon-107000_SIM31_375",
+          "route": "SIM31",
+          "direction": "1",
+          "headsign": "ELTINGVILLE TRANS CTR via FOREST HILL RD",
+          "shape": "SIM310079",
+          "entry": [
+            -1.5,
+            65.0
+          ],
+          "exit": [
+            5.0,
+            -145.0
+          ],
+          "entryTime": 64672,
+          "stops": [],
+          "movement": "avenue-southbound"
+        }
+      ]
+    },
+    "busco": {
+      "source": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_busco.zip",
+      "published": "Fri, 16 Oct 2026 15:14:45 GMT",
+      "trips": [
+        {
+          "id": "47415707-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM4",
+          "direction": "0",
+          "headsign": "GERRITSEN BCH GERRITSEN AV",
+          "shape": "BM40102",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60397,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420318-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM3",
+          "direction": "1",
+          "headsign": "MIDTOWN 26 ST via 5 AV",
+          "shape": "BXM30187",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60458,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415599-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM2",
+          "direction": "0",
+          "headsign": "CANARSIE WILLIAMS AV via AVENUE H via AVENUE M",
+          "shape": "BM20216",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60577,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415642-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM1",
+          "direction": "0",
+          "headsign": "MILL BASIN - E. 66 ST via AVENUE K",
+          "shape": "BM10143",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60697,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410935-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM10",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM100122",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60715,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "16:52:00",
+              "departure": "16:52:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420137-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM11",
+          "direction": "1",
+          "headsign": "EAST MIDTOWN 23 ST via BRONX ZOO via 5 AV",
+          "shape": "BXM110236",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60770,
+          "stops": [
+            {
+              "id": "450122",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759158,
+              "lon": -73.976839,
+              "arrival": "16:53:00",
+              "departure": "16:53:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369428-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 60807,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415652-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM5",
+          "direction": "0",
+          "headsign": "SPRING CREEK SEAVIEW AV via LINDEN BL via PENN AV",
+          "shape": "BM50082",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61197,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369421-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61287,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415648-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM3",
+          "direction": "0",
+          "headsign": "SHEEPSHEAD BAY EMMONS AV via OCEAN AV",
+          "shape": "BM30112",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61417,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410530-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM6",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM60124",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61435,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:04:00",
+              "departure": "17:04:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410848-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM9",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM90159",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61495,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:05:00",
+              "departure": "17:05:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415710-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM4",
+          "direction": "0",
+          "headsign": "GERRITSEN BCH GERRITSEN AV",
+          "shape": "BM40102",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61597,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410949-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM8",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM80189",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61675,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:08:00",
+              "departure": "17:08:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415563-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM2",
+          "direction": "0",
+          "headsign": "CANARSIE WILLIAMS AV via AVENUE H via AVENUE M",
+          "shape": "BM20216",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61777,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369480-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61827,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415591-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM1",
+          "direction": "0",
+          "headsign": "MILL BASIN - E. 66 ST via AVENUE K",
+          "shape": "BM10143",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61897,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420273-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM4",
+          "direction": "1",
+          "headsign": "MIDTOWN 26 ST via 5 AV",
+          "shape": "BXM40141",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61898,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410670-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM7",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM70277",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 61915,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:12:00",
+              "departure": "17:12:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369481-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62378,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420136-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM11",
+          "direction": "1",
+          "headsign": "EAST MIDTOWN 23 ST via BRONX ZOO via 5 AV",
+          "shape": "BXM110236",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62392,
+          "stops": [
+            {
+              "id": "450122",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759158,
+              "lon": -73.976839,
+              "arrival": "17:20:00",
+              "departure": "17:20:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410488-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM10",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM100122",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62395,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:20:00",
+              "departure": "17:20:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415248-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM5",
+          "direction": "0",
+          "headsign": "SPRING CREEK SEAVIEW AV via LINDEN BL via PENN AV",
+          "shape": "BM50082",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62497,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415623-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM3",
+          "direction": "0",
+          "headsign": "SHEEPSHEAD BAY EMMONS AV via OCEAN AV",
+          "shape": "BM30112",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62617,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415617-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM4",
+          "direction": "0",
+          "headsign": "GERRITSEN BCH GERRITSEN AV",
+          "shape": "BM40102",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62697,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415610-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM1",
+          "direction": "0",
+          "headsign": "MILL BASIN - E. 66 ST via AVENUE K",
+          "shape": "BM10143",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62797,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410365-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM8",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM80189",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62875,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:28:00",
+              "departure": "17:28:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415395-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM2",
+          "direction": "0",
+          "headsign": "CANARSIE WILLIAMS AV via AVENUE H via AVENUE M",
+          "shape": "BM20216",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 62977,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369488-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63038,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410682-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM9",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM90159",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63295,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:35:00",
+              "departure": "17:35:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410957-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM7",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM70277",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63295,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:35:00",
+              "departure": "17:35:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369491-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63638,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415130-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM5",
+          "direction": "0",
+          "headsign": "SPRING CREEK SEAVIEW AV via LINDEN BL via PENN AV",
+          "shape": "BM50082",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63697,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415638-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM1",
+          "direction": "0",
+          "headsign": "MILL BASIN - E. 66 ST via AVENUE K",
+          "shape": "BM10143",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63697,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415576-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM3",
+          "direction": "0",
+          "headsign": "SHEEPSHEAD BAY EMMONS AV via OCEAN AV",
+          "shape": "BM30112",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63817,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415626-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM4",
+          "direction": "0",
+          "headsign": "GERRITSEN BCH GERRITSEN AV",
+          "shape": "BM40102",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 63897,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420319-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM3",
+          "direction": "1",
+          "headsign": "MIDTOWN 26 ST via 5 AV",
+          "shape": "BXM30187",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64058,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415646-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM2",
+          "direction": "0",
+          "headsign": "CANARSIE WILLIAMS AV via AVENUE H via AVENUE M",
+          "shape": "BM20216",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64177,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47420138-YOPD6-YO_D6-Weekday-04",
+          "route": "BxM11",
+          "direction": "1",
+          "headsign": "EAST MIDTOWN 23 ST via BRONX ZOO via 5 AV",
+          "shape": "BXM110236",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64192,
+          "stops": [
+            {
+              "id": "450122",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759158,
+              "lon": -73.976839,
+              "arrival": "17:50:00",
+              "departure": "17:50:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410952-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM10",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM100122",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64195,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:50:00",
+              "departure": "17:50:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369496-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64238,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415608-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM1",
+          "direction": "0",
+          "headsign": "MILL BASIN - E. 66 ST via AVENUE K",
+          "shape": "BM10143",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64597,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47410701-ECPD6-EC_D6-Weekday-04-SDon",
+          "route": "BxM8",
+          "direction": "1",
+          "headsign": "MIDTOWN 23 ST via 5 AV",
+          "shape": "BXM80189",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64675,
+          "stops": [
+            {
+              "id": "450046",
+              "name": "5 AV/W 51 ST",
+              "lat": 40.759315,
+              "lon": -73.976742,
+              "arrival": "17:58:00",
+              "departure": "17:58:00"
+            }
+          ],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47415375-SCPD6-SC_D6-Weekday-04-SDon",
+          "route": "BM3",
+          "direction": "0",
+          "headsign": "SHEEPSHEAD BAY EMMONS AV via OCEAN AV",
+          "shape": "BM30112",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64717,
+          "stops": [],
+          "movement": "avenue-southbound"
+        },
+        {
+          "id": "47369494-LGPD6-LG_D6-Weekday-04-SDon",
+          "route": "Q32",
+          "direction": "1",
+          "headsign": "PENN STATION",
+          "shape": "Q320057",
+          "entry": [
+            -1.6,
+            65.0
+          ],
+          "exit": [
+            3.7,
+            -145.0
+          ],
+          "entryTime": 64778,
+          "stops": [],
+          "movement": "avenue-southbound"
+        }
+      ]
+    }
+  }
+}

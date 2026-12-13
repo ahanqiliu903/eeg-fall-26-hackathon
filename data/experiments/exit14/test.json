@@ -1,0 +1,77 @@
+{
+  "id": "exit14-morning-rush",
+  "version": "1",
+  "sceneId": "turnpike14",
+  "startTimeISO": "2026-12-14T07:30:00-05:00",
+  "seed": 42,
+  "warmupSec": 0,
+  "measureSec": 1800,
+  "cutoffSec": 1800,
+  "routingPolicy": "fastest",
+  "movementGroups": [
+    {
+      "id": "newark-to-bay",
+      "movements": [
+        {
+          "origin": "i78_eb_express_in",
+          "destination": "hce_eb_out"
+        },
+        {
+          "origin": "i78_eb_local_in",
+          "destination": "hce_eb_out"
+        },
+        {
+          "origin": "us19_in",
+          "destination": "hce_eb_out"
+        },
+        {
+          "origin": "i95_sb_exit14_in",
+          "destination": "hce_eb_out"
+        }
+      ]
+    },
+    {
+      "id": "northbound-to-bay",
+      "movements": [
+        {
+          "origin": "i95_nb_inner_in",
+          "destination": "hce_eb_out"
+        },
+        {
+          "origin": "i95_nb_outer_in",
+          "destination": "hce_eb_out"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "newark-arrivals",
+      "movementGroupId": "newark-to-bay",
+      "metric": "completed",
+      "operator": "gte",
+      "required": 785
+    },
+    {
+      "id": "northbound-arrivals",
+      "movementGroupId": "northbound-to-bay",
+      "metric": "completed",
+      "operator": "gte",
+      "required": 540
+    },
+    {
+      "id": "newark-routes",
+      "movementGroupId": "newark-to-bay",
+      "metric": "unreachable",
+      "operator": "lte",
+      "required": 0
+    },
+    {
+      "id": "northbound-routes",
+      "movementGroupId": "northbound-to-bay",
+      "metric": "unreachable",
+      "operator": "lte",
+      "required": 0
+    }
+  ]
+}

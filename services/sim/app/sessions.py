@@ -4,8 +4,10 @@ import asyncio
 import logging
 import secrets
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
-from datetime import datetime
+from datetime import UTC, datetime
+from functools import partial
 from time import monotonic
 from zoneinfo import ZoneInfo
 
@@ -13,10 +15,11 @@ from anyio import to_thread
 from fastapi import HTTPException
 
 from . import demand
-from .contracts import (CommandAck, SessionInfo, SessionRequest, SimulationCommand,
-                        SimulationSnapshot, SpeedPayload)
+from .contracts import (AdvancePayload, CommandAck, RunReport, SessionInfo, SessionRequest,
+                        SimulationCommand, SimulationSnapshot, SpeedPayload, TestDefinition)
 from .engine import Engine
-from .scenarios import Scenario
+from .runs import Finished, Run, run_key
+from .scenarios import Bundle, Scenario
 
 log = logging.getLogger(__name__)
 MAX_ENGINES = 4
@@ -26,6 +29,9 @@ RECONNECT_SEC = 45
 MAX_LIFETIME_SEC = 3600
 FRAME_SEC = 0.1
 MAX_BATCH_SEC = 24
+MAX_ADVANCE_BATCH_SEC = 120
+IDLE_SEC = 5  # without a viewer, before a session makes way for a new one
+CAPACITY_WAIT_SEC = 3
 NY = ZoneInfo("America/New_York")
 
 
@@ -46,21 +52,45 @@ class RateLimit:
 
 
 class Session:
-    """The engine and its optional control run advance and publish in lockstep."""
+    """The engine and its optional control run advance and publish in lockstep.
 
-    def __init__(self, scenario: Scenario, request: SessionRequest):
-        scene, profile = scenario.scene, scenario.profile
+    `scenario` decides who travels when. The engines run `design` and `reference`,
+    which may be different roads. Both are the scenario itself by default. Naming a
+    bundle or a test makes this an experiment, whose frames carry its findings.
+    """
+
+    def __init__(self, scenario: Scenario, request: SessionRequest, design: Bundle | None = None,
+                 reference: Bundle | None = None, test: TestDefinition | None = None, routing: str = "fastest"):
+        design, reference = design or scenario, reference or scenario
         self.id = secrets.token_urlsafe(32)
         baseline = secrets.token_urlsafe(32) if request.compare else None
+        self.test = test
+        self.duration = test.cutoffSec if test else demand.DEFAULT_DURATION_SEC
         start = datetime.fromisoformat(request.startTimeISO).astimezone(NY)
-        releases = demand.freeze(scene, start, demand.DEFAULT_DURATION_SEC, request.seed, profile)
+        # The trips come from the original road, before any redesign gets a say.
+        releases = demand.freeze(scenario.scene, start, self.duration, request.seed, scenario.profile)
+        schedule_hash = demand.schedule_hash(releases)
+        sides = {self.id: design, **({baseline: reference} if baseline else {})}
+        named = {}
+        if design.reference:
+            named["bundleId"] = design.reference.bundleId
+            if baseline:
+                named |= {"referenceBundleId": reference.reference.bundleId,
+                          "referenceSceneVersion": reference.scene.version}
         self.info = SessionInfo(
-            scenarioId=self.id, sceneId=scenario.id, sceneVersion=scene.version,
-            baselineId=baseline, demandQuality=demand.quality(profile),
-            odScheduleHash=demand.schedule_hash(releases),
+            scenarioId=self.id, sceneId=scenario.id, sceneVersion=design.scene.version,
+            baselineId=baseline, demandQuality=demand.quality(scenario.profile),
+            odScheduleHash=schedule_hash, **named,
         )
         self.speed = request.speedTarget
+        self.target: int | None = None  # where an accelerated advance ends
         self.engines: dict[str, Engine] = {}
+        self.runs: dict[str, Run] = {}
+        self.run_keys = {key: run_key(bundle.reference.bundleId, schedule_hash, request.seed, routing,
+                                      start.astimezone(UTC).isoformat(), self.duration)
+                         for key, bundle in sides.items() if bundle.reference}
+        self.disturbed = False  # by a player's incident, so not a reference for anything
+        self.finished: Finished | None = None
         self.lock = asyncio.Lock()
         self.stop = asyncio.Event()
         self.acknowledged: dict[str, tuple[SimulationCommand, CommandAck]] = {}
@@ -68,11 +98,16 @@ class Session:
         self.viewers = 0
         self.frames: dict[str, SimulationSnapshot] = {}
         with ExitStack() as stack:
-            for key in (self.id, baseline):
-                if key:
-                    engine = Engine(scene, scenario.network, releases, start, request.seed, key)
-                    stack.callback(engine.close)
-                    self.engines[key] = engine
+            for key, bundle in sides.items():
+                engine = Engine(bundle.scene, bundle.network, releases, start, request.seed, key,
+                                routing, isinstance(bundle, Scenario))
+                stack.callback(engine.close)
+                self.engines[key] = engine
+                if bundle.reference:
+                    self.runs[key] = run = Run(bundle, scenario.scene, test)
+                    run.observe(engine.observe())
+            # Closed before the engines, so none is torn down in the middle of a step.
+            self.pool = stack.enter_context(ThreadPoolExecutor(len(sides)))
             self.frames = self._snapshot(False)
             self.resources = stack.pop_all()
         self.created = self.last_contact = self.anchor_wall = monotonic()
@@ -84,12 +119,21 @@ class Session:
         return self.engines[self.id].sim_sec
 
     def _snapshot(self, behind: bool) -> dict[str, SimulationSnapshot]:
-        return {key: engine.snapshot(self.speed, behind) for key, engine in self.engines.items()}
+        frames = {key: engine.snapshot(self.speed, behind) for key, engine in self.engines.items()}
+        return {key: frame.model_copy(update=self.runs[key].fields()) if key in self.runs else frame
+                for key, frame in frames.items()}
+
+    async def report(self, key: str) -> RunReport:
+        async with self.lock:
+            return self.runs[key].report(self.info.odScheduleHash)
 
     def _advance(self, seconds: int, behind: bool):
-        for engine in self.engines.values():
-            engine.step(seconds)
-        if self.sim_sec >= demand.DEFAULT_DURATION_SEC:
+        batches = list(self.pool.map(lambda engine: engine.step(seconds), self.engines.values()))
+        for key, batch in zip(self.engines, batches):
+            if key in self.runs:
+                for observation in batch:
+                    self.runs[key].observe(observation)
+        if self.sim_sec >= self.duration:
             self.speed = 0
             behind = False
         return self._snapshot(behind)
@@ -97,18 +141,33 @@ class Session:
     async def _tick(self):
         # Cap work per iteration, retaining the entire outstanding time debt.
         async with self.lock:
-            if not self.speed or self.stop.is_set():
+            if self.stop.is_set() or not self.speed and self.target is None:
                 return
-            goal = self.anchor_sim + int((monotonic() - self.anchor_wall) * self.speed)
-            due = min(goal, demand.DEFAULT_DURATION_SEC) - self.sim_sec
+            if self.target is not None:
+                goal, limit, slack = self.target, MAX_ADVANCE_BATCH_SEC, 0
+            else:
+                goal = self.anchor_sim + int((monotonic() - self.anchor_wall) * self.speed)
+                limit, slack = MAX_BATCH_SEC, self.speed / 4
+            due = min(goal, self.duration) - self.sim_sec
             if due > 0:
-                n = min(due, self.batch_limit)
+                n = min(due, self.batch_limit, limit)
                 start = monotonic()
-                self.frames = await to_thread.run_sync(self._advance, n, due - n > self.speed / 4)
+                self.frames = await to_thread.run_sync(self._advance, n, due - n > slack)
                 elapsed = max(0.001, monotonic() - start)
                 # Estimate how many 1s steps fit in one frame. Shorten slow
                 # batches to keep command and snapshot latency bounded.
-                self.batch_limit = max(1, min(MAX_BATCH_SEC, round(n * FRAME_SEC / elapsed)))
+                self.batch_limit = max(1, min(limit, round(n * FRAME_SEC / elapsed)))
+                if self.sim_sec >= self.duration and self.finished and self.test:
+                    for key, run in self.runs.items():
+                        if key != self.id or not self.disturbed:
+                            self.finished.put(self.run_keys[key], run)
+            if self.target is not None and self.sim_sec >= self.target:
+                self._resume()
+
+    def _resume(self):
+        """Follow the wall clock from here, at the current speed."""
+        self.target = None
+        self.anchor_sim, self.anchor_wall = self.sim_sec, monotonic()
 
     async def run(self):
         try:
@@ -119,7 +178,8 @@ class Session:
                 if not self.viewers and now - self.last_contact > RECONNECT_SEC:
                     break
                 await self._tick()
-                timeout = max(0.001, FRAME_SEC - (monotonic() - now))
+                # An advance continues at once. Commands waiting for the lock still go first.
+                timeout = 0.001 if self.target is not None else max(0.001, FRAME_SEC - (monotonic() - now))
                 try:
                     await asyncio.wait_for(self.stop.wait(), timeout)
                 except TimeoutError:
@@ -143,13 +203,19 @@ class Session:
                 return previous[1]
             if len(self.acknowledged) >= MAX_COMMANDS:
                 raise HTTPException(429, "Session command limit reached")
-            if self.sim_sec >= demand.DEFAULT_DURATION_SEC:
+            if self.sim_sec >= self.duration:
                 raise HTTPException(409, "Schedule complete")
             if isinstance(cmd.payload, SpeedPayload):
-                if self.speed != cmd.payload.speedTarget:
-                    self.anchor_sim, self.anchor_wall = self.sim_sec, monotonic()
+                # Also ends an advance early.
+                if self.speed != cmd.payload.speedTarget or self.target is not None:
+                    self._resume()
                     self.speed = cmd.payload.speedTarget
+            elif isinstance(cmd.payload, AdvancePayload):
+                if not self.sim_sec <= cmd.payload.simSec <= self.duration:
+                    raise HTTPException(422, "Time already passed or beyond the schedule")
+                self.target = cmd.payload.simSec
             else:
+                self.disturbed = True
                 try:
                     await to_thread.run_sync(self.engines[self.id].apply, cmd)
                 except ValueError:
@@ -158,7 +224,7 @@ class Session:
                     self.stop.set()
                     raise HTTPException(503, "Simulation unavailable") from None
             try:
-                self.frames = await to_thread.run_sync(self._snapshot, False)
+                self.frames = await to_thread.run_sync(self._snapshot, self.target is not None)
             except Exception:
                 self.stop.set()
                 raise HTTPException(503, "Simulation unavailable") from None
@@ -176,30 +242,44 @@ class Sessions:
         self.tasks: dict[Session, asyncio.Task] = {}
         self.used = 0
         self.starting: set[asyncio.Task] = set()
-        self.starts = RateLimit(8, 60)
+        self.starts = RateLimit(20, 60)
+        self.finished = Finished()
 
-    async def create(self, scenario: Scenario, request: SessionRequest):
+    async def _make_room(self, count: int):
+        """A retest starts its pair before the old one is dropped. If another pair is
+        still closing or was abandoned, wait for it instead of failing."""
+        deadline = monotonic() + CAPACITY_WAIT_SEC
+        while self.used + count > MAX_ENGINES:
+            idle = [s for s in self.tasks if not s.viewers and monotonic() - s.last_contact > IDLE_SEC]
+            if idle and not any(s.stop.is_set() for s in self.tasks):
+                min(idle, key=lambda s: s.last_contact).stop.set()
+            elif monotonic() > deadline:
+                raise HTTPException(503, "Simulation capacity reached")
+            await asyncio.sleep(.05)
+
+    async def create(self, scenario: Scenario, request: SessionRequest, **options):
+        """`options` are the design, reference, test and routing of Session."""
         self.starts.check()
         count = 2 if request.compare else 1
-        if self.used + count > MAX_ENGINES:
-            raise HTTPException(503, "Simulation capacity reached")
+        await self._make_room(count)
         self.used += count
         # If the HTTP client drops out during startup, retain ownership of the
         # process until its session expires or the application shuts down.
-        task = asyncio.create_task(self._start(scenario, request, count))
+        task = asyncio.create_task(self._start(scenario, request, count, options))
         self.starting.add(task)
         task.add_done_callback(self.starting.discard)
         return await asyncio.shield(task)
 
-    async def _start(self, scenario, request, count):
+    async def _start(self, scenario, request, count, options):
         try:
-            session = await to_thread.run_sync(Session, scenario, request)
+            session = await to_thread.run_sync(partial(Session, scenario, request, **options))
         except BaseException as exc:
             self.used -= count
             if isinstance(exc, Exception):
                 log.error("Session startup failed (%s)", type(exc).__name__)
                 raise HTTPException(503, "Simulation startup failed") from None
             raise
+        session.finished = self.finished
         for key in session.engines:
             self.by_id[key] = session
         self.tasks[session] = asyncio.create_task(self._run(session))

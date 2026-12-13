@@ -20,7 +20,7 @@ ORIGIN = {"origin": "http://localhost:5173"}
 
 
 class ClockEngine:
-    def __init__(self, scene, network, releases, start, seed, scenario):
+    def __init__(self, scene, network, releases, start, seed, scenario, *options):
         self.start, self.scenario, self.releases = start, scenario, releases
         self.closed = False
         self.sim_sec = 0

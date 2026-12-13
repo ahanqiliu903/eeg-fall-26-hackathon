@@ -1,0 +1,78 @@
+{
+ "formatVersion": 1,
+ "designId": "exit14-i95-south-flyover",
+ "revisionId": "i95-south-flyover",
+ "parentRevisionId": null,
+ "baseSceneId": "turnpike14",
+ "baseSceneVersion": "exit14-c6d161d1f280",
+ "edits": [
+  {
+   "type": "addRoad",
+   "roadId": "i95-south-flyover",
+   "shape": "curved",
+   "controlPoints": [
+    [21.63, 12.18, 11.13],
+    [287.98, -94.15, 24.87],
+    [522.57, -269.06, 7],
+    [785.11, -384.47, 7]
+   ],
+   "laneCount": 1,
+   "speedLimitMps": 20,
+   "allowedClasses": [
+    "passenger",
+    "truck",
+    "bus"
+   ]
+  },
+  {
+   "type": "attachRoad",
+   "roadId": "i95-south-flyover",
+   "endpoint": "start",
+   "targetRoadId": "s_e",
+   "target": {
+    "kind": "mid",
+    "distanceM": 515
+   },
+   "laneJoins": [
+    {
+     "roadLane": 0,
+     "targetLane": 0
+    }
+   ],
+   "join": "existing"
+  },
+  {
+   "type": "attachRoad",
+   "roadId": "i95-south-flyover",
+   "endpoint": "end",
+   "targetRoadId": "hce_eb_out",
+   "target": {
+    "kind": "mid",
+    "distanceM": 590
+   },
+   "laneJoins": [
+    {
+     "roadLane": 0,
+     "targetLane": 0
+    }
+   ],
+   "join": "own_lane"
+  },
+  {
+   "type": "reshapeRoad",
+   "roadId": "i95-south-flyover",
+   "shape": "curved",
+   "controlPoints": [
+    [21.63, 12.18, 11.13],
+    [287.98, -94.15, 28],
+    [522.57, -269.06, 22],
+    [785.11, -384.47, 7]
+   ]
+  },
+  {
+   "type": "setRoad",
+   "roadId": "i95-south-flyover",
+   "speedLimitMps": 22.35
+  }
+ ]
+}

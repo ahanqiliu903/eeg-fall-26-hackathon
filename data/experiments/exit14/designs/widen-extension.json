@@ -1,0 +1,40 @@
+{
+ "formatVersion": 1,
+ "designId": "exit14-widen-extension",
+ "revisionId": "widen-extension",
+ "parentRevisionId": null,
+ "baseSceneId": "turnpike14",
+ "baseSceneVersion": "exit14-c6d161d1f280",
+ "edits": [
+  {
+   "type": "setRoad",
+   "roadId": "hce_eb_out",
+   "laneCount": 3,
+   "wideningSide": "right"
+  },
+  {
+   "type": "setConnection",
+   "from": {
+    "roadId": "n_e",
+    "laneIndex": 0
+   },
+   "to": {
+    "roadId": "hce_eb_out",
+    "laneIndex": 0
+   },
+   "action": "add"
+  },
+  {
+   "type": "setConnection",
+   "from": {
+    "roadId": "th_merge",
+    "laneIndex": 0
+   },
+   "to": {
+    "roadId": "hce_eb_out",
+    "laneIndex": 1
+   },
+   "action": "add"
+  }
+ ]
+}

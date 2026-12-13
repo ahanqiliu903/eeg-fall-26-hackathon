@@ -26,6 +26,50 @@ command rates protect local demo resources. Use a single ASGI worker. The
 registry is in memory. Sessions expire after an hour of wall time, or after
 45 seconds with no viewers. They pause when the one-day release horizon ends.
 
+## Designs, tests and reports
+
+| Endpoint | Request | Success JSON |
+| --- | --- | --- |
+| POST /api/designs/compile | DesignRevision, at most 256 KB | CompiledBundleReference |
+| GET /api/bundles/{bundleId}/scene | | RoadScene |
+| GET /api/tests | | TestDefinition[] |
+| GET /api/sessions/{id}/report | | RunReport so far, for either side of a pair |
+| GET /api/sessions/{id}/report?final=true | | RunReport of an earlier identical run that reached the cutoff, or 404 |
+
+A rejected design returns 422 with `{"diagnostics": BuildDiagnostic[]}`. Other
+422 responses have `detail`. Two designs compile at once, and 60 a minute.
+
+POST /api/sessions also accepts bundleId, referenceBundleId (with compare=true)
+and testId. A side without a bundle runs the original road. A test sets the
+start time, seed and cutoff, whatever the request says, and the session pauses
+at the cutoff with its report complete. Tests come from
+data/experiments/*/test.json. Their times must be multiples of five seconds.
+Sessions that name none of the three behave as before and have no report.
+
+Trips are frozen from the original road, so every design gets the same travelers
+with the same vehicles and speed factors. A trip without a legal route on a
+design counts as unreachable from its due time and never enters SUMO. The
+original road must still have a route for every trip.
+
+Every five simulated seconds the engine returns an Observation, whatever the
+playback speed. app/runs.py hands them to the detector and the objectives, and
+adds movements, alerts and objectiveProgress to the frames. Those lists are up to
+five seconds older than the vehicles in the same frame.
+
+ADVANCE_TO runs both sides to simSec as fast as possible. Frames keep coming with
+catchingUp set. On arrival the session continues at its current speed, so set
+speed 0 first to stop there. SET_SPEED during an advance ends it.
+
+To retest, create the new session first and DELETE the old one once it has
+started. There is room for two pairs. If a third is requested, the server waits
+up to three seconds for a pair to close, and drops one that has had no viewer for
+five. Twenty sessions may start per minute.
+
+Engine takes a routing policy. "fastest" keeps each trip on the fastest
+empty-road path. "adaptive" also lets drivers pick again every minute from recent
+travel times, repeatably for a seed. Delay is measured against the fastest
+empty-road path under both, so a detour counts as delay.
+
 ## Scenario manifest
 
 ```json
@@ -50,7 +94,8 @@ a Python module.
 
 SUMO uses one-second steps with Krauss car-following and LC2013 lane changing.
 Fleet acceleration, braking, desired speed and speed factors vary with a seeded
-distribution. Cars-only restrictions are encoded in the SUMO network.
+distribution. Each trip has its own explicit speed factor, because SUMO would
+otherwise draw them in file order and one missing trip would change everyone else. Cars-only restrictions are encoded in the SUMO network.
 
 An obstruction is a stopped object halfway along the selected lane. During safe
 insertion the lane temporarily has a 0.1 m/s speed limit, restored once the object

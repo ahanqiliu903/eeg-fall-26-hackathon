@@ -40,11 +40,12 @@ def test_exit14_rollover_and_recovery(monkeypatch):
             assert not opened.closed and not recovered.events
             return initial, blocked, queue, opened
 
-    initial, baseline, free, _ = run(False)
-    repeat, blocked, queue, opened = run(True)
+    initial, _, free, _ = run(False)
+    repeat, _, queue, opened = run(True)
     assert initial == repeat
     assert queue.closed and not free.closed
     assert queue.queued > free.queued + 5
     assert queue.meanSpeedMps < free.meanSpeedMps
     assert opened.queued < queue.queued
-    assert blocked.metrics.completedTrips < baseline.metrics.completedTrips
+    # Completed trips say nothing here. Four minutes is barely one trip, so which
+    # run finishes more of them depends on the seed.

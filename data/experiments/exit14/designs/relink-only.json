@@ -1,0 +1,22 @@
+{
+ "formatVersion": 1,
+ "designId": "exit14-relink-only",
+ "revisionId": "relink-only",
+ "parentRevisionId": null,
+ "baseSceneId": "turnpike14",
+ "baseSceneVersion": "exit14-c6d161d1f280",
+ "edits": [
+  {
+   "type": "setConnection",
+   "action": "add",
+   "from": {
+    "roadId": "th_merge",
+    "laneIndex": 0
+   },
+   "to": {
+    "roadId": "hce_eb_out",
+    "laneIndex": 0
+   }
+  }
+ ]
+}

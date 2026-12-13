@@ -1,5 +1,6 @@
 """Load every playable road from its scenario.json manifest. See README for the format."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
@@ -7,11 +8,12 @@ from typing import Annotated
 from pydantic import Field
 
 from . import demand
-from .contracts import Id, RoadScene, Wire
+from .contracts import CompiledBundleReference, Id, RoadScene, Wire
 
 MAX_MANIFEST_BYTES = 16_384
 MAX_SCENE_BYTES = 64_000_000
-FileName = Annotated[str, Field(pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$", max_length=128)]
+NAME = r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+FileName = Annotated[str, Field(pattern=NAME, max_length=128)]
 
 
 class Manifest(Wire):
@@ -24,19 +26,21 @@ class Manifest(Wire):
     provenance: Annotated[str, Field(min_length=1, max_length=256)]
 
 
-@dataclass(frozen=True)
-class Scenario:
-    manifest: Manifest
+@dataclass(frozen=True, kw_only=True)
+class Bundle:
+    """One compiled network with its matching scene, and the demand profile it is tested under."""
+    id: str
     scene: RoadScene
     network: Path
+    profile: str
+    reference: CompiledBundleReference | None = None
 
-    @property
-    def id(self) -> str:
-        return self.manifest.id
 
-    @property
-    def profile(self) -> str:
-        return self.manifest.demandProfileId
+@dataclass(frozen=True, kw_only=True)
+class Scenario(Bundle):
+    """A bundle shipped with the game. Its scene decides which trips are requested,
+    so unlike a redesign it must have a route for all of them."""
+    manifest: Manifest
 
 
 def _file(folder: Path, name: str, data: Path) -> Path:
@@ -48,6 +52,33 @@ def _file(folder: Path, name: str, data: Path) -> Path:
     return path
 
 
+def _scene(folder: Path, name: str, data: Path) -> RoadScene:
+    path = _file(folder, name, data)
+    if path.stat().st_size > MAX_SCENE_BYTES:
+        raise RuntimeError(f"{folder.name}: road scene too large")
+    return RoadScene.model_validate_json(path.read_bytes())
+
+
+def load_bundle(folder: Path, profile: str = "turnpike14") -> Bundle:
+    """Load a compiled redesign, named by its folder. Its files may not be links out of it.
+
+    Unlike a scenario it may disconnect portals. `profile` is the base scenario's.
+    Raises RuntimeError or ValueError when the folder is not a complete bundle.
+    """
+    if not re.fullmatch(NAME, folder.name):
+        raise RuntimeError("Invalid bundle name")
+    data = folder.parent.resolve() / folder.name
+    scene = _scene(folder, "scene.json", data)
+    report = _file(folder, "report.json", data)
+    if report.stat().st_size > MAX_SCENE_BYTES:
+        raise RuntimeError(f"{folder.name}: report too large")
+    reference = CompiledBundleReference.model_validate_json(report.read_bytes())
+    if (reference.bundleId, reference.sceneVersion) != (folder.name, scene.version):
+        raise RuntimeError(f"{folder.name}: report describes another bundle")
+    return Bundle(id=folder.name, scene=scene, network=_file(folder, "network.net.xml", data),
+                  profile=profile, reference=reference)
+
+
 def _load(folder: Path, data: Path) -> Scenario:
     path = _file(folder, "scenario.json", data)
     if path.stat().st_size > MAX_MANIFEST_BYTES:
@@ -55,13 +86,11 @@ def _load(folder: Path, data: Path) -> Scenario:
     manifest = Manifest.model_validate_json(path.read_bytes())
     _file(folder, manifest.provenance, data)
     network = _file(folder, manifest.network, data)
-    road = _file(folder, manifest.roadScene, data)
-    if road.stat().st_size > MAX_SCENE_BYTES:
-        raise RuntimeError(f"{folder.name}: road scene too large")
-    scene = RoadScene.model_validate_json(road.read_bytes())
+    scene = _scene(folder, manifest.roadScene, data)
     demand.check_profile(manifest.demandProfileId)
     demand.legal_destinations(scene)  # Every entry must reach an exit.
-    return Scenario(manifest, scene, network)
+    return Scenario(id=manifest.id, scene=scene, network=network,
+                    profile=manifest.demandProfileId, manifest=manifest)
 
 
 def load_scenarios(roads: Path) -> dict[str, Scenario]:

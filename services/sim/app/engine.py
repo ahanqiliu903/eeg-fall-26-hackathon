@@ -1,11 +1,12 @@
 """One synchronous, single-owner SUMO process per scenario. See docs/TECHNICAL.md for wire units."""
 
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from math import radians
 from pathlib import Path
 from random import Random
+from struct import Struct
 from subprocess import DEVNULL, Popen, TimeoutExpired
 from tempfile import TemporaryDirectory
 from threading import Lock
@@ -19,11 +20,19 @@ from traci import constants as tc
 
 from .contracts import (LaneState, Metrics, ProvenanceRecord, RoadScene, SimulationCommand,
                         SimulationEvent, SimulationSnapshot, TripRelease, VehicleState)
+from .observations import CADENCE_SEC, SLOW_MPS, LaneReading, MovementCount, Observation
 
 NY = ZoneInfo("America/New_York")
 WINDOW = 300
-# Illustrative Krauss / LC2013 fleet, SI units. SUMO samples the speed factors
-# per vehicle at load using the session seed.
+# Extra SUMO options per routing policy. Vehicles start on the fastest empty-road
+# path. "adaptive" lets every driver look again each minute using travel times
+# averaged over the last three. Rerouting runs on one thread, so runs repeat.
+ROUTING = {
+    "fastest": (),
+    "adaptive": ("--device.rerouting.probability", "1", "--device.rerouting.period", "60",
+                 "--device.rerouting.adaptation-steps", "18", "--device.rerouting.adaptation-interval", "10"),
+}
+# Illustrative Krauss / LC2013 fleet, SI units.
 FLEET = {
     # length, top speed, acceleration, deceleration, driver speed deviation
     "passenger": (4.5, 36, 2.6, 4.5, .09),
@@ -33,26 +42,47 @@ FLEET = {
 _START = Lock()
 
 
-def _routes(scene, net, releases, path, seed):
-    """Freeze class-legal fastest paths once per OD. SUMO streams the sorted XML."""
-    entries = {p.id: net.getLane(p.laneIds[0]).getEdge() for p in scene.portals if p.kind == "entry"}
-    exits = {p.id: net.getLane(p.laneIds[0]).getEdge() for p in scene.portals if p.kind == "exit"}
+def _portals(scene, net, kind):
+    """The road at each portal. A redesign may have deleted some of them."""
+    edges = {p.id: p.laneIds[0].rsplit("_", 1)[0] for p in scene.portals if p.kind == kind}
+    return {key: net.getEdge(edge) for key, edge in edges.items() if net.hasEdge(edge)}
+
+
+def _speed_factor(rng, deviation):
+    """Normal around 1, redrawn until it lies within 0.8 to 1.15."""
+    while not .8 <= (factor := rng.gauss(1, deviation)) <= 1.15:
+        pass
+    return factor
+
+
+def _routes(scene, net, releases, path, seed, strict=True):
+    """Freeze class-legal fastest paths once per OD. SUMO streams the sorted XML.
+
+    Returns the edges used per OD and the free-flow time per trip. Without `strict`
+    an OD with no legal path gets no edges, and its trips stay out of the file.
+    """
+    entries, exits = (_portals(scene, net, kind) for kind in ("entry", "exit"))
+    # Every trip draws its vehicle, routable or not, so that the same traveler
+    # drives the same vehicle on every layout.
     rng = Random(seed)
+    drivers = Random(f"{seed}/speed")
     paths = {}
+    used = {}
     free_flow = []
     seen = set()
     with path.open("w", encoding="utf-8") as f:
         f.write("<routes>\n")
-        for cls, (length, top, accel, decel, dev) in FLEET.items():
+        for cls, (length, top, accel, decel, _) in FLEET.items():
             for variant, scale in enumerate((.9, 1., 1.1)):
                 f.write(f'<vType id="{cls}{variant}" vClass="{cls}" carFollowModel="Krauss" '
                         f'laneChangeModel="LC2013" length="{length}" maxSpeed="{top}" '
                         f'accel="{accel*scale:.2f}" decel="{decel*scale:.2f}" '
-                        f'speedFactor="normc(1,{dev},0.8,1.15)" tau="1" sigma="0.45"/>\n')
+                        f'speedFactor="1" tau="1" sigma="0.45"/>\n')
         # The vClass lets an obstruction occupy a permitted lane even on car-only
         # roadway. These objects are excluded from traffic counts and demand.
         for cls in FLEET:
-            f.write(f'<vType id="barrier_{cls}" vClass="{cls}" length="4" maxSpeed="1"/>\n')
+            f.write(f'<vType id="barrier_{cls}" vClass="{cls}" length="4" maxSpeed="1">'
+                    '<param key="has.rerouting.device" value="false"/></vType>\n')
         last_depart = -1
         for i, trip in enumerate(releases):
             if trip.departSec < last_depart or trip.id in seen:
@@ -60,16 +90,22 @@ def _routes(scene, net, releases, path, seed):
             last_depart = trip.departSec
             seen.add(trip.id)
             cls = trip.vehicleClass
-            key = (trip.fromPortalId, trip.toPortalId, cls)
-            if key not in paths:
+            key = _key(trip)
+            variant, factor = rng.randrange(3), _speed_factor(drivers, FLEET[cls][4])
+            if key not in used:
                 a, b = entries.get(key[0]), exits.get(key[1])
-                if a is None or b is None or not a.allows(cls) or not b.allows(cls):
-                    raise ValueError(f"Invalid origin or destination for {key}")
-                route, cost = net.getFastestPath(a, b, vClass=cls)
-                if not route:
+                route = None
+                if a and b and a.allows(cls) and b.allows(cls):
+                    route, cost = net.getFastestPath(a, b, vClass=cls)
+                if not route and strict:
                     raise ValueError(f"No legal route for {key}")
+                used[key] = tuple(e.getID() for e in route or ())
+            if not used[key]:
+                free_flow.append(None)
+                continue
+            if key not in paths:
                 name = f"r{len(paths)}"
-                edges = quoteattr(" ".join(e.getID() for e in route))
+                edges = quoteattr(" ".join(used[key]))
                 f.write(f'<route id="{name}" edges={edges}/>\n')
                 # Network free flow, including connectors, capped by class speed.
                 top = FLEET[cls][1]
@@ -77,17 +113,29 @@ def _routes(scene, net, releases, path, seed):
                 paths[key] = name, cost + excess
             route_id, seconds = paths[key]
             free_flow.append(seconds)
-            f.write(f'<vehicle id="v{i}" route="{route_id}" type="{cls}{rng.randrange(3)}" depart="{trip.departSec}" '
-                    'departLane="best" departSpeed="max"/>\n')
+            f.write(f'<vehicle id="v{i}" route="{route_id}" type="{cls}{variant}" depart="{trip.departSec}" '
+                    f'speedFactor="{factor:.4f}" departLane="best" departSpeed="max"/>\n')
         f.write("</routes>\n")
-    return free_flow
+    return used, free_flow
+
+
+def _key(trip):
+    return trip.fromPortalId, trip.toPortalId, trip.vehicleClass
 
 
 class Engine:
-    """The session layer serializes calls, manages the wall clock and handles SET_SPEED."""
+    """The session layer serializes calls, manages the wall clock and handles SET_SPEED.
+
+    `routes` maps each requested (origin, destination, class) to the edges of its
+    fastest empty-road path. It is () when the layout has no legal route. That is
+    an error unless `strict` is off, as it is for redesigns.
+    """
 
     def __init__(self, scene: RoadScene, net_path: Path, releases: tuple[TripRelease, ...],
-                 start_time: datetime, seed: int, scenario_id: str):
+                 start_time: datetime, seed: int, scenario_id: str,
+                 routing: str = "fastest", strict: bool = True):
+        if routing not in ROUTING:
+            raise ValueError(f"Unknown routing policy {routing}")
         if start_time.utcoffset() is None:
             raise ValueError("Start time must include a timezone")
         if not net_path.is_file():
@@ -97,8 +145,10 @@ class Engine:
         self._scenario_id = scenario_id
         self._lanes = {lane.id: lane for lane in scene.lanes}
         self._releases = releases
-        self._due = 0
-        self._admitted = 0
+        self._next = 0  # first release that is not due yet
+        self._backlog = 0
+        self._requested = Counter(map(_key, releases))
+        self._due, self._admitted, self._completed, self._removed = (Counter() for _ in range(4))
         self._entered = {}
         self._active = {}
         self._events = {}
@@ -118,13 +168,13 @@ class Engine:
         self._tmp = TemporaryDirectory(prefix="interstate-")
         try:
             routes = Path(self._tmp.name) / "schedule.rou.xml"
-            self._free_flow = _routes(scene, self._net, releases, routes, seed)
-            self._launch(net_path, routes)
+            self.routes, self._free_flow = _routes(scene, self._net, releases, routes, seed, strict)
+            self._launch(net_path, routes, ROUTING[routing])
         except BaseException:
             self.close()
             raise
 
-    def _launch(self, net_path, routes):
+    def _launch(self, net_path, routes, options):
         # TraCI's module globals are intentionally unused. Serialize the socket
         # reservation until SUMO binds it, then let scenarios run independently.
         with _START:
@@ -136,7 +186,7 @@ class Engine:
                 "--remote-port", str(port), "--seed", str(self._seed),
                 "--step-length", "1", "--route-steps", "120", "--max-num-vehicles", "5000",
                 "--time-to-teleport", "-1", "--max-depart-delay", "-1", "--collision.action", "warn",
-                "--no-step-log", "--no-warnings",
+                "--no-step-log", "--no-warnings", *options,
             ], stdout=DEVNULL)
             deadline = monotonic() + 10
             while True:
@@ -158,13 +208,75 @@ class Engine:
         c.junction.subscribeContext(self._anchor, tc.CMD_GET_LANE_VARIABLE,
                                     self._radius, [tc.LAST_STEP_VEHICLE_HALTING_NUMBER])
 
-    def _read_vehicles(self):
-        junction = self._conn.junction
-        junction.subscribeContext(self._view, tc.CMD_GET_VEHICLE_VARIABLE, self._radius,
-                                  [tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_LANE_ID, tc.VAR_SPEED])
-        frame = junction.getContextSubscriptionResults(self._view) or {}
-        junction.unsubscribeContext(self._view, tc.CMD_GET_VEHICLE_VARIABLE, self._radius)
+    def _read_vehicles(self, *variables):
+        """(vehicle, lane, *values) for each vehicle on the road, obstructions included.
+
+        Equivalent to a context subscription, but TraCI's own decoder spends longer
+        on a frame than SUMO does on a step. The layout is that of the pinned 1.29.
+        """
+        c = self._conn
+        result = c._sendCmd(tc.CMD_SUBSCRIBE_JUNCTION_CONTEXT, (tc.INVALID_DOUBLE_VALUE,) * 2, self._view,
+                            "uD" + "u" * (len(variables) + 2), tc.CMD_GET_VEHICLE_VARIABLE, self._radius,
+                            len(variables) + 1, *variables, tc.VAR_LANE_ID)
+        c.junction.unsubscribeContext(self._view, tc.CMD_GET_VEHICLE_VARIABLE, self._radius)
+        result.readLength()
+        result.read("!B")
+        result.readString()
+        data, at = result._content, result._pos + 6
+        count, = Struct("!i").unpack_from(data, at - 4)
+        # Each value follows its variable, status and type bytes.
+        size = Struct("!i")
+        values = Struct("!" + "".join("3xdd" if v == tc.VAR_POSITION else "3xd" for v in variables) + "3xi")
+        frame = []
+        for _ in range(count):
+            n, = size.unpack_from(data, at)
+            at += 4 + n
+            vid = data[at-n:at].decode()
+            *numbers, n = values.unpack_from(data, at)
+            at += values.size + n
+            frame.append((vid, data[at-n:at].decode(), *numbers))
         return frame
+
+    def _reconcile(self, present):
+        """Account for vehicles that SUMO dropped before they reached their exit."""
+        if present == len(self._active):
+            return
+        running = set(self._conn.vehicle.getIDList())
+        for trip_id, vid in list(self._active.items()):
+            if vid not in running:
+                del self._active[trip_id], self._entered[vid]
+                self._removed[_key(self._releases[int(vid[1:])])] += 1
+        if present != len(self._active):
+            raise RuntimeError("Vehicles do not match the trips on the road")
+
+    def observe(self) -> Observation:
+        """Read the current state. step() already does this at every cadence."""
+        traffic = defaultdict(list)
+        present = 0
+        for vid, lane_id, at, speed in self._read_vehicles(tc.VAR_LANEPOSITION, tc.VAR_SPEED):
+            if not vid.startswith("b"):
+                traffic[lane_id].append((at, speed))
+                present += 1
+        self._reconcile(present)
+        lanes = {}
+        for lane_id, cars in traffic.items():
+            slow = [(at, speed) for at, speed in cars if speed < SLOW_MPS]
+            lanes[lane_id] = LaneReading(
+                vehicles=len(cars), halting=sum(speed < .1 for _, speed in slow),
+                mean_speed=sum(speed for _, speed in cars) / len(cars),
+                tail_m=min(slow)[0] if slow else None, slow=len(slow))
+        waiting = Counter()
+        movements = {}
+        for key, requested in self._requested.items():
+            due, admitted = self._due[key], self._admitted[key]
+            completed, removed = self._completed[key], self._removed[key]
+            lost = 0 if self.routes[key] else due
+            waiting[key[0]] += due - lost - admitted
+            movements[key] = MovementCount(
+                requested=requested, due=due, admitted=admitted, unreachable=lost,
+                waiting=due - lost - admitted, traveling=admitted - completed - removed,
+                completed=completed, removed=removed)
+        return Observation(self.sim_sec, lanes, dict(waiting), movements)
 
     def close(self):
         if self._conn is not None:
@@ -267,14 +379,19 @@ class Engine:
                                         assumptions=["User-triggered hypothetical event"]),
         )
 
-    def step(self, seconds: int):
+    def step(self, seconds: int) -> list[Observation]:
+        """Advance, returning one observation per CADENCE_SEC of simulated time."""
         if seconds < 0:
             raise ValueError("Cannot reverse time")
+        observations = []
         for _ in range(seconds):
             self._conn.simulationStep()
             self.sim_sec += 1
-            while self._due < len(self._releases) and self._releases[self._due].departSec < self.sim_sec:
-                self._due += 1
+            while self._next < len(self._releases) and self._releases[self._next].departSec < self.sim_sec:
+                key = _key(self._releases[self._next])
+                self._due[key] += 1
+                self._backlog += bool(self.routes[key])
+                self._next += 1
             movement = self._conn.simulation.getSubscriptionResults()
             arrivals = movement[tc.VAR_ARRIVED_VEHICLES_IDS]
             entries = 0
@@ -288,15 +405,18 @@ class Engine:
                 # Both departure and arrival notifications report the end
                 # of the tick. Subtract like timestamps for trip duration.
                 self._entered[vid] = self.sim_sec
-                self._active[self._releases[int(vid[1:])].id] = vid
+                trip = self._releases[int(vid[1:])]
+                self._active[trip.id] = vid
+                self._admitted[_key(trip)] += 1
                 entries += 1
-            self._admitted += entries
+            self._backlog -= entries
             exits = trips = delay = 0
             for vid in arrivals:
                 if vid.startswith("b"):
                     continue
                 i = int(vid[1:])
                 self._active.pop(self._releases[i].id)
+                self._completed[_key(self._releases[i])] += 1
                 duration = self.sim_sec - self._entered.pop(vid)
                 trips += duration
                 delay += max(0., duration - self._free_flow[i])
@@ -305,28 +425,28 @@ class Engine:
             largest = max((v[tc.LAST_STEP_VEHICLE_HALTING_NUMBER] - (lid in self._stopped)
                            for lid, v in counts.items()), default=0)
             self._history.append((entries, exits, trips, delay, max(0, largest)))
+            if self.sim_sec % CADENCE_SEC == 0:
+                observations.append(self.observe())
             for key, event in list(self._events.items()):
                 if self.sim_sec >= event.startSimTime + event.durationSec:
                     self._clear(key)
+        return observations
 
     def snapshot(self, speed_target: int, catching_up: bool) -> SimulationSnapshot:
         vehicles = []
         traffic = defaultdict(list)
-        for vid, v in self._read_vehicles().items():
+        for vid, lane_id, x, y, angle, speed in self._read_vehicles(tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_SPEED):
             if vid.startswith("b"):
                 continue
             trip = self._releases[int(vid[1:])]
-            lane_id = v[tc.VAR_LANE_ID]
             if lane_id not in self._lanes:
                 raise RuntimeError("SUMO lane missing from RoadScene")
-            x, y = v[tc.VAR_POSITION]
             vehicle = VehicleState(id=trip.id, vehicleClass=trip.vehicleClass, laneId=lane_id,
-                                   x=x, y=y, yaw=radians(90 - v[tc.VAR_ANGLE]),
-                                   lengthM=FLEET[trip.vehicleClass][0], speedMps=v[tc.VAR_SPEED])
+                                   x=x, y=y, yaw=radians(90 - angle),
+                                   lengthM=FLEET[trip.vehicleClass][0], speedMps=speed)
             traffic[lane_id].append(vehicle)
             vehicles.append(vehicle)
-        if len(vehicles) != len(self._active):
-            raise RuntimeError("Incomplete SUMO context, refusing partial snapshot")
+        self._reconcile(len(vehicles))
         states = []
         for lid, lane in self._lanes.items():
             cars = traffic[lid]
@@ -346,7 +466,7 @@ class Engine:
             max_queue = max(max_queue, queue)
         metrics = Metrics(
             windowSec=len(self._history), entries=entries, exits=exits,
-            completedTrips=exits, backlog=self._due - self._admitted,
+            completedTrips=exits, backlog=self._backlog,
             meanTripSec=trips/exits if exits else None, meanDelaySec=delay/exits if exits else None,
             meanSpeedMps=sum(v.speedMps for v in vehicles)/len(vehicles) if vehicles else None,
             maxQueueVeh=max_queue,

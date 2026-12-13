@@ -8,20 +8,26 @@ from importlib.metadata import version
 from pathlib import Path
 from time import monotonic
 
+from anyio import CapacityLimiter, to_thread
 from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import demand
-from .contracts import (CommandAck, Metrics, RoadScene, SceneSummary, SessionInfo,
-                        SessionRequest, SimulationCommand)
-from .scenarios import Scenario, load_scenarios
-from .sessions import FRAME_SEC, MAX_VIEWERS, Sessions
+from .compiler import CompileError, bundle_cache_dir, compile_design
+from .contracts import (CommandAck, CompiledBundleReference, ContentHash, DesignRevision, Metrics, RoadScene,
+                        RunReport, SceneSummary, SessionInfo, SessionRequest, SimulationCommand, TestDefinition)
+from .runs import load_tests, original
+from .scenarios import Bundle, Scenario, load_bundle, load_scenarios
+from .sessions import FRAME_SEC, MAX_VIEWERS, RateLimit, Sessions
 
 ROADS = Path(__file__).resolve().parents[3] / "data/roads"
 DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
 MAX_FRAME_BYTES = 16_000_000
+COMPILE = "/api/designs/compile"
+MAX_BODY_BYTES = 8192
+MAX_DESIGN_BYTES = 262_144
 
 
 def create_app(roads: Path = ROADS) -> FastAPI:
@@ -29,12 +35,16 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     if not allowed or any(not s.startswith(("http://", "https://")) or "*" in s for s in allowed):
         raise ValueError("Specify exact HTTP(S) origins")
     registry = Sessions()
+    compiles = RateLimit(60, 60)
+    compilers = CapacityLimiter(2)
+    originals: dict[str, Scenario] = {}
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if version("eclipse-sumo") != "1.29.0" or version("traci") != "1.29.0":
             raise RuntimeError("Use SUMO and TraCI 1.29.0 from uv.lock")
         app.state.scenarios = load_scenarios(roads)
+        app.state.tests = load_tests(roads.parent / "experiments", app.state.scenarios)
         try:
             yield
         finally:
@@ -49,17 +59,46 @@ def create_app(roads: Path = ROADS) -> FastAPI:
             raise HTTPException(404, "Unknown scene")
         return scenario
 
+    async def find_bundle(key: str, profile: str = "turnpike14") -> Bundle:
+        try:
+            return await to_thread.run_sync(load_bundle, bundle_cache_dir() / key, profile)
+        except (RuntimeError, ValueError):
+            raise HTTPException(404, "Unknown bundle") from None
+
+    async def experiment(scenario: Scenario, body: SessionRequest) -> dict:
+        """The roads and the test that a request names. {} for an ordinary session."""
+        test = app.state.tests.get(body.testId)
+        if body.testId and not test:
+            raise HTTPException(404, "Unknown test")
+        if test and test.sceneId != scenario.id or body.referenceBundleId and not body.compare:
+            raise HTTPException(422, "Test or comparison does not fit this session")
+        if not (test or body.bundleId or body.referenceBundleId):
+            return {}
+        if scenario.id not in originals:
+            try:
+                originals[scenario.id] = await to_thread.run_sync(original, scenario, limiter=compilers)
+            except CompileError:
+                raise HTTPException(503, "Compiler unavailable") from None
+        base = originals[scenario.id]
+        sides = [await find_bundle(key, scenario.profile) if key else base
+                 for key in (body.bundleId, body.referenceBundleId)]
+        if any(side.reference.portalMap.keys() != base.reference.portalMap.keys() for side in sides):
+            raise HTTPException(422, "Bundle belongs to another scene")
+        routing = test.routingPolicy if test else "fastest"
+        return dict(design=sides[0], reference=sides[1], test=test, routing=routing)
+
     @app.middleware("http")
     async def guard(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin is not None and origin not in allowed:
             return Response(status_code=403)
         if request.method == "POST":
-            # Only small JSON commands are supported. No streaming uploads.
+            # Only small JSON commands and designs are supported. No streaming uploads.
+            limit = MAX_DESIGN_BYTES if request.url.path == COMPILE else MAX_BODY_BYTES
             size = request.headers.get("content-length", "")
             if not size.isascii() or not size.isdecimal() or "transfer-encoding" in request.headers:
                 return Response(status_code=411)
-            if len(size) > 5 or int(size) > 8192:
+            if len(size) > 6 or int(size) > limit:
                 return Response(status_code=413)
             if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
                 return Response(status_code=415)
@@ -89,12 +128,33 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     async def scene(scene_id: str) -> RoadScene:
         return find(scene_id).scene
 
+    @app.get("/api/tests")
+    async def tests() -> list[TestDefinition]:
+        return list(app.state.tests.values())
+
+    @app.post(COMPILE, responses={422: {"description": "Design rejected, with its diagnostics"}})
+    async def compile_revision(body: DesignRevision) -> CompiledBundleReference:
+        compiles.check()
+        try:
+            folder = await to_thread.run_sync(compile_design, body, limiter=compilers)
+        except CompileError as exc:
+            return JSONResponse({"diagnostics": [d.model_dump(mode="json") for d in exc.diagnostics]},
+                                status_code=422)
+        return (await find_bundle(folder.name)).reference
+
+    @app.get("/api/bundles/{key}/scene")
+    async def bundle_scene(key: ContentHash) -> RoadScene:
+        return (await find_bundle(key)).scene
+
     @app.post("/api/sessions", status_code=201)
     async def create(body: SessionRequest) -> SessionInfo:
         scenario = find(body.sceneId)
+        options = await experiment(scenario, body)
+        if test := options.get("test"):
+            body = body.model_copy(update=dict(startTimeISO=test.startTimeISO, seed=test.seed))
         if not 2 <= datetime.fromisoformat(body.startTimeISO).year <= 9998:
             raise HTTPException(422, "Time outside simulation range")
-        return await registry.create(scenario, body)
+        return await registry.create(scenario, body, **options)
 
     @app.post("/api/sessions/{key}/command")
     async def command(key: str, body: SimulationCommand) -> CommandAck:
@@ -106,6 +166,20 @@ def create_app(roads: Path = ROADS) -> FastAPI:
     @app.get("/api/sessions/{key}/metrics")
     async def metrics(key: str) -> Metrics:
         return registry.get(key).frames[key].metrics
+
+    @app.get("/api/sessions/{key}/report")
+    async def report(key: str, final: bool = False) -> RunReport:
+        """The findings so far. `final` asks for those of an earlier identical run that
+        already reached the cutoff, such as the reference of a previous retest."""
+        session = registry.get(key)
+        if not session.test:
+            raise HTTPException(409, "This session has no test")
+        if not final:
+            return await session.report(key)
+        run = registry.finished.get(session.run_keys[key], session.test)
+        if run is None:
+            raise HTTPException(404, "No finished run yet")
+        return run.report(session.info.odScheduleHash)
 
     @app.delete("/api/sessions/{key}", status_code=204)
     async def close(key: str) -> Response:

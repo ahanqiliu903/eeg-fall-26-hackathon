@@ -1,0 +1,74 @@
+{
+ "formatVersion": 1,
+ "designId": "exit14-northbound-bypass",
+ "revisionId": "northbound-bypass",
+ "parentRevisionId": null,
+ "baseSceneId": "turnpike14",
+ "baseSceneVersion": "exit14-c6d161d1f280",
+ "edits": [
+  {
+   "type": "addRoad",
+   "roadId": "northbound-bypass",
+   "shape": "curved",
+   "controlPoints": [
+    [-265.64, -593.82, 0],
+    [-123.56, -275.06, 0],
+    [438.16, -231.95, 7],
+    [757.65, -372.39, 7]
+   ],
+   "laneCount": 1,
+   "speedLimitMps": 20,
+   "allowedClasses": [
+    "passenger",
+    "truck",
+    "bus"
+   ]
+  },
+  {
+   "type": "attachRoad",
+   "roadId": "northbound-bypass",
+   "endpoint": "start",
+   "targetRoadId": "no_ramp",
+   "target": {
+    "kind": "mid",
+    "distanceM": 150
+   },
+   "laneJoins": [
+    {
+     "roadLane": 0,
+     "targetLane": 0
+    }
+   ],
+   "join": "existing"
+  },
+  {
+   "type": "attachRoad",
+   "roadId": "northbound-bypass",
+   "endpoint": "end",
+   "targetRoadId": "hce_eb_out",
+   "target": {
+    "kind": "mid",
+    "distanceM": 560
+   },
+   "laneJoins": [
+    {
+     "roadLane": 0,
+     "targetLane": 0
+    }
+   ],
+   "join": "own_lane"
+  },
+  {
+   "type": "setConnection",
+   "action": "add",
+   "from": {
+    "roadId": "th_merge",
+    "laneIndex": 0
+   },
+   "to": {
+    "roadId": "hce_eb_out",
+    "laneIndex": 0
+   }
+  }
+ ]
+}

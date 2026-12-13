@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { TrafficProfileInfo } from '@interstate/contracts'
 
-test.use({ actionTimeout:15_000 })
+// CI draws about 2 frames per second, where one click or screenshot can take over 15 seconds.
+test.use({ actionTimeout:60_000 })
 
 const profileRoute = '**/api/sessions/*/traffic-info'
 const trafficButton = (page: Page) => page.getByRole('button', { name: 'Traffic Data', exact: true })
@@ -21,8 +22,7 @@ async function start(page: Page, road: RegExp) {
 }
 const hour = (page: Page) => page.locator('.clock time').getAttribute('datetime').then(value =>
   Number(new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(value!))))
-// Closing the map can take over 15 seconds at the 2 frames per second of CI.
-const leave = (page: Page) => page.getByRole('button', {name:'Exit to road select',exact:true}).click({timeout:60_000})
+const leave = (page: Page) => page.getByRole('button', {name:'Exit to road select',exact:true}).click()
 
 for (const [name, road, id] of [
   ['Exit 14', /NJ Turnpike/, 'turnpike14'],
@@ -69,7 +69,7 @@ for (const [name, road, id] of [
       await slider.press('End')
       await trafficButton(page).click()
       await expect(panel(page)).toBeVisible()
-      await expect.poll(() => hour(page), {timeout:20_000}).toBeGreaterThanOrEqual(8)
+      await expect.poll(() => hour(page), {timeout:45_000}).toBeGreaterThanOrEqual(8)
       await expect.poll(async () => Number(await panel(page).locator('[data-selected-hour]').getAttribute('data-selected-hour'))).toBe(await hour(page))
       expect(requests).toBe(count)
       if (id === 'turnpike14') {

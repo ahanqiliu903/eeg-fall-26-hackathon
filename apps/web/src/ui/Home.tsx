@@ -53,7 +53,7 @@ export function Home() {
     if (!place) return
     setProblem(null)
     useControl.setState({ roadId: place.id })
-    void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 60 })
+    void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 1 })
   }
   const edit = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm({ ...form, [key]: e.target.value })

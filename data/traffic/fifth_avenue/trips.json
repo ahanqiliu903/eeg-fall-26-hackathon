@@ -7554,14 +7554,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 415,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 420,
-            "scheduledDepartureSec": 420
+            "scheduledDepartureSec": 420,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -8497,14 +8498,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 466,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402189",
             "scheduledArrivalSec": 540,
-            "scheduledDepartureSec": 540
+            "scheduledDepartureSec": 540,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -8553,14 +8555,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 470,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450122",
             "scheduledArrivalSec": 480,
-            "scheduledDepartureSec": 480
+            "scheduledDepartureSec": 480,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -9935,14 +9938,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 600,
         "scheduleReference": "50th-stop",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402171",
             "scheduledArrivalSec": 600,
-            "scheduledDepartureSec": 600
+            "scheduledDepartureSec": 600,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -20592,14 +20596,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1135,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 1140,
-            "scheduledDepartureSec": 1140
+            "scheduledDepartureSec": 1140,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -21726,14 +21731,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1195,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 1200,
-            "scheduledDepartureSec": 1200
+            "scheduledDepartureSec": 1200,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -24809,14 +24815,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1366,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402189",
             "scheduledArrivalSec": 1440,
-            "scheduledDepartureSec": 1440
+            "scheduledDepartureSec": 1440,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -25019,14 +25026,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1375,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 1380,
-            "scheduledDepartureSec": 1380
+            "scheduledDepartureSec": 1380,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -27199,14 +27207,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1560,
         "scheduleReference": "50th-stop",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402171",
             "scheduledArrivalSec": 1560,
-            "scheduledDepartureSec": 1560
+            "scheduledDepartureSec": 1560,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -29423,14 +29432,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 1615,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 1620,
-            "scheduledDepartureSec": 1620
+            "scheduledDepartureSec": 1620,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -37966,14 +37976,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2092,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450122",
             "scheduledArrivalSec": 2100,
-            "scheduledDepartureSec": 2100
+            "scheduledDepartureSec": 2100,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -38054,14 +38065,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2095,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 2100,
-            "scheduledDepartureSec": 2100
+            "scheduledDepartureSec": 2100,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -41171,14 +41183,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2266,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402189",
             "scheduledArrivalSec": 2340,
-            "scheduledDepartureSec": 2340
+            "scheduledDepartureSec": 2340,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -43594,14 +43607,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2460,
         "scheduleReference": "50th-stop",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402171",
             "scheduledArrivalSec": 2460,
-            "scheduledDepartureSec": 2460
+            "scheduledDepartureSec": 2460,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -46776,14 +46790,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2575,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 2580,
-            "scheduledDepartureSec": 2580
+            "scheduledDepartureSec": 2580,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -54353,14 +54368,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2995,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 3000,
-            "scheduledDepartureSec": 3000
+            "scheduledDepartureSec": 3000,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -54377,14 +54393,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 2995,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 3000,
-            "scheduledDepartureSec": 3000
+            "scheduledDepartureSec": 3000,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -57440,14 +57457,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 3166,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402189",
             "scheduledArrivalSec": 3240,
-            "scheduledDepartureSec": 3240
+            "scheduledDepartureSec": 3240,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -59830,14 +59848,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 3360,
         "scheduleReference": "50th-stop",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402171",
             "scheduledArrivalSec": 3360,
-            "scheduledDepartureSec": 3360
+            "scheduledDepartureSec": 3360,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -70586,14 +70605,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 3892,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450122",
             "scheduledArrivalSec": 3900,
-            "scheduledDepartureSec": 3900
+            "scheduledDepartureSec": 3900,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -70682,14 +70702,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 3895,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 3900,
-            "scheduledDepartureSec": 3900
+            "scheduledDepartureSec": 3900,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -73788,14 +73809,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 4066,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402189",
             "scheduledArrivalSec": 4140,
-            "scheduledDepartureSec": 4140
+            "scheduledDepartureSec": 4140,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -76154,14 +76176,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 4260,
         "scheduleReference": "50th-stop",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "402171",
             "scheduledArrivalSec": 4260,
-            "scheduledDepartureSec": 4260
+            "scheduledDepartureSec": 4260,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -79351,14 +79374,15 @@
         "serviceDate": "2026-10-20",
         "scheduledSec": 4375,
         "scheduleReference": "boundary-entry-estimate",
-        "stops": [],
-        "unmodeledStops": [
+        "stops": [
           {
             "stopId": "450046",
             "scheduledArrivalSec": 4380,
-            "scheduledDepartureSec": 4380
+            "scheduledDepartureSec": 4380,
+            "dwellSec": 20
           }
-        ]
+        ],
+        "unmodeledStops": []
       }
     },
     {
@@ -81598,5 +81622,5 @@
       "cohort": "site65"
     }
   ],
-  "demandSha256": "0815a95956a984e8f7927c56427093b4020d0e6137f093dc975723539fcd8894"
+  "demandSha256": "10e5368ecf35dd55b116dc168db45a1b0351f79798568eb1bed9eb130ca0ebdb"
 }

@@ -21,7 +21,8 @@ async function start(page: Page, road: RegExp) {
 }
 const hour = (page: Page) => page.locator('.clock time').getAttribute('datetime').then(value =>
   Number(new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(value!))))
-const leave = (page: Page) => page.getByRole('button', {name:'Exit to road select',exact:true}).click()
+// Closing the map can take over 15 seconds at the 2 frames per second of CI.
+const leave = (page: Page) => page.getByRole('button', {name:'Exit to road select',exact:true}).click({timeout:60_000})
 
 for (const [name, road, id] of [
   ['Exit 14', /NJ Turnpike/, 'turnpike14'],

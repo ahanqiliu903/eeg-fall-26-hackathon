@@ -125,6 +125,8 @@ def build(layout):
             # Parking lanes fill the street to its measured width, so crossings have their real length.
             spare = (street.width_ft * FT - sum(widths)) / 2
             widths, allow = [spare, *widths, spare], [PARKING, *allow, PARKING]
+            if part == "o" and name in ("49", "50"):
+                allow[0] += " bus"  # the M50 pulls over to the curb here
             path = [(CROSS[name], v), (CROSS[name], 0)]
             if part == "i":
                 edge(f"S{name}i", away, name, path, widths, allow, priority=2)

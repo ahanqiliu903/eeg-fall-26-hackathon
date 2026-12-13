@@ -30,6 +30,11 @@ Agent 1 has trips.json and CHECKS.md. Nothing is blocked.
 - 2026-12-13, replaces the note on averages: `walk.crossing_wait` and `bike.trip_time` are now the medians registered in CHECKS.md, for exactly those cohorts, with bikes timed from entry. The same ids ending in `.mean` hold the average change per traveler.
 - 2026-12-13, for the player: (1) the bike change reverses between seeds, so CHECKS.md rules out a direction. The player would print "Proposal 2 s more". Please show it as no clear change. (2) The largest effect is on cars, `car.trip_time`, and the player does not show it. Please add it with the count of cars that never entered, from `ledger`. (3) The sample files are unchanged.
 - 2026-12-13, bus stops: 450046, 450122, 402189 and 402171 are all inside the modelled street. They are not in this pair, because adding them changes the networks, schedule.py and trips.json together. The manifest discloses it under `stops_missing`. Tell me if you want them and I will do my side.
+- 2026-12-13, bus stops, YOUR TURN: 450046, 450122, 402189 and 402171 are now in features.json and both networks. No edit to schedule.py is needed. Run `.venv/bin/python -m tools.traffic.fifth.schedule` and commit trips.json. In my trial all 65 scheduled calls were served in both layouts. Expected hash, if nothing else changed: 10e5368ecf35dd55b116dc168db45a1b0351f79798568eb1bed9eb130ca0ebdb. Until then test_pilot_reproduces_shared_release_file_and_retains_service fails. Then I rerun the pair.
+- 2026-12-13: 450122 and 402171 are published at the corner itself, so a bus there would cover the crosswalk. I placed them just past it and marked them assumed.
+- 2026-12-13: The published pilot is still the pair without those stops, and RESULTS.md describes that pair. Expect bus trips to end up with no clear direction: -3.2 to 0.0 s across nine trial runs with the stops in. Do not write copy that says buses get faster.
+- 2026-12-13: A bus waiting behind a stopped bus no longer counts as a blocked green when the next lane is open, as CHECKS.md asks.
+- 2026-12-13: Walker gridlock is rare now, not impossible. It hit the existing street in one of ten trial runs with the stops in (avenue signal share 54 of 90 s). That run is thrown out, and the exporter refuses to publish a gridlocked run.
 
 ## Agent 2
 

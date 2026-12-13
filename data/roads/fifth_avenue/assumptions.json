@@ -35,7 +35,7 @@
    "version": "2026Sep",
    "retrieved": "2026-12-13",
    "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5",
-   "use": "Stops 450123 and 400515 and their routes"
+   "use": "Six bus stops and their routes"
   }
  ],
  "assumptions": [
@@ -86,7 +86,7 @@
    "id": "stops_kept",
    "basis": "assumed",
    "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5",
-   "text": "Bus stops stay where they are in the proposal.",
+   "text": "Bus stops stay where they are in the proposal, and a stopping bus stands for the same assumed time in both layouts. Two stops published at a corner are placed just past the crosswalk.",
    "affects": [
     "bus.trip_time",
     "bus.dwell"

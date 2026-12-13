@@ -69,16 +69,30 @@ def portals():
 STOPS = {
     "450123": dict(name="5 Av/W 50 St", latlon=(40.758663, -73.977155), routes=["M1", "M2", "M3"], edge="A51"),
     "400515": dict(name="5 Av/W 49 St", latlon=(40.758031, -73.977678), routes=["M4", "M5"], edge="A50p"),
+    "450046": dict(name="5 Av/W 51 St, before 51st", latlon=(40.759315, -73.976742), routes=["BxM6", "BxM7", "BxM8", "BxM9", "BxM10"], edge="A52p"),
+    # The next two are published at the corner itself. A bus standing there would cover the crosswalk, so they sit just past it.
+    "450122": dict(name="5 Av/W 51 St, after 51st", latlon=(40.759158, -73.976839), routes=["BxM11"], edge="A51", lengthM=14.0,
+                   frontU=-54.0, basis="assumed"),
+    "402171": dict(name="E 50 St/5 Av", latlon=(40.758431, -73.977104), routes=["M50"], edge="S50o", lengthM=14.0, frontV=-34.0, basis="assumed"),
+    "402189": dict(name="W 49 St/5 Av", latlon=(40.758113, -73.978021), routes=["M50"], edge="S49o", lengthM=14.0, frontV=37.0),
 }
 STOP_M = 27.0  # assumed: room for two buses, less than a marked zone
 
 
-def stops():
+def stops(west=roadway_edges("existing")[0]):
     out = []
     for key, stop in STOPS.items():
-        front = min(from_latlon(*stop["latlon"])[0], stop_line({"A51": "50", "A50p": "49"}[stop["edge"]], -1) - 1)
-        out.append(dict(id=key, name=stop["name"], routes=stop["routes"], edge=stop["edge"], lane=0, frontU=round(front, 2),
-                        lengthM=STOP_M, position=point(front, roadway_edges("existing")[0] + 1), basis="observed", sourceUrl=MTA))
+        if stop["edge"][0] == "S":
+            # The curb on the right of the one-way traffic.
+            name = stop["edge"][1:3]
+            u = CROSS[name] + SIDES[name].direction * (SIDES[name].width_ft * FT / 2 - 1)
+            place = dict(frontV=stop["frontV"], position=point(u, stop["frontV"]))
+        else:
+            line = {"A52p": "51", "A51": "50", "A50p": "49"}[stop["edge"]]
+            front = stop.get("frontU", min(from_latlon(*stop["latlon"])[0], stop_line(line, -1) - 1))
+            place = dict(frontU=round(front, 2), position=point(front, west + 1))
+        out.append(dict(id=key, name=stop["name"], routes=stop["routes"], edge=stop["edge"], lane=0, **place,
+                        lengthM=stop.get("lengthM", STOP_M), basis=stop.get("basis", "observed"), sourceUrl=MTA))
     return out
 
 
@@ -180,8 +194,8 @@ def layout_file(layout):
         signalsSha256=signals.digest(layout), surfaces=surfaces,
         signalHeads=[dict(id=k, intersectionId=n, kind=kind, movementIds=ids, position=[round(c, 3) for c in p],
                           yaw=round(atan2(a[1] - b[1], a[0] - b[0]), 4)) for k, n, kind, ids, p, (a, b), _ in heads],
-        stops=[dict(id=s["id"], name=s["name"], position=point(s["frontU"], west), lengthM=s["lengthM"],
-                    basis="observed" if layout == "existing" else "assumed") for s in stops()],
+        stops=[dict(id=s["id"], name=s["name"], position=s["position"], lengthM=s["lengthM"],
+                    basis=s["basis"] if layout == "existing" else "assumed") for s in stops(west)],
         widths=[dict(id="walk_clear", label="Clear walking path, each side", meters=round(next(s.feet for s in LAYOUTS[layout] if s.kind == "walk") * FT, 3),
                      basis="observed" if layout == "existing" else "city_proposal"),
                 dict(id="curb_to_curb", label="Distance to cross Fifth Avenue", meters=round(west - east, 3),
@@ -202,7 +216,7 @@ ASSUMPTIONS = [
          text="Cars turning left onto 50th Street yield to bikes going straight. There is no separate bike signal.",
          affects=["bike.trip_time", "car.queue"]),
     dict(id="stops_kept", basis="assumed", sourceUrl=MTA,
-         text="Bus stops stay where they are in the proposal.", affects=["bus.trip_time", "bus.dwell"]),
+         text="Bus stops stay where they are in the proposal, and a stopping bus stands for the same assumed time in both layouts. Two stops published at a corner are placed just past the crosswalk.", affects=["bus.trip_time", "bus.dwell"]),
     dict(id="turns_signs", basis="assumed", sourceUrl=OSM,
          text="Every turn that the one-way streets allow is treated as legal. Signs were not checked on site.", affects=["car.queue", "car.trip_time"]),
     dict(id="boundary", basis="assumed", sourceUrl=None,
@@ -219,7 +233,7 @@ SOURCES = [
     dict(id="board2024", version="2024-10-29", retrieved="2026-12-13", sourceUrl=BOARD, use="Existing cross-section: 15 + 8 + 10 + 11 + 11 + 11 + 11 + 8 + 15 ft. Carried-over 11 ft lanes and 8.5 ft planting zones",
          note="A typical section. Exceptions on these two blocks were not checked."),
     dict(id="news2026", version="2026-12-10", retrieved="2026-12-13", sourceUrl=NEWS, use="100 ft street, 21.8 ft clear path each side, two bus lanes, raised southbound bike lane. Its side comes from the rendering"),
-    dict(id="mta_stops", version="2026Sep", retrieved="2026-12-13", sourceUrl=MTA, use="Stops 450123 and 400515 and their routes"),
+    dict(id="mta_stops", version="2026Sep", retrieved="2026-12-13", sourceUrl=MTA, use="Six bus stops and their routes"),
 ]
 
 if __name__ == "__main__":

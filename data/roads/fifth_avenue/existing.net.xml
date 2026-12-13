@@ -11,50 +11,50 @@
         <lane id=":48_0_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="0.10" width="3.35" shape="-69.75,-143.47 -69.75,-143.47" />
     </edge>
     <edge id=":49_0" function="internal">
-        <lane id=":49_0_0" index="0" allow="passenger taxi bicycle" speed="8.64" length="12.07" width="3.20" shape="-38.86,-58.08 -40.38,-60.47 -42.05,-62.28 -43.88,-63.52 -45.87,-64.18 -48.00,-64.26 -48.33,-64.19" />
+        <lane id=":49_0_0" index="0" allow="passenger taxi bicycle" speed="9.57" length="16.14" width="3.20" shape="-37.68,-55.88 -39.56,-58.83 -41.63,-61.06 -43.90,-62.58 -46.37,-63.39 -49.03,-63.48 -50.60,-63.14" />
     </edge>
     <edge id=":49_1" function="internal">
-        <lane id=":49_1_0" index="0" allow="bus" speed="11.18" length="21.29" width="3.05" shape="-38.86,-58.08 -48.95,-76.83" />
-        <lane id=":49_1_1" index="1" allow="bus" speed="11.18" length="21.29" width="3.35" shape="-36.04,-59.60 -46.13,-78.34" />
-        <lane id=":49_1_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="21.29" width="3.35" shape="-33.09,-61.18 -43.18,-79.93" />
-        <lane id=":49_1_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="21.29" width="3.35" shape="-30.14,-62.77 -40.22,-81.52" />
-        <lane id=":49_1_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="21.29" width="3.35" shape="-27.18,-64.36 -37.27,-83.11" />
+        <lane id=":49_1_0" index="0" allow="bus" speed="11.18" length="26.28" width="3.05" shape="-37.68,-55.88 -50.13,-79.03" />
+        <lane id=":49_1_1" index="1" allow="bus" speed="11.18" length="26.28" width="3.35" shape="-34.86,-57.40 -47.31,-80.54" />
+        <lane id=":49_1_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="26.28" width="3.35" shape="-31.91,-58.99 -44.36,-82.13" />
+        <lane id=":49_1_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="26.28" width="3.35" shape="-28.95,-60.57 -41.41,-83.72" />
+        <lane id=":49_1_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="26.28" width="3.35" shape="-26.00,-62.16 -38.46,-85.31" />
     </edge>
     <edge id=":49_8" function="internal">
-        <lane id=":49_8_0" index="0" allow="passenger taxi bicycle" speed="8.64" length="4.69" width="3.20" shape="-48.33,-64.19 -50.30,-63.77 -52.74,-62.70" />
+        <lane id=":49_8_0" index="0" allow="passenger taxi bicycle" speed="9.57" length="4.66" width="3.20" shape="-50.60,-63.14 -51.89,-62.85 -54.95,-61.51" />
     </edge>
     <edge id=":49_6" function="internal">
-        <lane id=":49_6_0" index="0" allow="passenger taxi bus bicycle" speed="11.18" length="33.52" width="3.20" shape="-22.50,-77.15 -52.74,-62.70" />
+        <lane id=":49_6_0" index="0" allow="passenger taxi bus bicycle" speed="11.18" length="38.51" width="3.20" shape="-20.30,-78.33 -54.95,-61.51" />
     </edge>
     <edge id=":49_7" function="internal">
-        <lane id=":49_7_0" index="0" allow="passenger taxi bicycle" speed="8.36" length="10.85" width="3.35" shape="-24.02,-79.97 -26.48,-78.85 -28.76,-78.26 -30.84,-78.18 -32.74,-78.63 -34.27,-79.50" />
+        <lane id=":49_7_0" index="0" allow="passenger taxi bicycle" speed="9.32" length="14.95" width="3.35" shape="-21.82,-81.15 -24.89,-79.77 -27.73,-79.04 -30.34,-78.97 -32.72,-79.57 -34.86,-80.82 -35.64,-81.60" />
     </edge>
     <edge id=":49_9" function="internal">
-        <lane id=":49_9_0" index="0" allow="passenger taxi bicycle" speed="8.36" length="4.73" width="3.35" shape="-34.27,-79.50 -34.44,-79.60 -35.95,-81.09 -37.27,-83.11" />
+        <lane id=":49_9_0" index="0" allow="passenger taxi bicycle" speed="9.32" length="4.68" width="3.35" shape="-35.64,-81.60 -36.78,-82.73 -38.46,-85.31" />
     </edge>
     <edge id=":49_c0" function="crossing" crossingEdges="A50p">
-        <lane id=":49_c0_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-26.80,-67.18 -41.29,-59.38" outlineShape="-25.62,-65.20 -40.29,-57.31 -41.25,-58.80 -42.55,-59.73 -44.13,-60.16 -44.75,-60.13 -25.52,-70.48 -25.88,-69.97 -26.39,-68.43 -26.34,-66.82" />
+        <lane id=":49_c0_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-25.61,-64.98 -40.11,-57.18" outlineShape="-24.44,-63.00 -39.11,-55.11 -40.49,-57.24 -42.27,-58.62 -25.62,-67.59 -24.53,-62.96 -22.38,-64.11 -18.35,-66.28 -16.73,-71.69 -18.17,-74.38 -18.75,-75.45 -21.60,-73.65 -23.70,-71.74 -25.04,-69.72 -25.62,-67.59" />
     </edge>
     <edge id=":49_c1" function="crossing" crossingEdges="S49i">
-        <lane id=":49_c1_0" index="0" allow="pedestrian" speed="2.78" length="9.75" width="4.60" shape="-27.59,-81.76 -22.97,-73.18" outlineShape="-25.57,-82.85 -20.95,-74.27 -23.16,-72.89 -24.71,-71.55 -29.91,-81.21 -27.93,-81.76" />
+        <lane id=":49_c1_0" index="0" allow="pedestrian" speed="2.78" length="9.75" width="4.60" shape="-25.39,-82.95 -20.77,-74.36" outlineShape="-23.37,-84.04 -18.75,-75.45 -21.60,-73.65 -22.54,-72.80 -27.67,-82.33 -26.44,-82.65" />
     </edge>
     <edge id=":49_c2" function="crossing" crossingEdges="A49">
-        <lane id=":49_c2_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-49.20,-74.08 -34.71,-81.88" outlineShape="-50.38,-76.06 -35.71,-83.95 -35.79,-83.90 -34.75,-82.46 -33.44,-81.53 -31.87,-81.10 -31.24,-81.13 -50.49,-70.77 -50.29,-76.10 -52.44,-74.95 -56.47,-72.78 -57.08,-70.75 -55.63,-68.06 -55.06,-66.99 -52.84,-68.37 -51.19,-69.80 -50.49,-70.77" />
+        <lane id=":49_c2_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-50.38,-76.28 -35.89,-84.08" outlineShape="-51.56,-78.26 -36.89,-86.15 -36.98,-86.10 -35.51,-84.02 -33.73,-82.64 -50.38,-73.67 -51.47,-78.30 -53.62,-77.15 -57.65,-74.98 -59.28,-69.56 -57.83,-66.88 -57.26,-65.81 -54.40,-67.60 -52.30,-69.52 -50.96,-71.54 -50.38,-73.67" />
     </edge>
     <edge id=":49_c3" function="crossing" crossingEdges="S49o">
-        <lane id=":49_c3_0" index="0" allow="pedestrian" speed="2.78" length="9.75" width="4.60" shape="-48.41,-59.49 -53.03,-68.08" outlineShape="-50.39,-58.31 -55.10,-67.08 -52.84,-68.37 -51.29,-69.71 -46.09,-60.04 -48.07,-59.49" />
+        <lane id=":49_c3_0" index="0" allow="pedestrian" speed="2.78" length="9.75" width="4.60" shape="-50.61,-58.31 -55.23,-66.90" outlineShape="-52.59,-57.13 -57.30,-65.90 -54.40,-67.60 -53.46,-68.46 -48.33,-58.92 -49.56,-58.61" />
     </edge>
     <edge id=":49_w0" function="walkingarea">
-        <lane id=":49_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.88" width="4.60" shape="-50.43,-58.40 -49.86,-57.33 -48.41,-54.64 -46.38,-54.03 -42.35,-56.20 -40.20,-57.36 -41.25,-58.80 -42.55,-59.73 -44.13,-60.16 -45.96,-60.08 -48.07,-59.49" />
+        <lane id=":49_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.07" width="4.60" shape="-52.64,-57.22 -52.06,-56.14 -50.61,-53.46 -45.20,-51.83 -41.17,-54.00 -39.02,-55.16 -40.49,-57.24 -42.27,-58.62 -44.38,-59.31 -46.81,-59.31 -49.56,-58.61" />
     </edge>
     <edge id=":49_w1" function="walkingarea">
-        <lane id=":49_w1_0" index="0" allow="pedestrian" speed="2.78" length="5.88" width="4.60" shape="-25.71,-65.16 -23.56,-66.31 -19.54,-68.48 -18.93,-70.51 -20.37,-73.19 -20.95,-74.27 -23.16,-72.89 -24.81,-71.46 -25.88,-69.97 -26.39,-68.43 -26.34,-66.82" />
+        <lane id=":49_w1_0" index="0" allow="pedestrian" speed="2.78" length="8.07" width="4.60" shape="-24.53,-62.96 -22.38,-64.11 -18.35,-66.28 -16.73,-71.69 -18.17,-74.38 -18.75,-75.45 -21.60,-73.65 -23.70,-71.74 -25.04,-69.72 -25.62,-67.58 -25.45,-65.33" />
     </edge>
     <edge id=":49_w2" function="walkingarea">
-        <lane id=":49_w2_0" index="0" allow="pedestrian" speed="2.78" length="5.88" width="4.60" shape="-25.57,-82.85 -26.15,-83.93 -27.59,-86.61 -29.62,-87.22 -33.65,-85.06 -35.79,-83.90 -34.75,-82.46 -33.44,-81.53 -31.87,-81.10 -30.04,-81.18 -27.93,-81.76" />
+        <lane id=":49_w2_0" index="0" allow="pedestrian" speed="2.78" length="8.07" width="4.60" shape="-23.37,-84.04 -23.95,-85.11 -25.39,-87.80 -30.81,-89.42 -34.83,-87.26 -36.98,-86.10 -35.51,-84.02 -33.73,-82.64 -31.62,-81.95 -29.19,-81.95 -26.44,-82.65" />
     </edge>
     <edge id=":49_w3" function="walkingarea">
-        <lane id=":49_w3_0" index="0" allow="pedestrian" speed="2.78" length="5.88" width="4.60" shape="-50.29,-76.10 -52.44,-74.95 -56.47,-72.78 -57.08,-70.75 -55.63,-68.06 -55.06,-66.99 -52.84,-68.37 -51.19,-69.80 -50.12,-71.29 -49.61,-72.83 -49.66,-74.44" />
+        <lane id=":49_w3_0" index="0" allow="pedestrian" speed="2.78" length="8.07" width="4.60" shape="-51.47,-78.30 -53.62,-77.15 -57.65,-74.98 -59.28,-69.56 -57.83,-66.88 -57.26,-65.81 -54.40,-67.60 -52.30,-69.52 -50.96,-71.54 -50.38,-73.68 -50.55,-75.94" />
     </edge>
     <edge id=":50_0" function="internal">
         <lane id=":50_0_0" index="0" allow="passenger taxi bicycle" speed="10.03" length="18.09" width="3.35" shape="-16.50,7.06 -12.45,4.65 -9.25,2.22 -6.87,-0.24 -5.33,-2.72 -4.62,-5.22 -4.64,-5.64" />
@@ -82,7 +82,7 @@
         <lane id=":50_c0_0" index="0" allow="pedestrian" speed="2.78" length="9.14" width="4.60" shape="11.54,-11.40 15.88,-3.35" outlineShape="13.57,-12.49 17.90,-4.44 17.95,-4.35 15.40,-2.87 14.14,-1.72 9.23,-10.85 10.88,-11.27" />
     </edge>
     <edge id=":50_c1" function="crossing" crossingEdges="A50">
-        <lane id=":50_c1_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-11.73,-4.44 2.76,-12.24" outlineShape="-12.91,-6.42 1.76,-14.31 2.95,-12.46 4.51,-11.25 5.30,-10.99 -12.09,-1.64 -11.87,-2.44 -12.02,-4.40" />
+        <lane id=":50_c1_0" index="0" allow="pedestrian" speed="2.78" length="16.46" width="4.60" shape="-11.73,-4.44 2.76,-12.24" outlineShape="-12.82,-6.47 1.67,-14.27 2.95,-12.46 4.51,-11.25 5.30,-10.99 -12.09,-1.64 -11.87,-2.44 -12.02,-4.40" />
     </edge>
     <edge id=":50_c2" function="crossing" crossingEdges="S50i">
         <lane id=":50_c2_0" index="0" allow="pedestrian" speed="2.78" length="9.14" width="4.60" shape="-11.55,11.40 -15.88,3.35" outlineShape="-13.57,12.49 -17.90,4.44 -17.95,4.35 -17.90,4.44 -15.40,2.87 -14.14,1.72 -9.23,10.85 -10.88,11.27" />
@@ -179,11 +179,11 @@
         <lane id="A48_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="75.60" width="3.35" shape="-69.75,-143.47 -105.57,-210.05" />
     </edge>
     <edge id="A49" from="49" to="48" priority="3" spreadType="center">
-        <lane id="A49_0" index="0" allow="bus" speed="11.18" length="68.55" width="3.05" shape="-48.95,-76.83 -81.43,-137.19" />
-        <lane id="A49_1" index="1" allow="bus" speed="11.18" length="68.55" width="3.35" shape="-46.13,-78.34 -78.61,-138.71" />
-        <lane id="A49_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="68.55" width="3.35" shape="-43.18,-79.93 -75.65,-140.30" />
-        <lane id="A49_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="68.55" width="3.35" shape="-40.22,-81.52 -72.70,-141.89" />
-        <lane id="A49_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="68.55" width="3.35" shape="-37.27,-83.11 -69.75,-143.47" />
+        <lane id="A49_0" index="0" allow="bus" speed="11.18" length="66.05" width="3.05" shape="-50.13,-79.03 -81.43,-137.19" />
+        <lane id="A49_1" index="1" allow="bus" speed="11.18" length="66.05" width="3.35" shape="-47.31,-80.54 -78.61,-138.71" />
+        <lane id="A49_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="66.05" width="3.35" shape="-44.36,-82.13 -75.65,-140.30" />
+        <lane id="A49_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="66.05" width="3.35" shape="-41.41,-83.72 -72.70,-141.89" />
+        <lane id="A49_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="66.05" width="3.35" shape="-38.46,-85.31 -69.75,-143.47" />
     </edge>
     <edge id="A50" from="50" to="p49" priority="3" spreadType="center">
         <lane id="A50_0" index="0" allow="bus" speed="11.18" length="20.80" width="3.05" shape="-11.48,-7.19 -21.33,-25.51" />
@@ -193,11 +193,11 @@
         <lane id="A50_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="20.80" width="3.35" shape="0.20,-13.47 -9.66,-31.79" />
     </edge>
     <edge id="A50p" from="p49" to="49" priority="3" spreadType="center">
-        <lane id="A50p_0" index="0" allow="passenger taxi bus bicycle" speed="11.18" length="36.68" width="3.05" shape="-21.48,-25.77 -38.86,-58.08" />
-        <lane id="A50p_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="36.68" width="3.35" shape="-18.66,-27.29 -36.04,-59.60" />
-        <lane id="A50p_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="36.68" width="3.35" shape="-15.71,-28.88 -33.09,-61.18" />
-        <lane id="A50p_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="36.68" width="3.35" shape="-12.75,-30.47 -30.14,-62.77" />
-        <lane id="A50p_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="36.68" width="3.35" shape="-9.80,-32.06 -27.18,-64.36" />
+        <lane id="A50p_0" index="0" allow="passenger taxi bus bicycle" speed="11.18" length="34.19" width="3.05" shape="-21.48,-25.77 -37.68,-55.88" />
+        <lane id="A50p_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="34.19" width="3.35" shape="-18.66,-27.29 -34.86,-57.40" />
+        <lane id="A50p_2" index="2" allow="passenger taxi bicycle" speed="11.18" length="34.19" width="3.35" shape="-15.71,-28.88 -31.91,-58.99" />
+        <lane id="A50p_3" index="3" allow="passenger taxi bicycle" speed="11.18" length="34.19" width="3.35" shape="-12.75,-30.47 -28.95,-60.57" />
+        <lane id="A50p_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="34.19" width="3.35" shape="-9.80,-32.06 -26.00,-62.16" />
     </edge>
     <edge id="A51" from="51" to="50" priority="3" spreadType="center">
         <lane id="A51_0" index="0" allow="bus" speed="11.18" length="57.69" width="3.05" shape="27.00,64.35 -0.33,13.54" />
@@ -228,15 +228,15 @@
         <lane id="A53_4" index="4" allow="passenger taxi bicycle" speed="11.18" length="75.60" width="3.35" shape="117.11,203.85 81.29,137.27" />
     </edge>
     <edge id="S49i" from="49i" to="49" priority="2" spreadType="center">
-        <lane id="S49i_0" index="0" allow="delivery" speed="11.18" length="93.26" width="1.68" shape="60.78,-119.18 -21.35,-75.00" />
-        <lane id="S49i_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="93.26" width="3.20" shape="59.63,-121.33 -22.50,-77.15" />
-        <lane id="S49i_2" index="2" allow="passenger taxi bus bicycle" speed="11.18" length="93.26" width="3.20" shape="58.11,-124.15 -24.02,-79.97" />
-        <lane id="S49i_3" index="3" allow="delivery" speed="11.18" length="93.26" width="1.68" shape="56.96,-126.30 -25.17,-82.12" />
+        <lane id="S49i_0" index="0" allow="delivery" speed="11.18" length="90.76" width="1.68" shape="60.78,-119.18 -19.15,-76.19" />
+        <lane id="S49i_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="90.76" width="3.20" shape="59.63,-121.33 -20.30,-78.33" />
+        <lane id="S49i_2" index="2" allow="passenger taxi bus bicycle" speed="11.18" length="90.76" width="3.20" shape="58.11,-124.15 -21.82,-81.15" />
+        <lane id="S49i_3" index="3" allow="delivery" speed="11.18" length="90.76" width="1.68" shape="56.96,-126.30 -22.97,-83.30" />
     </edge>
     <edge id="S49o" from="49" to="49o" priority="2" spreadType="center">
-        <lane id="S49o_0" index="0" allow="delivery" speed="11.18" length="93.26" width="3.28" shape="-51.21,-59.84 -133.34,-15.66" />
-        <lane id="S49o_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="93.26" width="3.20" shape="-52.74,-62.70 -134.87,-18.51" />
-        <lane id="S49o_2" index="2" allow="delivery" speed="11.18" length="93.26" width="3.28" shape="-54.28,-65.55 -136.40,-21.36" />
+        <lane id="S49o_0" index="0" allow="bus delivery" speed="11.18" length="90.76" width="3.28" shape="-53.41,-58.66 -133.34,-15.66" />
+        <lane id="S49o_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="90.76" width="3.20" shape="-54.95,-61.51 -134.87,-18.51" />
+        <lane id="S49o_2" index="2" allow="delivery" speed="11.18" length="90.76" width="3.28" shape="-56.48,-64.36 -136.40,-21.36" />
     </edge>
     <edge id="S50i" from="50i" to="50" priority="2" spreadType="center">
         <lane id="S50i_0" index="0" allow="delivery" speed="11.18" length="92.13" width="1.37" shape="-98.71,48.70 -17.58,5.05" />
@@ -245,7 +245,7 @@
         <lane id="S50i_3" index="3" allow="delivery" speed="11.18" length="92.13" width="1.37" shape="-95.03,55.54 -13.90,11.89" />
     </edge>
     <edge id="S50o" from="50" to="50o" priority="2" spreadType="center">
-        <lane id="S50o_0" index="0" allow="delivery" speed="11.18" length="92.13" width="2.97" shape="14.27,-11.18 95.41,-54.84" />
+        <lane id="S50o_0" index="0" allow="bus delivery" speed="11.18" length="92.13" width="2.97" shape="14.27,-11.18 95.41,-54.84" />
         <lane id="S50o_1" index="1" allow="passenger taxi bus bicycle" speed="11.18" length="92.13" width="3.20" shape="15.74,-8.47 96.87,-52.12" />
         <lane id="S50o_2" index="2" allow="delivery" speed="11.18" length="92.13" width="2.97" shape="17.20,-5.75 98.33,-49.40" />
     </edge>
@@ -262,25 +262,25 @@
         <lane id="S51o_3" index="3" allow="delivery" speed="11.18" length="92.97" width="2.21" shape="21.45,75.82 -60.42,119.87" />
     </edge>
     <edge id="W49e" from="49" to="wse" priority="1" spreadType="center" shape="-26.59,-76.76 -57.77,-134.71">
-        <lane id="W49e_0" index="0" allow="pedestrian" speed="2.00" length="55.16" width="4.57" shape="-31.64,-86.14 -57.77,-134.71" />
+        <lane id="W49e_0" index="0" allow="pedestrian" speed="2.00" length="52.66" width="4.57" shape="-32.82,-88.34 -57.77,-134.71" />
     </edge>
     <edge id="W49en" from="49in" to="49" priority="1" spreadType="center" shape="62.48,-116.03 -34.39,-63.92">
-        <lane id="W49en_0" index="0" allow="pedestrian" speed="2.00" length="93.26" width="3.05" shape="62.48,-116.03 -19.65,-71.85" />
+        <lane id="W49en_0" index="0" allow="pedestrian" speed="2.00" length="90.76" width="3.05" shape="62.48,-116.03 -17.45,-73.03" />
     </edge>
     <edge id="W49es" from="49is" to="49" priority="1" spreadType="center" shape="55.26,-129.45 -41.61,-77.34">
-        <lane id="W49es_0" index="0" allow="pedestrian" speed="2.00" length="93.26" width="3.05" shape="55.26,-129.45 -26.87,-85.27" />
+        <lane id="W49es_0" index="0" allow="pedestrian" speed="2.00" length="90.76" width="3.05" shape="55.26,-129.45 -24.67,-86.45" />
     </edge>
     <edge id="W49w" from="49" to="wsw" priority="1" spreadType="center" shape="-49.41,-64.49 -80.58,-122.43">
-        <lane id="W49w_0" index="0" allow="pedestrian" speed="2.00" length="55.15" width="4.57" shape="-54.45,-73.86 -80.58,-122.43" />
+        <lane id="W49w_0" index="0" allow="pedestrian" speed="2.00" length="52.65" width="4.57" shape="-55.64,-76.07 -80.58,-122.43" />
     </edge>
     <edge id="W49wn" from="49on" to="49" priority="1" spreadType="center" shape="-131.26,-11.80 -34.39,-63.92">
-        <lane id="W49wn_0" index="0" allow="pedestrian" speed="2.00" length="93.26" width="3.05" shape="-131.26,-11.80 -49.13,-55.99" />
+        <lane id="W49wn_0" index="0" allow="pedestrian" speed="2.00" length="90.76" width="3.05" shape="-131.26,-11.80 -51.34,-54.80" />
     </edge>
     <edge id="W49ws" from="49os" to="49" priority="1" spreadType="center" shape="-138.48,-25.22 -41.61,-77.34">
-        <lane id="W49ws_0" index="0" allow="pedestrian" speed="2.00" length="93.26" width="3.05" shape="-138.48,-25.22 -56.35,-69.41" />
+        <lane id="W49ws_0" index="0" allow="pedestrian" speed="2.00" length="90.76" width="3.05" shape="-138.48,-25.22 -58.56,-68.22" />
     </edge>
     <edge id="W50e" from="50" to="49" priority="1" spreadType="center" shape="11.41,-6.14 -26.59,-76.76">
-        <lane id="W50e_0" index="0" allow="pedestrian" speed="2.00" length="57.79" width="4.57" shape="5.83,-16.50 -21.55,-67.39" />
+        <lane id="W50e_0" index="0" allow="pedestrian" speed="2.00" length="55.29" width="4.57" shape="5.83,-16.50 -20.37,-65.19" />
     </edge>
     <edge id="W50en" from="50on" to="50" priority="1" spreadType="center" shape="100.48,-45.41 3.61,6.71">
         <lane id="W50en_0" index="0" allow="pedestrian" speed="2.00" length="92.13" width="3.05" shape="100.48,-45.41 19.35,-1.76" />
@@ -289,7 +289,7 @@
         <lane id="W50es_0" index="0" allow="pedestrian" speed="2.00" length="92.13" width="3.05" shape="93.26,-58.83 12.13,-15.18" />
     </edge>
     <edge id="W50w" from="50" to="49" priority="1" spreadType="center" shape="-11.41,6.14 -49.41,-64.49">
-        <lane id="W50w_0" index="0" allow="pedestrian" speed="2.00" length="57.79" width="4.57" shape="-16.99,-4.23 -44.37,-55.12" />
+        <lane id="W50w_0" index="0" allow="pedestrian" speed="2.00" length="55.29" width="4.57" shape="-16.99,-4.23 -43.18,-52.92" />
     </edge>
     <edge id="W50wn" from="50in" to="50" priority="1" spreadType="center" shape="-93.26,58.83 3.61,6.71">
         <lane id="W50wn_0" index="0" allow="pedestrian" speed="2.00" length="92.13" width="3.05" shape="-93.26,58.83 -12.13,15.18" />
@@ -331,9 +331,10 @@
         <phase duration="37" state="gGGGGGrrrGrG" />
         <phase duration="5" state="gGGGGGrrrrrr" />
         <phase duration="3" state="yyyyyyrrrrrr" />
-        <phase duration="37" state="rrrrrrGgGrGr" />
+        <phase duration="36" state="rrrrrrGgGrGr" />
         <phase duration="5" state="rrrrrrGgrrrr" />
         <phase duration="3" state="rrrrrryyrrrr" />
+        <phase duration="1" state="rrrrrrrrrrrr" />
     </tlLogic>
     <tlLogic id="50" type="static" programID="0" offset="0">
         <phase duration="37" state="rrGGGGGgGrGr" />
@@ -366,7 +367,7 @@
         <request index="3" response="00000" foes="00000" cont="0" />
         <request index="4" response="00000" foes="00000" cont="0" />
     </junction>
-    <junction id="49" type="traffic_light" x="-38.00" y="-70.63" incLanes="W50w_0 A50p_0 A50p_1 A50p_2 A50p_3 A50p_4 W50e_0 W49en_0 S49i_0 S49i_1 S49i_2 S49i_3 W49es_0 W49ws_0 W49wn_0 :49_w1_0 :49_w2_0 :49_w3_0 :49_w0_0" intLanes=":49_8_0 :49_1_0 :49_1_1 :49_1_2 :49_1_3 :49_1_4 :49_6_0 :49_9_0 :49_c0_0 :49_c1_0 :49_c2_0 :49_c3_0" shape="-46.38,-54.03 -19.54,-68.48 -19.78,-69.29 -19.74,-69.64 -19.58,-69.97 -19.31,-70.25 -18.93,-70.51 -27.59,-86.61 -28.40,-86.36 -28.76,-86.41 -29.08,-86.57 -29.37,-86.84 -29.62,-87.22 -56.47,-72.78 -56.22,-71.97 -56.26,-71.61 -56.42,-71.29 -56.69,-71.00 -57.08,-70.75 -48.41,-54.64 -47.60,-54.89 -47.24,-54.85 -46.92,-54.69 -46.63,-54.42" radius="1.50">
+    <junction id="49" type="traffic_light" x="-38.00" y="-70.63" incLanes="W50w_0 A50p_0 A50p_1 A50p_2 A50p_3 A50p_4 W50e_0 W49en_0 S49i_0 S49i_1 S49i_2 S49i_3 W49es_0 W49ws_0 W49wn_0 :49_w1_0 :49_w2_0 :49_w3_0 :49_w0_0" intLanes=":49_8_0 :49_1_0 :49_1_1 :49_1_2 :49_1_3 :49_1_4 :49_6_0 :49_9_0 :49_c0_0 :49_c1_0 :49_c2_0 :49_c3_0" shape="-45.20,-51.83 -18.35,-66.28 -19.01,-68.44 -18.89,-69.39 -18.47,-70.25 -17.75,-71.01 -16.73,-71.69 -25.39,-87.80 -27.56,-87.13 -28.51,-87.26 -29.36,-87.68 -30.13,-88.40 -30.81,-89.42 -57.65,-74.98 -56.99,-72.81 -57.11,-71.87 -57.53,-71.01 -58.25,-70.24 -59.28,-69.56 -50.61,-53.46 -48.45,-54.12 -47.50,-54.00 -46.64,-53.58 -45.87,-52.86" radius="4.00">
         <request index="0" response="100100000000" foes="100101000000" cont="1" />
         <request index="1" response="010100000000" foes="010101000000" cont="0" />
         <request index="2" response="010100000000" foes="010101000000" cont="0" />
@@ -455,8 +456,8 @@
     <junction id="wse" type="dead_end" x="-57.77" y="-134.71" incLanes="W49e_0" intLanes="" shape="-59.78,-133.63 -55.76,-135.79" />
     <junction id="wsw" type="dead_end" x="-80.58" y="-122.43" incLanes="W49w_0" intLanes="" shape="-82.59,-121.35 -78.57,-123.51" />
 
-    <junction id=":49_8_0" type="internal" x="-48.33" y="-64.19" incLanes=":49_0_0" intLanes=":49_6_0 :49_c0_0 :49_c3_0" />
-    <junction id=":49_9_0" type="internal" x="-34.27" y="-79.50" incLanes=":49_7_0" intLanes=":49_1_0 :49_1_1 :49_1_2 :49_1_3 :49_1_4 :49_c1_0 :49_c2_0" />
+    <junction id=":49_8_0" type="internal" x="-50.60" y="-63.14" incLanes=":49_0_0" intLanes=":49_6_0 :49_c0_0 :49_c3_0" />
+    <junction id=":49_9_0" type="internal" x="-35.64" y="-81.60" incLanes=":49_7_0" intLanes=":49_1_0 :49_1_1 :49_1_2 :49_1_3 :49_1_4 :49_c1_0 :49_c2_0" />
     <junction id=":50_8_0" type="internal" x="-4.64" y="-5.64" incLanes=":50_0_0" intLanes=":50_2_0 :50_2_1 :50_2_2 :50_2_3 :50_2_4 :50_c1_0 :50_c2_0" />
     <junction id=":50_9_0" type="internal" x="12.01" y="-5.68" incLanes=":50_7_0" intLanes=":50_1_0 :50_c0_0 :50_c3_0" />
     <junction id=":51_9_0" type="internal" x="27.84" y="77.98" incLanes=":51_0_0" intLanes=":51_6_0 :51_6_1 :51_c0_0 :51_c3_0" />

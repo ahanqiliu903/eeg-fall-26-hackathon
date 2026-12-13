@@ -876,12 +876,12 @@
    "edge": "A51",
    "lane": 0,
    "frontU": -13.69,
-   "lengthM": 27.0,
    "position": [
     -1.642,
     16.428,
     0.0
    ],
+   "lengthM": 27.0,
    "basis": "observed",
    "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
   },
@@ -895,12 +895,88 @@
    "edge": "A50p",
    "lane": 0,
    "frontU": 66.72,
-   "lengthM": 27.0,
    "position": [
     -39.741,
     -54.386,
     0.0
    ],
+   "lengthM": 27.0,
+   "basis": "observed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  },
+  {
+   "id": "450046",
+   "name": "5 Av/W 51 St, before 51st",
+   "routes": [
+    "BxM6",
+    "BxM7",
+    "BxM8",
+    "BxM9",
+    "BxM10"
+   ],
+   "edge": "A52p",
+   "lane": 0,
+   "frontU": -93.9,
+   "position": [
+    36.362,
+    87.067,
+    0.0
+   ],
+   "lengthM": 27.0,
+   "basis": "observed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  },
+  {
+   "id": "450122",
+   "name": "5 Av/W 51 St, after 51st",
+   "routes": [
+    "BxM11"
+   ],
+   "edge": "A51",
+   "lane": 0,
+   "frontU": -54.0,
+   "position": [
+    17.457,
+    51.927,
+    0.0
+   ],
+   "lengthM": 14.0,
+   "basis": "assumed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  },
+  {
+   "id": "402171",
+   "name": "E 50 St/5 Av",
+   "routes": [
+    "M50"
+   ],
+   "edge": "S50o",
+   "lane": 0,
+   "frontV": -34.0,
+   "position": [
+    28.249,
+    -19.255,
+    0.0
+   ],
+   "lengthM": 14.0,
+   "basis": "assumed",
+   "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
+  },
+  {
+   "id": "402189",
+   "name": "W 49 St/5 Av",
+   "routes": [
+    "M50"
+   ],
+   "edge": "S49o",
+   "lane": 0,
+   "frontV": 37.0,
+   "position": [
+    -68.745,
+    -49.683,
+    0.0
+   ],
+   "lengthM": 14.0,
    "basis": "observed",
    "sourceUrl": "https://data.ny.gov/d/2ucp-7wg5"
   }

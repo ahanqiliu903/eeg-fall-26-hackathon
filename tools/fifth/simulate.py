@@ -63,6 +63,13 @@ class Places:
         line = self.shape(edge, lane)
         return min(self.length(edge, lane) - 0.2, max(0.2, abs(u - line[0][0])))
 
+    def halt(self, stop):
+        """Where the front of a stopping bus belongs, as a distance along its lane."""
+        if "frontU" in stop:
+            return self.along(stop["edge"], stop["frontU"], stop["lane"])
+        line = self.shape(stop["edge"], stop["lane"])
+        return min(self.length(stop["edge"], stop["lane"]) - 0.2, abs(stop["frontV"] - line[0][1]))
+
     def walk(self, key):
         place = self.portals[key]
         if place.get("at") == "far":
@@ -92,9 +99,9 @@ def routes(layout, trips, seed, path, curb=()):
                              to=places.portals[t["toPortalId"]][field])
             for s in t.get("bus", {}).get("stops", []):
                 halt = halts[s["stopId"]]
-                end = places.along(halt["edge"], halt["frontU"])
+                end = places.halt(halt)
                 ET.SubElement(row, "stop", lane=f"{halt['edge']}_{halt['lane']}", endPos=f"{end:.2f}",
-                              startPos=f"{end - halt['lengthM']:.2f}", duration=str(s["dwellSec"]), friendlyPos="true")
+                              startPos=f"{max(0, end - halt['lengthM']):.2f}", duration=str(s["dwellSec"]), friendlyPos="true")
             for s in t.get("curbStops", []) + [c for c in curb if c["tripId"] == t["id"]]:
                 end = places.along(s["edge"], s["u"], s["lane"])
                 ET.SubElement(row, "stop", lane=f"{s['edge']}_{s['lane']}", endPos=f"{end:.2f}", startPos=f"{end - 12:.2f}",
@@ -133,6 +140,8 @@ class Watcher:
                 self.out[c.get("from"), c.get("fromLane")].append((c.get("tl"), int(c.get("linkIndex")), f"{c.get('to')}_{c.get('toLane')}"))
         self.length = {f"{e}_{i}": float(l.get("length")) for e, ls in places.lanes.items() for i, l in enumerate(ls)}
         self.targets = {}
+        self.usable = {(e, kind["vClass"]): [i for i, l in enumerate(ls) if kind["vClass"] in (l.get("allow") or "").split()]
+                       for e, ls in places.lanes.items() for kind in TYPES.values()}
 
     def aspect(self, junction, link, now):
         states, start = self.program[junction]
@@ -188,7 +197,8 @@ class Watcher:
                 self.queue_log[lane].append((now, round(back, 1)))
                 if back > self.queue[lane][0]:
                     self.queue[lane] = [round(back, 1), now]
-        # A green is blocked when the first vehicle stands at the line because the lane it needs is full.
+        # A green is blocked when the first vehicle stands at the line because every lane it may use beyond is full.
+        # A bus stopped beside an open lane blocks nobody.
         for lane, (pos, speed, key) in heads.items():
             edge, index = lane.rsplit("_", 1)
             if speed > STOPPED or self.length[lane] - pos > 4 or self.modes[key] == "bike":
@@ -198,8 +208,10 @@ class Watcher:
                 if target.rsplit("_", 1)[0] != wanted.get(edge):
                     continue
                 if self.aspect(junction, link, now) in "Gg":
-                    tail = tails.get(target)
-                    if tail and tail[0] < float(TYPES[self.modes[key]]["length"]) + 2.5 and tail[1] < STOPPED:
+                    kind = TYPES[self.modes[key]]
+                    room = float(kind["length"]) + 2.5
+                    ahead = [tails.get(f"{wanted[edge]}_{i}") for i in self.usable[wanted[edge], kind["vClass"]]]
+                    if all(tail and tail[0] < room and tail[1] < STOPPED for tail in ahead):
                         self.blocked.append((now, lane, target))
                 break
 

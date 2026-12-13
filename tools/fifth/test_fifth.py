@@ -9,7 +9,8 @@ import pytest
 import traci
 
 from . import demo_trips, signals, trips as trip_file
-from .export import PAIR, compare, outcomes
+from .export import PAIR, compare, outcomes, refuse_gridlock
+from .features import features
 from .network import OUT, stop_line
 from .simulate import Places, ledger, simulate
 from .street import CROSS, LAYOUTS, PILOT, to_street
@@ -101,6 +102,15 @@ def test_a_through_bus_passes_a_bus_at_its_stop(layout):
 
 
 @both
+def test_a_stopped_bus_beside_an_open_lane_is_not_a_blocked_green(layout):
+    trips = [bus(f"b{i}", "BxM11", 3 * i, [("450122", 120)]) for i in range(4)] + [bus("through", "X27", 14)]
+    run = simulate(layout, trips, 1, 1500)
+    clean(run)
+    assert len(run["halts"]) == 4
+    assert run["watch"].blocked == []
+
+
+@both
 def test_walkers_wait_for_the_walk_signal_and_finish_crossing(layout):
     walkers = [trip(f"walk.{i}", "walk", 11 * i, "walk_50_ws", "walk_50_en") for i in range(16)]
     run = simulate(layout, walkers, 1, 900)
@@ -140,6 +150,25 @@ def test_cyclists_cross_50th_on_green_beside_turning_cars(layout):
     head = next(i for i, l in enumerate(watch.links["50"]) if l[:2] == lane)
     for b in bikes:
         assert watch.aspect("50", head, passes(run, b["id"], stop_line("50", -1) + 1) - 1) != "r"
+
+
+@both
+def test_every_stop_is_served_where_it_is_drawn(layout):
+    stops = {s["id"]: s for s in features()["stops"]}
+    ends = {"S49o": ("49_e", "49_w"), "S50o": ("50_w", "50_e")}
+    trips = [trip(key, "bus", 40 * i, *ends.get(s["edge"], ("fifth_n", "fifth_s")),
+                  bus=dict(route=s["routes"][0], tripId=key, scheduledSec=0, stops=[dict(stopId=key, dwellSec=20)]))
+             for i, (key, s) in enumerate(stops.items())]
+    assert trip_file.check(dict(format=1, basis="illustrative", trips=trips)) == []
+    run = simulate(layout, trips, 1, 900, film=(0, 900))
+    clean(run)
+    assert {h["id"]: h["lane"] for h in run["halts"]} == {k: f"{s['edge']}_{s['lane']}" for k, s in stops.items()}
+    for halt in run["halts"]:
+        x, y, _ = run["watch"].frames[halt["id"]][int(halt["started"]) + 5]
+        u, v = to_street(x, y)
+        stop = stops[halt["id"]]
+        assert abs(v - stop["frontV"] if "frontV" in stop else u - stop["frontU"]) < 2.5, halt
+        assert halt["ended"] - halt["started"] >= 20
 
 
 def test_turning_cars_yield_to_the_raised_bike_lane():
@@ -189,6 +218,13 @@ def test_the_same_seed_gives_the_same_run():
     trips = demo_trips.trips(200)
     a, b = (outcomes(simulate("proposal", trips, 7, 700), trips, (0, 200)) for _ in range(2))
     assert a == b
+
+
+def test_a_run_with_locked_walkers_is_not_published():
+    stuck = "Warning: Person 'walk.1' is jammed on edge ':50_w3', time=5.00.\n"
+    refuse_gridlock(dict(layout="existing", stderr=stuck * 20))
+    with pytest.raises(RuntimeError, match="locked together"):
+        refuse_gridlock(dict(layout="existing", stderr=stuck * 500))
 
 
 def test_bad_trips_are_refused():

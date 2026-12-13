@@ -20,7 +20,7 @@ from .street import CROSS, LAYOUTS, to_map
 PUBLIC = ROOT / "apps/web/public/fifth"
 TRIPS = ROOT / "data/traffic/fifth_avenue/trips.json"
 CHECKS = ROOT / "docs/fifth/CHECKS.md"
-VERSION = "fifth-export-2"
+VERSION = "fifth-export-3"
 PAIR = tuple(LAYOUTS)
 VIEW = "50"
 # Registered in docs/fifth/CHECKS.md before any real result existed.
@@ -193,9 +193,18 @@ def save(path, data):
     return hashlib.sha256(raw).hexdigest()
 
 
+def refuse_gridlock(run):
+    """A few people squeeze past each other in every run. Hundreds stuck is the walking model failing, not the street."""
+    jams = run["stderr"].count("is jammed on edge")
+    if jams > 50:
+        raise RuntimeError(f"Walkers locked together in the {run['layout']} run ({jams} warnings). Its times mean nothing.")
+
+
 def publish(name, data, demand, film, cutoff, basis):
     trips, seed, window = data["trips"], data["seed"], data["measuredSec"]
     runs = {l: simulate(l, trips, seed, cutoff, film) for l in PAIR}
+    for l in PAIR:
+        refuse_gridlock(runs[l])
     folder = PUBLIC / name
     folder.mkdir(parents=True, exist_ok=True)
     layouts = {}

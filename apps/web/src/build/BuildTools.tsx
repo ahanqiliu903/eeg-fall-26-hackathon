@@ -7,6 +7,8 @@ import { useViewStore } from '../render/view'
 import { setSpeed, useControl } from '../ui/control'
 import { authoredRoads, type AuthoredRoad, type WideningSide } from './geometry'
 import { useBuildStore } from './store'
+import { LaneLinksPanel } from './LaneLinksPanel'
+import { laneLinkView } from './laneLinks'
 import './build.css'
 
 function RoadProperties({ count, speed, classes }: { count: number; speed: number; classes: VehicleClass[] }) {
@@ -143,8 +145,15 @@ function BuildPanel() {
       onChange={e => controls().setConnectionAction(e.currentTarget.value === 'remove' ? 'remove' : 'add')}>
       <option value="add">Add</option><option value="remove">Remove</option>
     </select></label>}
-    <p className="build-hint" role="status">{notice ?? hint}</p>
-    {notice && start && <button type="button" onClick={() => controls().activate(tool)}>Cancel placement</button>}
+    {tool === 'connection' ? <>
+      <p className="build-hint">{hint}</p>
+      {notice && <p className="build-hint" role="status">{notice}</p>}
+      {start && <button type="button" onClick={() => controls().activate(tool)}>Cancel placement</button>}
+      <LaneLinksPanel />
+    </> : <>
+      <p className="build-hint" role="status">{notice ?? hint}</p>
+      {notice && start && <button type="button" onClick={() => controls().activate(tool)}>Cancel placement</button>}
+    </>}
     {tool === 'select' && selectedName && <div className="build-selected">
       <h3>{selectedName}</h3>
       <RoadProperties key={`${selected?.roadId}-${draft?.revisionId}`} count={count} speed={speed} classes={classes} />
@@ -166,12 +175,20 @@ export function BuildTools() {
   const connected = useSimulationStore(s => s.status === 'connected')
   const compare = useControl(s => s.compare)
   const active = useBuildStore(s => s.active)
+  const { original, accepted, testedDraft } = useBuildStore(useShallow(s => ({
+    original: s.scene, accepted: s.accepted, testedDraft: s.testedDraft,
+  })))
   useEffect(() => () => useBuildStore.getState().leave(), [])
   useEffect(() => {
     if (compare !== 'off' || (sceneId && sceneId !== 'turnpike14')) useBuildStore.getState().leave()
   }, [compare, sceneId])
-  if (compare !== 'off' || sceneId !== 'turnpike14' || !scene) return null
-  if (active) return <BuildPanel />
+  if (sceneId !== 'turnpike14' || !scene) return null
+  if (active && compare === 'off') return <BuildPanel />
+  const applied = laneLinkView(original, scene, accepted, testedDraft, testedDraft).appliedCount
+  if (applied) return <div className="sign link-applied" role="status">
+    {applied} lane {applied === 1 ? 'link change' : 'link changes'} applied
+  </div>
+  if (compare !== 'off') return null
   return <div className="sign build-launch">
     <button type="button" disabled={!connected} onClick={() => {
       if (!useBuildStore.getState().begin(sceneId, scene)) return

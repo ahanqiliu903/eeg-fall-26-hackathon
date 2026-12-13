@@ -3,6 +3,8 @@ import { DesignRevision, validateDesignReferences, type BuildDiagnostic, type Co
   type DesignEdit, type Point, type RoadScene } from '@interstate/contracts'
 import { authoredRoads, MIN_RAMP_M, MIN_SPLIT_M, rampShape, sampleShape,
   type RoadPick, type RoadShape, type WideningSide } from './geometry'
+import { laneLinkView, type LaneLink } from './laneLinks'
+import { useSimulationStore } from '../simulation'
 
 export type BuildTool = 'select' | 'ramp' | 'connection'
 type PropertyEdit = Omit<Extract<DesignEdit, { type: 'setRoad' }>, 'type' | 'roadId'>
@@ -13,6 +15,7 @@ interface BuildState {
   scene: RoadScene | null
   draft: DesignRevision | null
   accepted: CompiledBundleReference | null
+  testedDraft: DesignRevision | null
   diagnostics: BuildDiagnostic[]
   selected: RoadPick | null
   hover: RoadPick | null
@@ -21,6 +24,7 @@ interface BuildState {
   shape: RoadShape['shape']
   ownLane: boolean
   connectionAction: 'add' | 'remove'
+  focusedLink: string | null
   past: DesignRevision[]
   future: DesignRevision[]
   notice: string | null
@@ -32,6 +36,7 @@ interface BuildState {
   setShape(shape: RoadShape['shape']): void
   setOwnLane(ownLane: boolean): void
   setConnectionAction(action: 'add' | 'remove'): void
+  focusLink(key: string): void
   deleteSelected(): boolean
   setProperties(properties: PropertyEdit): boolean
   setLaneCount(laneCount: number, wideningSide: WideningSide): boolean
@@ -69,7 +74,7 @@ function splitError(design: DesignRevision | null, pick: RoadPick): string | nul
   return near ? 'Choose a point farther from the existing draft junction.' : null
 }
 
-const gesture = { start: null, hover: null, notice: null }
+const gesture = { start: null, hover: null, notice: null, focusedLink: null }
 
 export const useBuildStore = create<BuildState>((set, get) => {
   function commit(edits: DesignEdit[]): boolean {
@@ -89,7 +94,7 @@ export const useBuildStore = create<BuildState>((set, get) => {
   }
 
   return {
-    active: false, scene: null, draft: null, accepted: null, diagnostics: [],
+    active: false, scene: null, draft: null, accepted: null, testedDraft: null, diagnostics: [],
     selected: null, ...gesture, tool: 'ramp', shape: 'curved', ownLane: true, connectionAction: 'add',
     past: [], future: [],
     begin(sceneId, scene) {
@@ -100,7 +105,7 @@ export const useBuildStore = create<BuildState>((set, get) => {
         return true
       }
       if (sceneId !== 'turnpike14') return false
-      set({ active: true, scene, tool: 'ramp', ...gesture, diagnostics: [], selected: null, accepted: null,
+      set({ active: true, scene, tool: 'ramp', ...gesture, diagnostics: [], selected: null, accepted: null, testedDraft: null,
         past: [], future: [],
         draft: { formatVersion: 1, designId: id('design'), revisionId: id('revision'), parentRevisionId: null,
           baseSceneId: sceneId, baseSceneVersion: scene.version, edits: [] } })
@@ -112,32 +117,24 @@ export const useBuildStore = create<BuildState>((set, get) => {
     setShape: shape => set({ shape }),
     setOwnLane: ownLane => set({ ownLane }),
     setConnectionAction: connectionAction => set({ connectionAction, ...gesture }),
+    focusLink: focusedLink => set({ hover: null, focusedLink }),
     click(pick) {
-      const { active, draft, tool, start, shape, ownLane, connectionAction, scene } = get()
+      const { active, draft, tool, start, shape, ownLane, connectionAction, scene, accepted, testedDraft } = get()
       if (!active || !draft) return
       if (tool === 'select') { set({ selected: pick, notice: null }); return }
-      if (!pick) { set({ notice: 'Pick a lane on a road.' }); return }
       if (tool === 'connection') {
-        const expected = start ? 'start' : 'end'
-        if (pick.target.kind !== 'endpoint' || pick.target.endpoint !== expected) {
-          set({ notice: start ? 'Pick an outgoing lane at the junction.' : 'Pick the end of an incoming lane.' })
-          return
-        }
-        if (!start) { set({ start: pick, selected: pick, notice: null }); return }
-        const current = scene?.lanes.find(l => l.segmentId === start.roadId && l.id === `${start.roadId}_${start.laneIndex}`)
-        const nextId = `${pick.roadId}_${pick.laneIndex}`
-        const linked = current?.nextLaneIds.some(laneId =>
-          laneId === nextId || scene?.lanes.find(lane => lane.id === laneId)?.nextLaneIds.includes(nextId))
-        if (!linked && Math.hypot(...start.point.map((value, i) => value - pick.point[i])) > 30) {
-          set({ notice: 'Pick two lanes at the same junction.' }); return
-        }
-        if (commit([...draft.edits, { type: 'setConnection', action: connectionAction,
-          from: { roadId: start.roadId, laneIndex: start.laneIndex },
-          to: { roadId: pick.roadId, laneIndex: pick.laneIndex } }])) {
-          set({ selected: pick })
+        const view = laneLinkView(scene, useSimulationStore.getState().scene, accepted, testedDraft, draft)
+        const error = view.connectionError(start, pick, connectionAction)
+        if (error || !pick) { set({ notice: error }); return }
+        if (!start) { set({ start: pick, selected: pick, notice: null, focusedLink: null }); return }
+        const edit: LaneLink = { type: 'setConnection', action: connectionAction,
+          from: { roadId: start.roadId, laneIndex: start.laneIndex }, to: { roadId: pick.roadId, laneIndex: pick.laneIndex } }
+        if (commit([...draft.edits, edit])) {
+          set({ selected: pick, notice: connectionAction === 'add' ? 'Lane link added to draft.' : 'Lane link marked for removal.' })
         }
         return
       }
+      if (!pick) { set({ notice: 'Pick a lane on a road.' }); return }
       const split = splitError(draft, pick)
       if (split) { set({ notice: split }); return }
       if (!start) {
@@ -213,7 +210,7 @@ export const useBuildStore = create<BuildState>((set, get) => {
     acceptBundle(bundle) {
       const { draft } = get()
       if (draft?.revisionId !== bundle.revisionId || draft.designId !== bundle.designId) return false
-      set({ accepted: bundle, diagnostics: bundle.diagnostics })
+      set({ accepted: bundle, testedDraft: draft, diagnostics: bundle.diagnostics })
       return true
     },
   }

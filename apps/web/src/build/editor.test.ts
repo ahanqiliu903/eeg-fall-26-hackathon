@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { DesignRevision, RoadScene, type Point } from '@interstate/contracts'
+import { Ray, Vector3 } from 'three'
 import sceneFixture from '../../../../packages/contracts/fixtures/scene.json'
+import { pickBuildRoad } from '../scene/build/picking'
+import { useSimulationStore } from '../simulation'
 import { pickBaseRoad } from './geometry'
+import { laneLinkView } from './laneLinks'
 import { useBuildStore } from './store'
 
 const base = RoadScene.parse(sceneFixture)
@@ -16,7 +20,10 @@ const scene: RoadScene = {
 }
 const initial = useBuildStore.getInitialState()
 const state = useBuildStore.getState
-afterEach(() => useBuildStore.setState(initial, true))
+afterEach(() => {
+  useBuildStore.setState(initial, true)
+  useSimulationStore.setState({ scene: null })
+})
 
 describe('construction draft', () => {
   it('records a branch and dedicated merge in a single revision and undoes all three edits together', () => {
@@ -54,6 +61,86 @@ describe('construction draft', () => {
     expect(state().draft?.edits[2]).toMatchObject({
       target: { kind: 'endpoint', endpoint: 'start' }, join: 'existing',
     })
+  })
+
+  it('links the displayed fourth lane across an existing wide junction after testing', () => {
+    const receiving = { ...scene.lanes[2], centerline: [[245, 0, 0], [345, 0, 0]] as Point[] }
+    const original = {
+      ...scene,
+      lanes: [scene.lanes[0], { ...scene.lanes[1], nextLaneIds: [receiving.id] }, receiving],
+    }
+    state().begin('turnpike14', original)
+    state().activate('select')
+    state().click(pickBaseRoad(original, receiving.id, [250, 0, 0]))
+    expect(state().setLaneCount(4, 'left')).toBe(true)
+
+    const receivingLanes = [0, 1, 2, 3].map(index => ({
+      ...receiving, id: `receive_${index}`,
+      centerline: [[245, index * 3.5, 0], [345, index * 3.5, 0]] as Point[],
+    }))
+    const laneIds = receivingLanes.map(lane => lane.id)
+    const displayed = {
+      ...original, version: 'compiled-editor-fixture',
+      roadSegments: original.roadSegments.map(road => road.id === 'receive' ? { ...road, laneIds } : road),
+      lanes: [...original.lanes.slice(0, 2), ...receivingLanes],
+    }
+    const tested = state().draft!
+    const bundle = {
+      bundleId: '0'.repeat(64), designId: tested.designId, revisionId: tested.revisionId, sceneVersion: displayed.version,
+      portalMap: {}, roadLaneMap: { demo: ['demo_0', 'demo_1'], receive: laneIds }, splitLineage: {},
+      compilerVersion: '1.29.0', compilerOptions: [], diagnostics: [],
+    }
+    state().acceptBundle(bundle)
+    useSimulationStore.setState({ scene: displayed })
+    state().activate('connection')
+
+    const pick = (laneId: string, east: number, north: number) => {
+      const point = new Vector3(east, 0, -north)
+      const ray = new Ray(new Vector3(east, 30, -north), new Vector3(0, -1, 0))
+      return pickBuildRoad(ray, { laneId, point, distance: 30 })
+    }
+    state().click(pick('demo_0', 198, 0))
+    const view = () => laneLinkView(original, useSimulationStore.getState().scene, state().accepted, state().testedDraft, state().draft)
+    expect(view().markers(state().start, 'add').map(lane => lane.laneIndex)).toContain(3)
+    const fourth = pick('receive_3', 247, 10.5)
+    expect(fourth).toMatchObject({ laneIndex: 3, point: [245, 10.5, 0] })
+    state().click(fourth)
+    expect(state().notice).toBe('Lane link added to draft.')
+    expect(view().draftCount).toBe(1)
+    const firstLink = state().draft
+    state().click(pick('demo_0', 198, 0))
+    state().click(fourth)
+    expect(state().notice).toBe('These lanes are already linked.')
+    expect(state().draft).toBe(firstLink)
+    state().activate('connection')
+    state().click(pick('demo_0', 198, 0))
+    state().click(pick('receive_2', 247, 7))
+
+    expect(state().draft?.edits.slice(1)).toEqual([3, 2].map(laneIndex => ({
+      type: 'setConnection', action: 'add', from: { roadId: 'demo', laneIndex: 0 }, to: { roadId: 'receive', laneIndex },
+    })))
+    expect(view().draftCount).toBe(2)
+    expect(view().appliedCount).toBe(0)
+
+    const built = { ...displayed, version: 'compiled-with-links', lanes: displayed.lanes.map(lane => lane.id === 'demo_0'
+      ? { ...lane, nextLaneIds: ['receive_2', 'receive_3'] } : lane) }
+    state().acceptBundle({ ...bundle, sceneVersion: built.version, revisionId: state().draft!.revisionId })
+    useSimulationStore.setState({ scene: built })
+    expect(view().rows.map(row => row.status)).toEqual(['active', 'active'])
+    expect(view().appliedCount).toBe(2)
+
+    state().setConnectionAction('remove')
+    state().click(pick('demo_0', 198, 0))
+    expect(view().markers(state().start, 'remove').map(lane => lane.laneIndex)).toEqual([2, 3])
+    state().click(fourth)
+    expect(state().notice).toBe('Lane link marked for removal.')
+    expect(view().rows).toContainEqual(expect.objectContaining({ status: 'draft', link: expect.objectContaining({ action: 'remove' }) }))
+    state().undo()
+    state().undo()
+    state().undo()
+    state().undo()
+    expect(view().oldLayout).toBe(true)
+    expect(view().connectionError(pick('demo_0', 198, 0), fourth, 'add')).toBe('Retest to see the current lanes on this road.')
   })
 
   it('retains the draft after diagnostic feedback and ignores a response for a previous revision', () => {

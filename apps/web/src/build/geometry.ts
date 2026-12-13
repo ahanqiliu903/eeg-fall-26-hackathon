@@ -5,6 +5,7 @@ export type WideningSide = NonNullable<Extract<DesignEdit, { type: 'setRoad' }>[
 
 export interface RoadPick {
   roadId: string
+  laneId?: string
   laneIndex: number
   laneCount: number
   point: Point
@@ -75,7 +76,7 @@ export function pickBaseRoad(scene: RoadScene, laneId: string, at: Point): RoadP
   const target = station(reference)
   const point = target.kind === 'mid' ? picked.point
     : (target.endpoint === 'start' ? lane.centerline[0] : lane.centerline.at(-1)!)
-  return { roadId: road.id, laneIndex, laneCount: road.laneIds.length, point,
+  return { roadId: road.id, laneId, laneIndex, laneCount: road.laneIds.length, point,
     tangent: picked.tangent, target, allowedClasses: lane.allowedClasses }
 }
 

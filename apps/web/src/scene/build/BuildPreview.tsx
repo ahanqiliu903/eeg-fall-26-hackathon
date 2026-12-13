@@ -1,11 +1,12 @@
-import { memo, useEffect, useMemo } from 'react'
-import { BufferGeometry, DoubleSide, Float32BufferAttribute } from 'three'
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, Object3D, type InstancedMesh } from 'three'
 import { useThree } from '@react-three/fiber'
 import type { MapControls } from 'three-stdlib'
 import { Line } from '@react-three/drei'
 import type { Point } from '@interstate/contracts'
-import { authoredRoads, LANE_WIDTH_M, rampShape, sampleShape } from '../../build/geometry'
+import { authoredRoads, LANE_WIDTH_M, rampShape, sampleShape, type RoadPick } from '../../build/geometry'
 import { useBuildStore } from '../../build'
+import { existingLinkKey, laneLinkView } from '../../build/laneLinks'
 import { rampError } from '../../build/store'
 import { useViewStore } from '../../render/view'
 import { useSimulationStore } from '../../simulation'
@@ -53,8 +54,50 @@ function Pin({ point, color }: { point: Point; color: string }) {
   </mesh>
 }
 
+function LinkMarkers({ picks, color }: { picks: RoadPick[]; color: string }) {
+  const mesh = useRef<InstancedMesh>(null)
+  useLayoutEffect(() => {
+    if (!mesh.current) return
+    const marker = new Object3D()
+    marker.rotation.x = -Math.PI / 2
+    for (const [index, pick] of picks.entries()) {
+      marker.position.set(...toWorld(pick.point, .65))
+      marker.updateMatrix()
+      mesh.current.setMatrixAt(index, marker.matrix)
+    }
+    mesh.current.instanceMatrix.needsUpdate = true
+  }, [picks])
+  if (!picks.length) return null
+  return <instancedMesh ref={mesh} args={[undefined, undefined, picks.length]} frustumCulled={false} renderOrder={7}>
+    <ringGeometry args={[.85, 1.4, 18]} />
+    <meshBasicMaterial color={color} depthTest={false} depthWrite={false} toneMapped={false} />
+  </instancedMesh>
+}
+
+function LinkArrow({ from, to, color, dashed, focused = false }: {
+  from: RoadPick; to: RoadPick; color: string; dashed: boolean; focused?: boolean
+}) {
+  const [x, y, z] = to.point
+  const [dx, dy] = to.tangent
+  const tail: Point = [x - dx * 3, y - dy * 3, z]
+  const head = [
+    toWorld([tail[0] - dy * 1.25, tail[1] + dx * 1.25, z], .8),
+    toWorld(to.point, .8),
+    toWorld([tail[0] + dy * 1.25, tail[1] - dx * 1.25, z], .8),
+  ]
+  const path = sampleShape({ type: 'reshapeRoad', roadId: from.roadId, shape: 'curved',
+    controlPoints: rampShape(from, to, 'curved') }).map(point => toWorld(point, .8))
+  const width = focused ? 5 : 2.5
+  return <>
+    <Line points={path} color={color} lineWidth={width} dashed={dashed} dashSize={2.5} gapSize={1.5}
+      depthTest={false} depthWrite={false} renderOrder={8} />
+    <Line points={head} color={color} lineWidth={width} depthTest={false} depthWrite={false} renderOrder={8} />
+  </>
+}
+
 export function BuildPreview() {
-  const { active, draft, scene, accepted, selected, start, hover, tool, shape, ownLane, diagnostics } = useBuildStore()
+  const { active, draft, scene, accepted, testedDraft, selected, start, hover, tool, shape, ownLane, diagnostics,
+    connectionAction, focusedLink } = useBuildStore()
   const displayed = useSimulationStore(s => s.scene)
   const cameraControls = useThree(s => s.controls) as MapControls | null
   useEffect(() => {
@@ -68,11 +111,16 @@ export function BuildPreview() {
   const preview = tool === 'ramp' && start && hover && start.roadId !== hover.roadId
     ? sampleShape({ type: 'reshapeRoad', roadId: 'preview', shape, controlPoints: rampShape(start, hover, shape) })
     : null
-  const previewColor = start && hover && rampError(start, hover, ownLane, shape) ? RED : CYAN
+  const links = tool === 'connection' ? laneLinkView(scene, displayed, accepted, testedDraft, draft) : null
+  const existingFocus = start && focusedLink?.startsWith('existing:')
+    ? links?.existing(start).find(to => existingLinkKey(start, to) === focusedLink) : null
+  const invalid = hover && (links ? links.connectionError(start, hover, connectionAction)
+    : start && tool === 'ramp' && rampError(start, hover, ownLane, shape))
+  const previewColor = invalid ? RED : CYAN
   const deleted = new Set(draft.edits.flatMap(edit => edit.type === 'deleteRoad' ? [edit.roadId] : []))
   const showsAccepted = !!accepted && displayed?.version === accepted.sceneVersion
   const acceptedLanes = selected && showsAccepted ? accepted.roadLaneMap[selected.roadId] : undefined
-  const selection = selected && (showsAccepted
+  const selection = selected && !links && (showsAccepted
     ? displayed?.lanes.filter(lane => acceptedLanes?.includes(lane.id))
     : scene.lanes.filter(lane => lane.segmentId === selected.roadId))
   const acceptedDraft = showsAccepted && accepted.revisionId === draft.revisionId
@@ -84,6 +132,22 @@ export function BuildPreview() {
     {selection && selection.map(lane =>
       <RoadRibbon key={lane.id} points={lane.centerline} width={lane.widthM} color={ORANGE} alpha={.33} />)}
     {preview && <RoadRibbon points={preview} width={LANE_WIDTH_M} color={previewColor} direction />}
+    {links && <>
+      <LinkMarkers picks={links.markers(start, connectionAction)} color={CYAN} />
+      {[start && { pick: start, color: ORANGE }, hover && { pick: hover, color: previewColor }].map((entry, i) => {
+        const lane = entry && entry.pick.laneId && links.lanes.get(entry.pick.laneId)
+        return entry && lane ? <RoadRibbon key={i} points={lane.centerline} width={lane.widthM} color={entry.color} alpha={.38} direction /> : null
+      })}
+      {start && hover && !invalid && <LinkArrow from={start} to={hover} color={CYAN} dashed />}
+      {start && existingFocus && <LinkArrow from={start} to={existingFocus} color={CYAN} dashed={false} focused />}
+      {links.rows.map(row => {
+        const endpoints = links.endpoints(row.link, row.status !== 'draft')
+        if (!endpoints || row.status === 'unavailable') return null
+        const color = row.link.action === 'remove' ? RED : row.status === 'active' ? CYAN : ORANGE
+        return <LinkArrow key={row.key} {...endpoints} color={color} dashed={row.status === 'draft' || row.link.action === 'remove'}
+          focused={focusedLink === row.key} />
+      })}
+    </>}
     {start && <Pin point={start.point} color={ORANGE} />}
     {hover && <Pin point={hover.point} color={previewColor} />}
     {diagnostics.map((diagnostic, i) => diagnostic.location && <Pin key={i}

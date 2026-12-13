@@ -30,3 +30,14 @@
 .build-panel .build-classes legend, .build-panel .build-hint, .build-panel .build-diagnostics { font-size: 13px; }
 .build-panel .build-shape > summary { cursor: pointer; }
 .build-panel .build-diagnostics { margin: 0; padding-inline-start: 18px; }
+.lane-links { display: grid; gap: 8px; border-top: 1px solid var(--on-green-soft); padding-block-start: 8px; font-size: 13px; }
+.lane-links b { margin-inline-end: 4px; }
+.lane-links .link-layout { border-inline-start: 3px solid #ffc66b; padding-inline-start: 7px; }
+.lane-links summary { cursor: pointer; }
+.link-totals { display: flex; justify-content: space-between; }
+.lane-links .link-list { display: grid; gap: 5px; list-style: none; padding: 0; margin: 0; }
+.link-list button { display: grid; gap: 3px; inline-size: 100%; text-align: start; font-size: 12px; padding: 7px; border: 1px solid var(--on-green-soft); }
+.link-list button[aria-pressed='true'] { outline: 2px solid #ffc66b; outline-offset: -2px; }
+.link-state { font-size: 12px; font-weight: 750; }
+.link-state[data-state='draft'] { color: #ffc66b; }
+.link-applied { padding: 8px 10px; font-size: 13px; font-weight: 700; }

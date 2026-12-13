@@ -2,6 +2,7 @@ import { Vector3, type Ray } from 'three'
 import type { Point } from '@interstate/contracts'
 import { authoredRoads, LANE_WIDTH_M, pickAuthoredRoad, pickBaseCarriageway, pickBaseRoad, sampleShape } from '../../build/geometry'
 import { useBuildStore } from '../../build'
+import { laneLinkView } from '../../build/laneLinks'
 import { useSimulationStore } from '../../simulation'
 
 const worldPoint = ([x, y, z]: Point) => new Vector3(x, z, -y)
@@ -9,7 +10,7 @@ export const mapPoint = (point: Vector3): Point => [point.x, -point.z, point.y]
 
 /** A draft ribbon participates in picking before SUMO has generated its lanes. */
 export function pickBuildRoad(ray: Ray, hit: { laneId: string; point: Vector3; distance: number } | null) {
-  const { scene, draft, accepted } = useBuildStore.getState()
+  const { scene, draft, accepted, testedDraft, start, tool, connectionAction } = useBuildStore.getState()
   if (!scene || !draft) return null
   const displayed = useSimulationStore.getState().scene
   const compiled = displayed?.version === accepted?.sceneVersion ? accepted : null
@@ -18,6 +19,21 @@ export function pickBuildRoad(ray: Ray, hit: { laneId: string; point: Vector3; d
   const roadFromBundle = hit && compiled && Object.entries(compiled.roadLaneMap)
     .find(([, lanes]) => lanes.includes(hit.laneId))?.[0]
   const hitPoint = hit && mapPoint(hit.point)
+  if (tool === 'connection') {
+    const view = laneLinkView(scene, displayed, accepted, testedDraft, draft)
+    let marker, nearest = 1.55 ** 2
+    const markerPoint = new Vector3()
+    for (const pick of view.markers(start, connectionAction)) {
+      markerPoint.set(pick.point[0], pick.point[2] + .65, -pick.point[1])
+      const distance = ray.distanceSqToPoint(markerPoint)
+      if (distance < nearest) { marker = pick; nearest = distance }
+    }
+    if (marker) return marker
+    if (compiled && displayed && roadFromBundle && hit && hitPoint) {
+      const pick = pickBaseRoad(displayed, hit.laneId, hitPoint)
+      if (pick) return { ...pick, roadId: roadFromBundle }
+    }
+  }
   let best = hit && hitPoint ? pickBaseRoad(scene, hit.laneId, hitPoint) : null
   if (roadFromBundle && hitPoint) {
     const road = roads.find(candidate => candidate.roadId === roadFromBundle)
@@ -43,7 +59,7 @@ export function pickBuildRoad(ray: Ray, hit: { laneId: string; point: Vector3; d
     for (const edit of draft.edits) {
       if (edit.type === 'setRoad' && edit.roadId === best.roadId) {
         const laneCount: number = edit.laneCount ?? best.laneCount
-        best = { ...best, laneCount, laneIndex: Math.min(best.laneIndex, laneCount - 1),
+        best = { ...best, laneCount, laneIndex: tool === 'connection' ? best.laneIndex : Math.min(best.laneIndex, laneCount - 1),
           allowedClasses: edit.allowedClasses ?? best.allowedClasses }
       }
     }

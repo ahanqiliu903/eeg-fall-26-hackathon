@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["apps/web/src","packages/contracts","tests"]
+  "include": ["apps/web/src","packages/contracts","tests","apps/web/netlify"]
 }

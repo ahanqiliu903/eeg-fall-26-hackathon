@@ -15,6 +15,7 @@ data/raw/
 .DS_Store
 node_modules/
 dist/
+.netlify/
 coverage/
 playwright-report/
 test-results/

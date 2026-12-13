@@ -33,7 +33,7 @@ The backend should allow the exact origins from .env.example.
 For one terminal, run `npm run dev:all` after installing dependencies. It starts
 the simulation service, waits for readiness, then starts Vite. Ctrl+C stops both.
 See [the integration guide](../infra/README.md) for direct setup and deployment.
-Netlify builds the web workspace only.
+Netlify builds the web workspace and runs apps/web/netlify/server, which relays the public site to the simulator.
 
 With Google Chrome installed, `npm run test:shell` checks catalog startup in a browser with a mocked HTTP response.
 

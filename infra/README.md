@@ -24,24 +24,49 @@ INTERSTATE_DEMAND=synthetic only when an isolated synthetic physics run is
 wanted. The ordinary provider combines published-count-based estimates with
 documented synthetic through demand. See data/traffic/calibration_report.md.
 
-## Hosted frontend
+## Hosted site
 
-The root netlify.toml builds the frontend using npm run build and publishes
-apps/web/dist. Set VITE_API_BASE_URL to the public HTTPS backend URL in the
-site's build environment, then rebuild the frontend. This value is public.
-Provider credentials belong only in the backend environment.
+The public site is https://interstate-traffic.netlify.app. It has three parts.
 
-Run the Python backend on a persistent host with WebSocket support using the
-same locked environment and startup command above. Publish port 8000 through
-HTTPS. Use one ASGI worker and a bounded registry of SUMO sessions. Health
-checks use GET /health. Do not scale replicas without sticky routing or a shared
-session router. Set ALLOWED_ORIGINS to the exact
-comma-separated frontend origins that should connect. Include an explicit
-preview origin only when you intend to permit it.
+| Part | Runs on |
+| --- | --- |
+| Page | Netlify, built from apps/web |
+| Public API and live streams | Netlify Server, apps/web/netlify/server |
+| Simulator (Python and SUMO) | The computer running `npm run host` |
 
-The bundled frontend rewrite serves index.html for client routes. Keep backend
-requests pointed at the public backend through VITE_API_BASE_URL. The frontend
-hosting runtime does not run SUMO sessions.
+Netlify Server passes requests and traffic streams to the simulator. It accepts
+only this site's own pages, compresses the streams and caches road files. It does
+not run simulations.
+
+Start the simulator from the repository root:
+
+```sh
+npm run host
+```
+
+This needs `cloudflared` (`brew install cloudflared`) and a root .env.simulator
+with the SIMULATOR_KEY that is set on Netlify. Git ignores that file. The command
+opens a Cloudflare quick tunnel and reports its address to the site, so a restart
+needs no new deploy. Keep the computer awake. Ctrl+C takes simulations offline.
+Cloudflare sometimes refuses a new tunnel, and the command retries for several minutes.
+
+Publish changes to the page or to Netlify Server with the Netlify CLI. Leave out
+`--prod` for a free draft, which shares the live simulator.
+
+```sh
+npx netlify-cli deploy --prod --site interstate-traffic --filter @interstate/web
+```
+
+Each production deploy costs 15 Netlify credits and streams cost 20 per GB. Netlify
+pauses every site on the team when credits run out. One viewer at 120x in heavy
+traffic uses about 1.8 GB per hour, and far less at 1x.
+
+To use a permanent server, run the backend there with the startup command above and
+ALLOWED_ORIGINS set to the site address. Give it HTTPS and WebSocket support, then set
+SIMULATOR_URL on Netlify and deploy. Use one ASGI worker. Do not scale replicas
+without a shared session router. Health checks use GET /health.
+For another site address, set SITE_URL on Netlify and for `npm run host`, and change
+VITE_API_BASE_URL in netlify.toml.
 
 ## Checks
 

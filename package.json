@@ -13,13 +13,18 @@
     "check": "npm test && npm run build && uv run --cache-dir .uv-cache --locked pytest",
     "test:shell": "node tests/contracts/shell.mjs",
     "test:e2e": "playwright test --config tests/integration/playwright.config.ts",
-    "dev:all": "node scripts/dev.mjs"
+    "dev:all": "node scripts/dev.mjs",
+    "host": "node scripts/host.mjs"
   },
   "devDependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/server": "^0.2.1",
     "@playwright/test": "^1.56.0",
     "@types/node": "^24",
+    "@types/ws": "^8.18.2",
     "typescript": "^5.9",
     "vite": "^7.3",
-    "vitest": "^4.0"
+    "vitest": "^4.0",
+    "ws": "^8.23.2"
   }
 }

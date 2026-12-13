@@ -2,11 +2,11 @@
 command = "npm run build"
 publish = "apps/web/dist"
 
-[[redirects]]
-from = "/*"
-to = "/index.html"
-status = 200
+# The page reaches the simulator through apps/web/netlify/server. This address is public.
+[build.environment]
+VITE_API_BASE_URL = "https://interstate-traffic.netlify.app"
 
+# There is no catch-all rewrite to index.html. It would run before apps/web/netlify/server and swallow its requests.
 [[headers]]
 for = "/*"
 [headers.values]

@@ -20,9 +20,13 @@ from .street import CROSS, LAYOUTS, to_map
 PUBLIC = ROOT / "apps/web/public/fifth"
 TRIPS = ROOT / "data/traffic/fifth_avenue/trips.json"
 CHECKS = ROOT / "docs/fifth/CHECKS.md"
-VERSION = "fifth-export-1"
+VERSION = "fifth-export-2"
 PAIR = tuple(LAYOUTS)
 VIEW = "50"
+# Registered in docs/fifth/CHECKS.md before any real result existed.
+CROSSING = "50.cross.north"
+THROUGH = ("fifth_n", "fifth_s")
+OPENING = 300  # seconds into the measured hour, 5:05 p.m.
 
 
 def delta(values):
@@ -75,20 +79,28 @@ def outcomes(run, trips, window):
     halted = defaultdict(float)
     for h in run["halts"]:
         halted[h["id"]] += h["ended"] - h["started"]
+    assigned = {t["id"] for t in trips if t.get("crossingId") == CROSSING}
     for t in trips:
         key, mode = t["id"], t["mode"]
         if not window[0] <= t["departSec"] < window[1]:
             continue
+        # Counts once the crossing is completed. The made-up sample assigns nobody, so there it is whoever crosses.
+        if key in assigned or (mode == "walk" and not assigned):
+            for crossing, _, _, finished, stood in watch.walks.get(key, []):
+                if finished is not None and crossing == CROSSING:
+                    out["walk.crossing_wait"][key] = stood
         done = info.get(key)
         if not done or done["arrive"] < 0 or done["vaporized"]:
             continue
         # Waiting to enter counts. A jam outside the map is still a delay.
         out[f"{mode}.trip_time"][key] = done["arrive"] - t["departSec"]
-        if mode == "walk":
-            for crossing, _, _, finished, stood in watch.walks.get(key, []):
-                if finished is not None and crossing.split(".")[-1] in ("north", "south"):
-                    out["walk.crossing_wait"][key, crossing] = stood
-        else:
+        if mode == "bike":
+            # Registered as time on the street, so the wait to enter is kept apart.
+            del out["bike.trip_time"][key]
+            if (t["fromPortalId"], t["toPortalId"]) == THROUGH:
+                out["bike.trip_time"][key] = done["arrive"] - done["depart"]
+                out["bike.entry_wait"][key] = done["depart"] - t["departSec"]
+        if mode != "walk":
             stood = sum(watch.stopped[key].values())
             if mode == "bike":
                 out["bike.stopped"][key] = stood
@@ -102,12 +114,15 @@ def halves(values):
     return [round(statistics.quantiles(values, n=4)[0], 1), round(statistics.quantiles(values, n=4)[2], 1)] if len(values) > 3 else None
 
 
-# Means, because their difference is the average change per matched traveler. The difference of two medians can
-# even have the opposite sign.
+# The two medians are the registered results. The difference of two medians can point the other way from what most
+# travelers saw, so each comes with the average change per matched traveler. Everything else is a mean.
 MEASURES = [
-    ("walk.crossing_wait", "walk", "Wait to cross Fifth Avenue", "mean", ["signal_timing"]),
-    ("walk.trip_time", "walk", "Walking trip time", "mean", ["signal_timing", "no_midblock"]),
-    ("bike.trip_time", "bike", "Bike trip time", "mean", ["signal_timing", "turn_conflict"]),
+    ("walk.crossing_wait", "walk", "Wait to cross Fifth Avenue at 50th Street", "median", ["signal_timing", "walk_sides"]),
+    ("walk.crossing_wait.mean", "walk", "Average wait to cross Fifth Avenue at 50th Street", "mean", ["signal_timing", "walk_sides"]),
+    ("walk.trip_time", "walk", "Walking trip time", "mean", ["signal_timing", "no_midblock", "walk_sides"]),
+    ("bike.trip_time", "bike", "Bike trip time along Fifth", "median", ["signal_timing", "turn_conflict"]),
+    ("bike.trip_time.mean", "bike", "Average bike trip time along Fifth", "mean", ["signal_timing", "turn_conflict"]),
+    ("bike.entry_wait", "bike", "Wait before a bike could enter the street", "mean", ["boundary"]),
     ("bike.stopped", "bike", "Time a cyclist stands still", "mean", ["signal_timing", "turn_conflict"]),
     ("bus.trip_time", "bus", "Bus trip time", "mean", ["stops_kept", "signal_timing"]),
     ("bus.dwell", "bus", "Time buses spend at stops", "mean", ["stops_kept"]),
@@ -132,14 +147,15 @@ def compare(runs, trips, window, cutoff, seeds=1):
          [round(sum(sum(feet[l][k]) for k in ("bus", "general", "bike")), 1) for l in PAIR], ["bike_lane_width", "lanes_2026"])
     both = {l: outcomes(runs[l], trips, window) for l in PAIR}
     for key, mode, label, how, why in MEASURES:
-        a, b = (both[l].get(key, {}) for l in PAIR)
+        a, b = (both[l].get(key.removesuffix(".mean"), {}) for l in PAIR)
         shared = sorted(a.keys() & b.keys(), key=str)
         columns = [[side[k] for k in shared] for side in (a, b)]
-        values = [round(statistics.fmean(c), 1) if c else None for c in columns]
+        pick = statistics.median if how == "median" else statistics.fmean
+        values = [round(pick(c), 1) if c else None for c in columns]
         results.append(dict(
             id=key, mode=mode, kind="simulated", label=label, unit="s", statistic=how,
             existing=dict(value=values[0], n=len(a), spread=halves(columns[0])), proposal=dict(value=values[1], n=len(b), spread=halves(columns[1])),
-            difference=round(statistics.fmean(b[k] - a[k] for k in shared), 1) if shared else None, matched=len(shared), windowSec=list(window), seeds=seeds,
+            difference=round(pick(columns[1]) - pick(columns[0]), 1) if shared else None, matched=len(shared), windowSec=list(window), seeds=seeds,
             status="illustrative", assumptionIds=why))
     for key, label, unit, why in (("car.queue", "Longest line of vehicles before 50th Street", "m", ["boundary", "signal_timing", "turns_signs"]),
                                   ("car.blocked_green", "Green time lost because the next block was full", "s", ["boundary", "signal_timing"])):
@@ -156,6 +172,19 @@ def compare(runs, trips, window, cutoff, seeds=1):
             existing=dict(value=round(pair[0], 1), n=0, spread=None), proposal=dict(value=round(pair[1], 1), n=0, spread=None),
             difference=round(pair[1] - pair[0], 1), matched=None, windowSec=list(window), seeds=seeds, status="illustrative", assumptionIds=why))
     return results
+
+
+WALKING = dict(id="walk_sides", basis="assumed", sourceUrl=None, affects=["walk.trip_time", "walk.crossing_wait"],
+               text="Walkers leave about a third of the sidewalk to people coming the other way, in both layouts. Without this the simulator's walkers lock together at corners.")
+
+
+def missing_stops(trips):
+    """Scheduled calls the trip file says this street does not have."""
+    calls = [s["stopId"] for t in trips for s in t.get("bus", {}).get("unmodeledStops", [])]
+    if not calls:
+        return []
+    return [dict(id="stops_missing", basis="assumed", sourceUrl=None, affects=["bus.trip_time", "bus.dwell"],
+                 text=f"{len(calls)} scheduled bus calls at stops {', '.join(sorted(set(calls)))} are not modelled. Those buses pass without stopping, in both layouts.")]
 
 
 def save(path, data):
@@ -183,7 +212,7 @@ def publish(name, data, demand, film, cutoff, basis):
         sumoVersion="1.29.0", exporterVersion=VERSION, seed=seed, warmupSec=data["warmupSec"], measuredSec=window, cutoffSec=cutoff,
         view=dict(intersectionId=VIEW, name="Fifth Avenue and 50th Street", camera=[*(round(c, 2) for c in back), 46.0],
                   target=[round(east, 2), round(north, 2), 0.0]),
-        layouts=layouts, results=compare(runs, trips, window, cutoff), assumptions=ASSUMPTIONS)
+        layouts=layouts, results=compare(runs, trips, window, cutoff), assumptions=ASSUMPTIONS + [WALKING] + missing_stops(trips))
     save(folder / "manifest.json", manifest)
     return runs, manifest
 
@@ -203,7 +232,7 @@ def main():
         if not CHECKS.exists():
             raise SystemExit("docs/fifth/CHECKS.md must exist before real results do. Agent 2 writes it.")
         data, demand = trip_file.load(TRIPS)
-        start = args.film_start if args.film_start is not None else data["measuredSec"][0]
+        start = args.film_start if args.film_start is not None else data["measuredSec"][0] + OPENING
         _, manifest = publish("pilot", data, demand, (start, start + args.film_seconds), data["measuredSec"][1] + args.drain, data["basis"])
     for r in manifest["results"]:
         print(f"{r['id']:24} {r['existing']['value']!s:>8} {r['proposal']['value']!s:>8} {r['difference']!s:>8} {r['unit']:3} matched {r['matched']}")

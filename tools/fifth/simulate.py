@@ -31,7 +31,10 @@ TYPES = {
     "walk": dict(vClass="pedestrian", length="0.3", width="0.5"),
 }
 SPREAD = {"walk": (1.0, 0.1), "bike": (1.0, 0.1), "bus": (1.0, 0.05), "car": (1.0, 0.1), "taxi": (1.0, 0.1)}
-BEHAVIOR = dict(types=TYPES, speedFactors=SPREAD, stepSec=STEP, walkingModel="striping",
+# By default SUMO's walkers lock head-on at a corner and stay stuck, at volumes a real sidewalk carries easily.
+# Leaving a third of the width to people coming the other way, in walking lanes one body wide, prevents it.
+ONCOMING, STRIPE_M = 0.34, 0.5
+BEHAVIOR = dict(reserveOncoming=ONCOMING, stripeWidthM=STRIPE_M, types=TYPES, speedFactors=SPREAD, stepSec=STEP, walkingModel="striping",
                 note="SUMO 1.29 defaults unless listed. Speed factors are drawn from each traveler's ID, so a traveler keeps theirs in both layouts.")
 
 
@@ -215,6 +218,8 @@ def simulate(layout, trips, seed, until, film=None, curb=(), extra=()):
                    "--tripinfo-output", str(tmp / "done.xml"), "--tripinfo-output.write-unfinished", "--stop-output", str(tmp / "stops.xml"),
                    "--vehroute-output", str(tmp / "paths.xml"), "--vehroute-output.write-unfinished",
                    "--ignore-route-errors", "--time-to-teleport", "600", "--collision.action", "warn", "--pedestrian.model", "striping",
+                   "--pedestrian.striping.reserve-oncoming", str(ONCOMING), "--pedestrian.striping.reserve-oncoming.junctions", str(ONCOMING),
+                   "--pedestrian.striping.stripe-width", str(STRIPE_M),
                    "--duration-log.statistics", "--statistic-output", str(tmp / "stats.xml"), *extra]
         done = {}
 

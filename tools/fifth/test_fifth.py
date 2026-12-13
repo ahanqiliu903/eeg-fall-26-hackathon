@@ -119,6 +119,17 @@ def test_walkers_wait_for_the_walk_signal_and_finish_crossing(layout):
 
 
 @both
+def test_opposing_walkers_do_not_lock_together_at_corners(layout):
+    ends = [("walk_fifth_nw", "walk_fifth_sw"), ("walk_fifth_ne", "walk_fifth_se"), ("walk_50_wn", "walk_50_en")]
+    ends += [pair[::-1] for pair in ends]
+    walkers = [trip(f"walk.{i:04}", "walk", 0.7 * i, *ends[i % 6]) for i in range(1700)]
+    for seed in (5, 6, 7, 42):  # all but the last locked up with other walking settings
+        run = simulate(layout, walkers, seed, 2400)
+        assert all(run["info"][w["id"]]["arrive"] > 0 for w in walkers), seed
+        assert run["stderr"].count("jammed") < 20, seed
+
+
+@both
 def test_cyclists_cross_50th_on_green_beside_turning_cars(layout):
     bikes = [trip(f"bike.{i}", "bike", 9 * i, "fifth_n", "fifth_s") for i in range(12)]
     cars = [trip(f"turn.{i}", "car", 9 * i + 4, "fifth_n", "50_e") for i in range(12)]
@@ -156,9 +167,10 @@ def test_the_reported_change_is_the_average_change_per_traveler():
     runs = {l: simulate(l, trips, 7, 1300) for l in PAIR}
     a, b = (outcomes(runs[l], trips, (0, 400)) for l in PAIR)
     for row in compare(runs, trips, (0, 400), 1300):
-        if row["id"] in a:
-            shared = a[row["id"]].keys() & b[row["id"]].keys()
-            change = sum(b[row["id"]][k] - a[row["id"]][k] for k in shared) / len(shared)
+        key = row["id"].removesuffix(".mean")
+        if row["statistic"] == "mean" and key in a:
+            shared = a[key].keys() & b[key].keys()
+            change = sum(b[key][k] - a[key][k] for k in shared) / len(shared)
             assert row["matched"] == len(shared) and abs(row["difference"] - change) < 0.051
 
 

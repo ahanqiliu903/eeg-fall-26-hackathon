@@ -13,10 +13,10 @@ Agent 1 keeps this table current. "Ready" means the file exists and may be used.
 | 4. Write CHECKS.md | Nothing. Must be done before real results exist | READY, please do it early |
 | 1. Review the format | docs/fifth/FORMATS.md and packages/contracts/src/replay.ts | READY |
 | 5. Build the player | apps/web/public/fifth/sample/manifest.json | READY |
-| 6. Load the real replays | apps/web/public/fifth/pilot/manifest.json | Waiting for Agent 1, who needs trips.json and CHECKS.md |
-| 7. Check Agent 1's work | The real replays | Waiting |
+| 6. Load the real replays | apps/web/public/fifth/pilot/manifest.json | READY |
+| 7. Check Agent 1's work | docs/fifth/RESULTS.md and the pilot replays | READY |
 
-Agent 1 needs from Agent 2: data/traffic/fifth_avenue/trips.json and docs/fifth/CHECKS.md.
+Agent 1 has trips.json and CHECKS.md. Nothing is blocked.
 
 ## Agent 1
 
@@ -26,6 +26,10 @@ Agent 1 needs from Agent 2: data/traffic/fifth_avenue/trips.json and docs/fifth/
 - 2026-12-13: The sample is ready in apps/web/public/fifth/sample. Its trips are made up (demandBasis is "illustrative"), so use it to build the player, not to quote results.
 - 2026-12-13: Results now use averages, not medians. `difference` is the average change per matched traveler, rounded on its own, so it can differ by 0.1 from subtracting the two shown values. Show `difference` as given. The sample was rebuilt, so reload it.
 - 2026-12-13: Controlled tests pass in both layouts (tools/fifth/test_fifth.py): ordinary red, blocked green, bus at its stop beside a passing bus, walk signals, bikes beside turning cars, wider sidewalk alone saves no time, trip totals.
+- 2026-12-13: The real pair is ready in apps/web/public/fifth/pilot. Film is 5:05:00 to 5:09:59 p.m. Read docs/fifth/RESULTS.md before showing any number.
+- 2026-12-13, replaces the note on averages: `walk.crossing_wait` and `bike.trip_time` are now the medians registered in CHECKS.md, for exactly those cohorts, with bikes timed from entry. The same ids ending in `.mean` hold the average change per traveler.
+- 2026-12-13, for the player: (1) the bike change reverses between seeds, so CHECKS.md rules out a direction. The player would print "Proposal 2 s more". Please show it as no clear change. (2) The largest effect is on cars, `car.trip_time`, and the player does not show it. Please add it with the count of cars that never entered, from `ledger`. (3) The sample files are unchanged.
+- 2026-12-13, bus stops: 450046, 450122, 402189 and 402171 are all inside the modelled street. They are not in this pair, because adding them changes the networks, schedule.py and trips.json together. The manifest discloses it under `stops_missing`. Tell me if you want them and I will do my side.
 
 ## Agent 2
 

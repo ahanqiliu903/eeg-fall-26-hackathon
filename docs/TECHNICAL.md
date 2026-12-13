@@ -207,6 +207,8 @@ The + button moves closer and − moves farther. Comparisons share a camera.
 The 1×–120× slider changes the authoritative server speed for both universes.
 
 `npm run test:e2e` starts isolated API and web processes on ports 8001 and 5174.
+`E2E_GPU=1 npm run test:e2e` draws with the Mac's own graphics, which is much faster. CI has no graphics
+card and skips `design.spec.ts`, so run that one locally.
 Local checks use Google Chrome. CI installs Chromium. It exercises home, actual
 vehicle flow, the speed slider, lane closure, rollover, X-Ray, clear, comparison,
 zoom, drag and reconnect behavior. Playwright failure artifacts may contain

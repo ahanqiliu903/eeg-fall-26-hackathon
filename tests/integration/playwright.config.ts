@@ -22,7 +22,9 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     launchOptions: {
       channel: process.env.CHROME_CHANNEL || (process.env.CI ? undefined : 'chrome'),
-      args: ['--enable-webgl', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+      // E2E_GPU=1 draws with the Mac's own graphics, which is much faster. CI has none.
+      args: process.env.E2E_GPU ? ['--use-angle=metal', '--ignore-gpu-blocklist']
+        : ['--enable-webgl', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
     },
   },
   webServer: process.env.E2E_EXTERNAL ? undefined : [

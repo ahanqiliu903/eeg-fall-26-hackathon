@@ -9,7 +9,9 @@ const on = async (page: Page, segment: RegExp) =>
 
 async function launch(page: Page, road: RegExp) {
   await page.getByRole('radio', { name: road }).check({ force: true })
-  await page.getByRole('button', { name: 'Start simulation' }).click()
+  const start = page.getByRole('button', { name: 'Start simulation' })
+  if (road.source.includes('Turnpike')) await page.getByText('Free play', { exact: true }).click()
+  await start.click()
   await expect.poll(async () => (await snapshot(page))?.vehicles.length ?? 0).toBeGreaterThan(10)
 }
 /** Arrow keys turn the camera, N faces it north. */
@@ -43,6 +45,8 @@ test('FDR Drive runs with bridge traffic, a closure, and a switch back to the Tu
     await expect.poll(async () => (await on(page, part)).length, { timeout: 45_000, message: String(part) }).toBeGreaterThan(0)
   }
   expect((await snapshot(page))!.vehicles.every(v => v.class === 'passenger')).toBe(true)
+  await page.getByRole('button', { name: 'Events', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Overturned car' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Truck rollover' })).toHaveCount(0)
 
   await page.getByRole('combobox', { name: 'Go to road' }).selectOption({ label: 'FDR Drive North' })

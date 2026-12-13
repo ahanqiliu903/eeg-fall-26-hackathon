@@ -50,6 +50,7 @@ const distance = (p: Awaited<ReturnType<typeof probe>>) => {
 
 async function start(page: Page) {
   await page.goto('/')
+  await page.getByText('Free play', { exact: true }).click()
   await expect(page.getByRole('button', { name: 'Start simulation' })).toBeEnabled()
   await page.getByRole('button', { name: 'Start simulation' }).click()
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled()
@@ -118,6 +119,7 @@ test('real traffic, camera controls, incidents and synchronized comparison', asy
     await speed(page, 2)
     await speed(page, 120)
     await road(page)
+    await page.getByRole('button', { name: 'Events', exact: true }).click()
     await page.getByRole('button', { name: 'Close lane', exact: true }).click()
     await expect.poll(async () => (await snapshot(page))?.laneState.find(l => l.laneId === 's_e_0')?.closed).toBe(true)
     await expect.poll(async () => (await snapshot(page))?.events.some(e => e.type === 'LANE_CLOSURE')).toBe(true)
@@ -130,6 +132,7 @@ test('real traffic, camera controls, incidents and synchronized comparison', asy
     await expect(page.getByRole('region', { name: 'X-Ray legend' })).toBeVisible()
     await expect.poll(async () => (await snapshot(page))?.laneState.find(l => l.laneId === 's_e_0')?.queued ?? 0,
       { timeout: 30_000 }).toBeGreaterThan(2)
+    await page.getByRole('button', { name: 'Metrics', exact: true }).click()
     await expect(page.getByRole('region', { name: 'Traffic metrics' })).toContainText('Waiting to enter')
     await page.getByRole('button', { name: 'Clear all', exact: true }).click()
     await expect.poll(async () => (await snapshot(page))?.laneState.find(l => l.laneId === 's_e_0')?.closed).toBe(false)

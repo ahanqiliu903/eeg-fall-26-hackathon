@@ -63,6 +63,12 @@ function sideOffset(a: LanePath, b: LanePath): number {
   return (q.x - p.x) * -p.dz + (q.z - p.z) * p.dx
 }
 
+/** Three.js position halfway along a lane, for callers that have only the scene. */
+export function middleOf(lane: Lane): [number, number, number] {
+  const i = lane.centerline.length >> 1, a = lane.centerline[i - 1]!, b = lane.centerline[i]!
+  return [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2, -(a[1] + b[1]) / 2]
+}
+
 export interface Sample { x: number; y: number; z: number; dx: number; dy: number; dz: number }
 
 /** Position and unit direction at distance s. Beyond either end it continues along the end tangent. */

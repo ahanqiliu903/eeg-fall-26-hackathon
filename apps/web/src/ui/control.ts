@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { CommandInput, SessionRequest, SimulationSnapshot } from '@interstate/contracts'
-import { useSimulationStore } from '../simulation'
+import type { CommandInput, RoadScene, SessionRequest, SimulationSnapshot } from '@interstate/contracts'
+import { loadScene, useSimulationStore, type ReplaceOutcome } from '../simulation'
 import { useViewStore } from '../render/view'
 import { useTwinStore } from './compare/twin'
 import { activeEvents, eventLabel, timeAt } from './format'
@@ -19,6 +19,10 @@ interface ControlState {
   compare: 'off' | 'confirm' | 'starting' | 'on'
   compareError: string | null
   metricsOpen: boolean
+  /** Incidents are extras, folded away until asked for. */
+  eventsOpen: boolean
+  /** Shares the metrics panel's place, so only one of the two is open. */
+  resultsOpen: boolean
   /** An incident waiting for the user to click its target. */
   armed: Incident | null
   closureSec: number
@@ -29,7 +33,7 @@ interface ControlState {
 }
 
 export const useControl = create<ControlState>(() => ({
-  phase: 'home', request: null, roadId: null, compare: 'off', compareError: null, metricsOpen: true,
+  phase: 'home', request: null, roadId: null, compare: 'off', compareError: null, metricsOpen: false, resultsOpen: false, eventsOpen: false,
   armed: null, closureSec: 1800, brakeSec: 5, pendingSpeed: null, resumeSpeed: 60, note: null,
 }))
 const set = useControl.setState
@@ -43,6 +47,7 @@ export function explain(error: unknown): string {
   const message = error instanceof Error ? error.message : ''
   if (message === 'Session unavailable') return 'Not connected to the engine. Try again when the connection returns.'
   if (/^HTTP 4(04|10)$/.test(message)) return 'This session has ended on the server. Start a new one.'
+  if (message === 'HTTP 409') return 'The test has ended. Retest to run it again.'
   if (message === 'HTTP 429') return 'Too many actions at once. Wait a moment and try again.'
   if (/^HTTP 4/.test(message)) return 'The engine rejected this action here. Try a different target.'
   if (/^HTTP 5/.test(message)) return 'The engine hit an error. Try again.'
@@ -53,9 +58,40 @@ export function explain(error: unknown): string {
 
 export async function startSession(request: SessionRequest): Promise<void> {
   twin().stop()
-  set({ ...CLEAN, phase: 'sim', request, compare: 'off', compareError: null, resumeSpeed: request.speedTarget || 60 })
+  set({ ...CLEAN, phase: 'sim', request, compare: 'off', compareError: null, eventsOpen: false, metricsOpen: false, resultsOpen: false, resumeSpeed: request.speedTarget || 60 })
   await sim().start(request)
   if (get().request === request && !sim().session) set({ phase: 'home' })
+}
+
+/** The comparison side's roads. Reusing a scene object already on screen reuses its geometry too. */
+async function referenceScene(held: (RoadScene | null)[]): Promise<RoadScene> {
+  const { scene, session } = sim()
+  if (!scene || !session) throw new Error('Session unavailable')
+  const version = session.referenceSceneVersion ?? scene.version
+  return [scene, ...held].find(s => s?.version === version) ?? loadScene(session.sceneId, session.referenceBundleId)
+}
+
+/**
+ * Run the same base map again, keeping the current run on screen until the new one exists.
+ * `accept` can still refuse the new run just before the swap.
+ */
+export async function retestSession(request: SessionRequest, accept?: () => boolean): Promise<ReplaceOutcome> {
+  const held = [sim().scene, twin().referenceScene]
+  const outcome = await sim().replace(request, { onRelease: () => twin().freeze(), accept })
+  if (outcome !== 'replaced') return outcome
+  const { session } = sim()
+  set({ ...CLEAN, request, compareError: null, ...(request.speedTarget ? { resumeSpeed: request.speedTarget } : {}) })
+  if (session?.baselineId) try {
+    twin().freeze() // a comparison already on screen stays there until the next one is attached
+    const reference = await referenceScene(held)
+    if (sim().session !== session) return outcome
+    twin().attach(session.baselineId, reference)
+    set({ compare: 'on', ...(get().compare === 'on' ? {} : narrowPanels()) })
+    return outcome
+  } catch { set({ compareError: 'The other side did not load. The new design is running on its own.' }) }
+  twin().stop()
+  set({ compare: 'off' })
+  return outcome
 }
 
 export function exitSession(): void {
@@ -79,7 +115,7 @@ export async function setSpeed(speedTarget: Speed): Promise<void> {
     await sim().sendCommand(command) // in comparison the server applies it to both runs
     if (ticket === speedRequest) set({ pendingSpeed: null })
   } catch (error) {
-    if (ticket === speedRequest) set({ pendingSpeed: null, note: { state: 'error', text: explain(error) } })
+    if (ticket === speedRequest) set({ pendingSpeed: null, resumeSpeed: sim().snapshot?.speedTarget || get().resumeSpeed, note: { state: 'error', text: explain(error) } })
   }
 }
 
@@ -141,19 +177,22 @@ export const watchArmed = () => useSimulationStore.subscribe((now, before) => {
 
 // ---- Parallel Universes
 
-async function firstFrame(ready: () => boolean, dead: () => boolean): Promise<void> {
-  const until = Date.now() + 20_000
+export async function waitFor(ready: () => boolean, dead: () => boolean, limitMs = 20_000): Promise<void> {
+  const until = Date.now() + limitMs
   while (!ready()) {
     if (dead() || Date.now() > until) throw new Error('no first frame')
     await new Promise(r => setTimeout(r, 50))
   }
 }
 
+/** Two half-width maps on a small screen have no room for the panels until they are asked for. */
+const narrowPanels = () => globalThis.innerWidth < 1180 ? { metricsOpen: false, resultsOpen: false } : {}
+
 export async function startCompare(): Promise<void> {
   const { request: base, compare } = get()
   if (!base || sim().status !== 'connected' || compare === 'starting' || compare === 'on') return
   const request: SessionRequest = { ...base, speedTarget: 0, compare: true }
-  const xray = sim().xray
+  const xray = sim().xray, held = [sim().scene, twin().referenceScene]
   set({ ...CLEAN, compare: 'starting', compareError: null })
   const current = () => get().compare === 'starting'
   try {
@@ -162,13 +201,13 @@ export async function startCompare(): Promise<void> {
     const { scene, session } = sim()
     if (!scene || !session) return set({ phase: 'home', compare: 'off' })
     if (!session.baselineId) throw new Error('no baseline')
-    twin().attach(session.baselineId, scene)
+    twin().attach(session.baselineId, await referenceScene(held))
+    if (!current()) return twin().stop()
     sim().setXray(xray)
-    await firstFrame(
+    await waitFor(
       () => !current() || (sim().snapshot?.speedTarget === 0 && twin().frames.at(-1)?.speedTarget === 0),
       () => sim().status === 'offline' || twin().status === 'offline')
-    // Two half-width maps on a small screen have no room for the panel until it is asked for.
-    if (current()) set({ compare: 'on', ...(globalThis.innerWidth < 1180 ? { metricsOpen: false } : {}) })
+    if (current()) set({ compare: 'on', ...narrowPanels() })
   } catch {
     if (!current()) return
     twin().stop()
@@ -201,7 +240,7 @@ export function onShortcut(e: KeyboardEvent): void {
   if (e.key === 'Escape') {
     if (get().armed) set({ armed: null })
     else if (get().compare === 'confirm') set({ compare: 'off' })
-    else sim().selectLane(null)
+    else { sim().selectLane(null); twin().selectLane(null) }
     return
   }
   if (target?.closest(TYPING)) return

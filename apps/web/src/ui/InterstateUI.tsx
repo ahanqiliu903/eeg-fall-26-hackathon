@@ -1,5 +1,6 @@
 import '../styles/ui.css'
-import { Component, useEffect, type MouseEvent, type PropsWithChildren, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, type MouseEvent, type PropsWithChildren, type ReactNode } from 'react'
+import { useBuildStore } from '../build'
 import { useSimulationStore } from '../simulation'
 import { Baseline, ChangedPlaque, CompareConfirm } from './Compare'
 import { onShortcut, useControl, watchArmed } from './control'
@@ -11,7 +12,11 @@ import { MapTools } from './MapTools'
 import { MessageSign } from './MessageSign'
 import { MetricsPanel } from './Metrics'
 import { Notice } from './Notice'
+import { NextStep, ResultsPanel, Review } from './results/Review'
 import { TopBar } from './TopBar'
+
+/** Fixture data for layout work without a test engine. Never part of a build. */
+const Demo = import.meta.env.DEV && globalThis.location?.search.includes('phase2=demo') ? lazy(() => import('./results/Demo')) : null
 
 /** A lost WebGL context or renderer bug should not take the controls down with it. */
 class MapBoundary extends Component<PropsWithChildren, { failed: boolean }> {
@@ -32,6 +37,7 @@ function keepFocusOff(e: MouseEvent) {
 export default function InterstateUI({ children }: PropsWithChildren) {
   const phase = useControl(s => s.phase)
   const comparing = useControl(s => s.compare === 'on')
+  const building = useBuildStore(s => s.active) // the editor has its own selection
   const hasScene = useSimulationStore(s => s.scene !== null)
 
   useEffect(() => {
@@ -50,9 +56,11 @@ export default function InterstateUI({ children }: PropsWithChildren) {
     <TopBar />
     <CompareConfirm />
     <div className="announce"><Notice /><MessageSign /></div>
-    <div className="left-rail"><EventList />{hasScene && <Inspector />}</div>
+    <div className="left-rail"><Review /><EventList />{hasScene && !building && <Inspector />}</div>
     <MetricsPanel />
-    <Dock />
+    <ResultsPanel />
+    <div className="bottom"><Dock /><NextStep /></div>
     <MapTools />
+    {Demo && <Suspense><Demo /></Suspense>}
   </main>
 }

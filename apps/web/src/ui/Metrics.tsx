@@ -58,8 +58,8 @@ export function MetricsTable({ metrics, baseline }: { metrics: Metrics; baseline
     <table className="metrics-table">
       <thead className={comparing ? undefined : 'sr'}>
         <tr><th scope="col"><span className="sr">Metric</span></th>
-          {comparing && <th scope="col">Baseline</th>}
-          <th scope="col">{comparing ? 'Changed' : 'Value'}</th>
+          {comparing && <th scope="col">Left</th>}
+          <th scope="col">{comparing ? 'Right' : 'Value'}</th>
           {comparing && <th scope="col">Difference</th>}</tr>
       </thead>
       <tbody>{ROWS.map(row => <tr key={row.name}>

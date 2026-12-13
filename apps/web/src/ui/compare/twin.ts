@@ -4,12 +4,19 @@ import { base, pathId } from '../net'
 
 // The baseline universe: the read-only control run the engine advances in lockstep with the main session.
 // The server owns its clock, speed and demand, so this client only listens.
-type TwinStatus = 'idle' | 'connecting' | 'connected' | 'stale' | 'offline'
+type TwinStatus = 'idle' | 'connecting' | 'connected' | 'stale' | 'offline' | 'frozen'
 interface TwinState {
   status: TwinStatus
   /** Received frames, oldest first. The two sockets are separate, so playback picks the matching one. */
   frames: SimulationSnapshot[]
+  /** The roads this side drives on. The very object the main view uses when both sides share a map. */
+  referenceScene: RoadScene | null
+  /** Lane picked on this side when its roads differ from the main view's. */
+  selectedLaneId: string | null
   attach(baselineId: string, scene: RoadScene): void
+  selectLane(id: string | null): void
+  /** Stop listening but keep the last frames on screen. */
+  freeze(): void
   stop(): void
 }
 
@@ -50,14 +57,17 @@ export const useTwinStore = create<TwinState>((set, get) => {
   let watchdog: ReturnType<typeof setTimeout> | undefined
   let lanes: Set<string> | undefined
 
-  function stop() {
+  function close() {
     clearTimeout(retry)
     clearTimeout(watchdog)
     const old = socket
     socket = undefined
     old?.close()
+  }
+  function stop() {
+    close()
     lanes = undefined
-    set({ status: 'idle', frames: [] })
+    set({ status: 'idle', frames: [], referenceScene: null, selectedLaneId: null })
   }
 
   function connect(id: string, attempt = 0) {
@@ -103,11 +113,17 @@ export const useTwinStore = create<TwinState>((set, get) => {
   }
 
   return {
-    status: 'idle', frames: [], stop,
+    status: 'idle', frames: [], referenceScene: null, selectedLaneId: null, stop,
+    selectLane: selectedLaneId => set({ selectedLaneId }),
+    freeze() {
+      if (get().status === 'idle') return
+      close()
+      set({ status: 'frozen' })
+    },
     attach(baselineId, scene) {
       stop()
       lanes = new Set(scene.lanes.map(l => l.id))
-      set({ status: 'connecting' })
+      set({ status: 'connecting', referenceScene: scene })
       connect(baselineId)
     },
   }

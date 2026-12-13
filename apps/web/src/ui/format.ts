@@ -65,11 +65,13 @@ export const activeEvents = (snapshot: SimulationSnapshot | null): SimulationEve
     (e.durationSec === 0 || e.startSimTime + e.durationSec > snapshot.simSec)) ?? []
 
 export interface LanePlace { road: string; position: number; total: number; laneIds: string[] }
+export const NEW_ROAD = 'New road'
 export function placeOf(scene: RoadScene, laneId: string): LanePlace | null {
   const segment = scene.roadSegments.find(s => s.laneIds.includes(laneId))
   if (!segment) return null
   return {
-    road: segment.name, position: segment.laneIds.indexOf(laneId) + 1,
+    // A road drawn by a player has no name of its own, only its id.
+    road: segment.name === segment.id ? NEW_ROAD : segment.name, position: segment.laneIds.indexOf(laneId) + 1,
     total: segment.laneIds.length, laneIds: segment.laneIds,
   }
 }
@@ -79,9 +81,9 @@ export function roadIndex(scene: RoadScene): { name: string; laneId: string }[] 
   const lanes = new Map(scene.lanes.map(l => [l.id, l]))
   const best = new Map<string, { laneId: string; length: number }>()
   for (const segment of scene.roadSegments) {
-    const lane = lanes.get(segment.laneIds[0])
-    if (lane && lane.lengthM > (best.get(segment.name)?.length ?? 0))
-      best.set(segment.name, { laneId: lane.id, length: lane.lengthM })
+    const lane = lanes.get(segment.laneIds[0]), name = segment.name === segment.id ? NEW_ROAD : segment.name
+    if (lane && lane.lengthM > (best.get(name)?.length ?? 0))
+      best.set(name, { laneId: lane.id, length: lane.lengthM })
   }
   return [...best].map(([name, b]) => ({ name, laneId: b.laneId })).sort((a, b) => a.name.localeCompare(b.name))
 }

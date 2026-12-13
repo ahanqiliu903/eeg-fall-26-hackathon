@@ -1,9 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, RotateCw, TriangleAlert } from 'lucide-react'
-import type { SceneSummary } from '@interstate/contracts'
+import type { SceneSummary, TestDefinition } from '@interstate/contracts'
+import { useViewStore } from '../render/view'
 import { useSimulationStore } from '../simulation'
 import { startSession, useControl } from './control'
-import { toInstant } from './format'
+import { formatTime, toInstant } from './format'
+import { loadTests, useReports } from './results/reports'
+import { canBuild } from './results/retest'
 import { MiniMap, Overview, useOverviewScene } from './Overview'
 import { DEFAULT_ROAD, pickRoad, roadChoices, scenarioOf, type RoadChoice } from './scenarios'
 
@@ -31,6 +34,9 @@ export function RoadCard({ choice: { scenario, summary }, selected, catalogReady
   </label>
 }
 
+const DAY = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long' })
+const span = (t: TestDefinition) => `${formatTime(t.startTimeISO)} to ${formatTime(new Date(Date.parse(t.startTimeISO) + t.cutoffSec * 1000).toISOString())}`
+
 export function Home() {
   const scenes = useSimulationStore(s => s.scenes)
   const status = useSimulationStore(s => s.status)
@@ -40,8 +46,11 @@ export function Home() {
   const [form, setForm] = useState(DEFAULT_START)
   const [problem, setProblem] = useState<string | null>(null)
 
+  useEffect(() => useViewStore.setState({ opening: true }), [])
+  useEffect(() => { if (scenes.length) void loadTests() }, [scenes])
   const place = pickRoad(scenes, roadId)
   const overview = useOverviewScene(place)
+  const test = useReports(s => s.tests.find(t => t.sceneId === place?.id))
   const road = scenarioOf(place?.id ?? DEFAULT_ROAD, place?.name)
 
   function submit(e: FormEvent) {
@@ -55,6 +64,10 @@ export function Home() {
     useControl.setState({ roadId: place.id })
     void startSession({ sceneId: place.id, seed, startTimeISO, speedTarget: 1 })
   }
+  function take(t: TestDefinition) {
+    useControl.setState({ roadId: t.sceneId })
+    void startSession({ sceneId: t.sceneId, seed: t.seed, startTimeISO: t.startTimeISO, speedTarget: 60, testId: t.id })
+  }
   const edit = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm({ ...form, [key]: e.target.value })
 
@@ -62,7 +75,7 @@ export function Home() {
     {overview && <Overview scene={overview} />}
     <div className="home-column">
       <h1 className="wordmark">Interstate</h1>
-      <p className="pitch">Close a lane, block a road, then watch the backup grow.</p>
+      <p className="pitch">Redesign a real interchange. See if you made traffic better.</p>
 
       <form className="exit-sign" onSubmit={submit} noValidate>
         <fieldset className="roads">
@@ -77,22 +90,24 @@ export function Home() {
           <h2>{road.spoken && <span className="sr">{road.spoken}</span>}
             {road.sign.map(text => <span key={text} className="sign-line">{text}</span>)}</h2>
 
-          {place
-            ? <button className="start" type="submit">Start simulation <ArrowRight aria-hidden="true" /></button>
+          {place && test
+            ? <button className="start" type="button" onClick={() => take(test)}>Start building <ArrowRight aria-hidden="true" /></button>
+            : place ? <button className="start" type="submit">Start simulation <ArrowRight aria-hidden="true" /></button>
             : status === 'offline'
               ? <button className="start" type="button" onClick={() => void loadScenes()}><RotateCw aria-hidden="true" /> Retry connection</button>
               : <button className="start" type="button" disabled>{status === 'loading' ? 'Loading roads' : 'No roads available'}</button>}
-
-          {place && <p className="sign-note">{trafficQualifier(place.quality)}.</p>}
+          {place && <p className="sign-note">{test ? `${DAY.format(new Date(test.startTimeISO))}, ${span(test)}. Find the jam, draw a road, test it with the same drivers.`
+            : canBuild(place.id) ? 'Watch the traffic, then build a road to relieve it.' : 'Watch the traffic and try events here. To build roads, choose the other map.'}</p>}
 
           <details>
-            <summary>Date, time and seed</summary>
+            <summary>{test ? 'Free play' : 'Date, time and seed'}</summary>
             <div className="fields">
               <label>Date<input type="date" value={form.date} onChange={edit('date')} /></label>
               <label>Local time (ET)<input type="time" value={form.time} onChange={edit('time')} /></label>
               <label>Seed<input inputMode="numeric" value={form.seed} onChange={edit('seed')} /></label>
             </div>
             <p className="sign-note">Time of day sets demand. The same seed repeats the same vehicles.</p>
+            {place && test && <button className="free-play" type="submit">Start simulation</button>}
           </details>
           {place && <details>
             <summary>What is real here</summary>

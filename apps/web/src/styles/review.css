@@ -1,0 +1,90 @@
+/* Goal, retest, problems and results. Same signs as ui.css. */
+
+.review { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
+.review > * { flex: none; pointer-events: auto; }
+.review .panel-head .panel-sub { font-size: 13px; }
+.sign .tag { margin-left: 0; white-space: nowrap; }
+.sign .tag-now { background: var(--yellow); }
+.sign progress { width: 100%; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: var(--green-deep); }
+.sign progress::-webkit-progress-bar { background: var(--green-deep); }
+.sign progress::-webkit-progress-value { background: var(--white); transition: width .3s ease-out; }
+.sign progress::-moz-progress-bar { background: var(--white); }
+.sign :is(.goal, .problems, .results) summary, .problems summary, .results summary { width: fit-content; margin-top: 6px; cursor: pointer; font-weight: 650; }
+
+.sign .free-play { width: 100%; margin-top: 10px; border: 1px solid var(--on-green-soft); }
+
+/* ---- Goal */
+
+.goal .panel-head h2 { flex: none; }
+.goal .panel-head .panel-sub { flex: 1; text-align: right; }
+.goal ul { display: grid; gap: 8px; margin-top: 8px; }
+.goal li { display: grid; grid-template-columns: 16px 1fr auto; align-items: start; gap: 3px 8px; line-height: 1.3; }
+.goal li svg { width: 16px; height: 16px; stroke-width: 3; }
+.goal li[data-state='missed'] :is(svg, b) { color: var(--yellow); }
+.goal li b { font-size: 15.5px; font-weight: 750; white-space: nowrap; }
+.goal li small { font-size: 12.5px; font-weight: 500; }
+.goal progress { grid-column: 2 / -1; }
+.goal-resume { display: inline-flex; align-self: start; align-items: center; gap: 6px; min-height: 34px; padding: 2px 12px 0; border: 0; border-radius: 6px; background: var(--white); box-shadow: var(--shadow); font-weight: 650; }
+
+/* ---- The next step, bottom centre */
+
+.bottom { position: absolute; z-index: 1; bottom: var(--gap); left: 50%; display: grid; justify-items: center; gap: 8px; max-width: calc(100% - 24px); transform: translateX(-50%); pointer-events: none; }
+.bottom .dock { position: static; transform: none; }
+.action-bar { width: min(460px, 100vw - 24px); padding: 9px 12px 11px; }
+.design-state { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--on-green-soft); }
+.design-state b { color: var(--on-green); }
+[data-mode='draft'] .design-state b { padding: 1px 7px 0; border: 1.5px dashed var(--on-green); border-radius: 4px; }
+.action-hint { margin: 3px 0 8px; line-height: 1.3; text-wrap: pretty; }
+.action-error { display: flex; align-items: flex-start; gap: 7px; padding: 6px 9px 4px; border-radius: 4px; background: var(--yellow); color: var(--ink); }
+.action-error svg { width: 16px; height: 16px; }
+.action-row { display: flex; gap: 8px; }
+.sign .cta { flex: 1; min-height: 46px; font-size: 18px; font-weight: 800; }
+.sign .cta:not(:disabled) { background: var(--white); color: var(--green-deep); }
+.sign .cta:hover:not(:disabled) { background: #dcefe6; }
+.sign .cta:disabled { background: var(--green-deep); }
+.action-row .quiet { min-height: 46px; padding-inline: 10px; border: 1px solid var(--on-green-soft); font-size: 13.5px; }
+.progress { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px 10px; margin-top: 5px; }
+.progress ol { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.progress li { display: flex; align-items: center; gap: 5px; color: var(--on-green-soft); }
+.progress li svg { width: 14px; height: 14px; }
+.progress li[data-step='now'] { color: var(--on-green); font-weight: 750; }
+.progress button { min-height: 32px; border: 1px solid var(--on-green-soft); }
+/* The action bar starts the editor, so its own launcher would be a second door to the same room. */
+.build-launch { display: none; }
+
+/* ---- Problems */
+
+.problems h3 { margin-top: 8px; font-size: 13px; font-weight: 650; color: var(--on-green-soft); }
+.problems li { display: flex; align-items: flex-start; border-top: 1px solid rgb(255 255 255 / .22); }
+.problems ul { margin-top: 6px; }
+.sign .problem-go { display: grid; flex: 1; min-width: 0; justify-items: stretch; gap: 1px; margin-left: -6px; padding: 7px 6px 5px; font-weight: 500; line-height: 1.3; text-align: left; white-space: normal; }
+.problem-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.problem-top b { font-weight: 750; }
+.problem-go small { font-size: 12.5px; color: var(--on-green-soft); }
+.problems li > .icon { margin: 4px -6px 0 0; }
+
+/* ---- Results: they take the place of the metrics panel */
+
+.results-slot { position: absolute; top: 92px; right: var(--gap); bottom: 250px; width: 284px; pointer-events: none; }
+.results-slot[data-compare] { top: 184px; right: auto; left: var(--gap); bottom: 150px; width: 300px; }
+.results { max-height: 100%; padding: 12px 14px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--on-green-soft) transparent; }
+.results > p { margin-top: 4px; }
+.verdict { padding: 1px; border-radius: 4px; background: var(--white); color: var(--green-deep); stroke-width: 3 !important; }
+.results .panel-head h2 { font-size: 21px; font-weight: 800; }
+.outcome { display: grid; gap: 4px; margin: 8px 0; }
+.outcome div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 5px 0 3px; border-top: 1px solid rgb(255 255 255 / .22); }
+.outcome dt { grid-column: 1 / -1; font-size: 13px; color: var(--on-green-soft); }
+.outcome strong { font-size: 24px; font-weight: 800; }
+.outcome .delta { font-weight: 750; }
+.results-changes { display: grid; gap: 4px; margin: 8px 0 4px; }
+.results-changes li { display: flex; align-items: flex-start; gap: 8px; font-weight: 700; line-height: 1.3; }
+.results-changes svg { width: 18px; height: 18px; padding: 2px; border-radius: 4px; background: var(--white); color: var(--green-deep); stroke-width: 3; }
+.results-changes [data-kind='worse'] svg { background: var(--yellow); color: var(--ink); }
+.results .metrics-table tbody th { white-space: normal; line-height: 1.25; }
+.results .results-split th { padding-top: 12px; border-top: 0; font-size: 13px; color: var(--on-green-soft); }
+
+@media (max-width: 1180px) {
+  .results-slot { bottom: 362px; }
+  .review .panel-head h2 { font-size: 15px; }
+}
+@media (max-height: 800px) { .results-slot { bottom: 130px; right: 76px; } }

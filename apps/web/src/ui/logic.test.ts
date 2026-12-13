@@ -39,6 +39,9 @@ describe('events and places', () => {
     expect(placeOf(scene, 'demo_1')).toMatchObject({ road: 'Synthetic eastbound', position: 2, total: 2 })
     expect(placeOf(scene, 'missing')).toBeNull()
     expect(roadIndex(scene)).toEqual([{ name: 'Synthetic eastbound', laneId: 'demo_0' }])
+    const drawn = { ...scene, roadSegments: scene.roadSegments.map(s => ({ ...s, name: s.id })) }
+    expect(placeOf(drawn, 'demo_1')?.road).toBe('New road')
+    expect(roadIndex(drawn).map(r => r.name)).toEqual(['New road'])
   })
 })
 

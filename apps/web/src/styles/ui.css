@@ -96,7 +96,7 @@
 .viewport { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
 [data-compare] .stage { gap: 4px; background: var(--white); } /* divider between the two universes */
 .map-failed { display: grid; height: 100%; place-content: center; padding: 24px; text-align: center; }
-.plaque { position: absolute; top: 92px; left: var(--gap); display: grid; min-width: 180px; padding: 9px 14px 7px; pointer-events: none; }
+.plaque { position: absolute; top: 102px; left: var(--gap); display: grid; min-width: 180px; padding: 9px 14px 7px; pointer-events: none; }
 .plaque strong { font-size: 18px; font-weight: 800; line-height: 1.15; }
 .plaque small { font-size: 13px; color: var(--on-green-soft); }
 .plaque small[data-warn] { color: var(--yellow); }
@@ -135,7 +135,7 @@
 .announce {
   position: absolute;
   z-index: 2;
-  top: 86px;
+  top: 106px;
   left: 50%;
   display: grid;
   justify-items: center;
@@ -194,7 +194,7 @@
   width: 276px;
   pointer-events: none;
 }
-[data-compare] .left-rail { top: 156px; bottom: 124px; left: calc(50% + 16px); }
+[data-compare] .left-rail { top: 168px; bottom: 150px; left: calc(50% + 16px); }
 .events { min-height: 0; overflow-y: auto; pointer-events: auto; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
 .events ul { display: grid; gap: 6px; }
 .work-sign { display: flex; align-items: stretch; border-radius: 8px; background: var(--orange); box-shadow: inset 0 0 0 2px var(--orange), inset 0 0 0 3.5px var(--ink); }
@@ -238,7 +238,7 @@
 /* ---- Metrics */
 
 .metrics { position: absolute; top: 92px; right: var(--gap); width: 284px; padding: 12px 14px; }
-.metrics[data-compare] { top: 178px; right: auto; left: var(--gap); width: 400px; }
+.metrics[data-compare] { top: 184px; right: auto; left: var(--gap); width: 400px; }
 .metrics-table { width: 100%; margin: 6px 0 4px; border-collapse: collapse; }
 .metrics-table :is(th, td) { padding: 5px 0 3px; border-top: 1px solid rgb(255 255 255 / .22); text-align: right; white-space: nowrap; }
 .metrics-table thead th { border: 0; font-size: 12.5px; font-weight: 650; color: var(--on-green-soft); }
@@ -359,9 +359,9 @@
   .tools button:not([aria-label]) span, .speed-meaning { display: none; }
   .topbar .sign { min-height: 54px; }
   .finder { width: 92px; }
-  .left-rail { bottom: 124px; width: 252px; }
+  .left-rail { bottom: 150px; width: 252px; }
   .legend { width: 220px; }
-  .map-tools { bottom: 124px; }
+  .map-tools { bottom: 150px; }
   .metrics[data-compare] { width: 384px; }
 }
 @media (max-width: 860px) {
@@ -372,6 +372,11 @@
   .speed { width: 190px; }
   .clock time strong { font-size: 20px; }
   .segmented button { min-width: 36px; padding-inline: 6px; }
+  /* Between the two side columns. */
+  .announce { width: 248px; }
+  .notice { flex-wrap: wrap; }
+  [data-compare] .notice p { font-size: 0; }
+  [data-compare] .notice b { font-size: 14px; }
   .dock { width: calc(100% - 24px); }
   .sign .action { min-width: 64px; }
 }

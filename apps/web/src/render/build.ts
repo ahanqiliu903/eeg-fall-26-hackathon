@@ -1,3 +1,4 @@
+import { BufferGeometry } from 'three'
 import type { RoadScene } from '@interstate/contracts'
 import { buildLaneIndex, type LaneIndex } from './lanes'
 import { buildRoads, type RoadGeometry } from './roads'
@@ -10,6 +11,12 @@ export interface World {
   view: { eye: V3; target: V3 } | null
 }
 const cache = new WeakMap<RoadScene, World>()
+/** Free the graphics memory of roads no longer drawn. A viewport still using them uploads them again. */
+export function freeWorld({ roads, scenery }: World): void {
+  const { bridges, ...rest } = scenery
+  for (const part of Object.values({ ...roads, ...rest, ...bridges }).flat())
+    if (part instanceof BufferGeometry) part.dispose()
+}
 /** Built once per scene and shared by both Parallel Universes viewports. */
 export function worldOf(scene: RoadScene): World {
   let w = cache.get(scene)

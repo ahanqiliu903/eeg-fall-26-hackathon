@@ -1,7 +1,10 @@
 import { Bus, CarFront, ChevronLeft, ChevronRight, LocateFixed, Truck, X, type LucideIcon } from 'lucide-react'
 import type { VehicleClass } from '@interstate/contracts'
 import { useSimulationStore } from '../simulation'
+import { middleOf } from '../render/lanes'
 import { useViewStore } from '../render/view'
+import { selectReferenceLane } from './Compare'
+import { useTwinStore } from './compare/twin'
 import { count, mph, perMile, placeOf } from './format'
 import { RoadShield } from './Shield'
 
@@ -17,14 +20,17 @@ function Fact({ name, value, unit }: { name: string; value: string; unit?: strin
 }
 
 export function Inspector() {
-  const scene = useSimulationStore(s => s.scene)
-  const snapshot = useSimulationStore(s => s.snapshot)
-  const laneId = useSimulationStore(s => s.selectedLaneId)
-  const vehicleId = useSimulationStore(s => s.selectedVehicleId)
-  const selectLane = useSimulationStore(s => s.selectLane)
+  const main = useSimulationStore()
+  const twin = useTwinStore()
+  const { selectedVehicleId: vehicleId } = main
+  // A lane picked on a baseline with its own roads is described by that side's scene and counts.
+  const other = !main.selectedLaneId && !vehicleId && !!twin.selectedLaneId
+  const { scene, snapshot, laneId, selectLane } = other
+    ? { scene: twin.referenceScene, snapshot: twin.frames.at(-1) ?? null, laneId: twin.selectedLaneId, selectLane: selectReferenceLane }
+    : { scene: main.scene, snapshot: main.snapshot, laneId: main.selectedLaneId, selectLane: main.selectLane }
   const { go, tracking, setTracking } = useViewStore()
   if (!scene || (!laneId && !vehicleId)) return null
-  const close = <button type="button" className="icon" aria-label="Clear selection" title="Clear selection (Esc)" onClick={() => selectLane(null)}><X aria-hidden="true" /></button>
+  const close = <button type="button" className="icon" aria-label="Clear selection" title="Clear selection (Esc)" onClick={() => { main.selectLane(null); twin.selectLane(null) }}><X aria-hidden="true" /></button>
 
   if (vehicleId) {
     const vehicle = snapshot?.vehicles.find(v => v.id === vehicleId)
@@ -54,8 +60,9 @@ export function Inspector() {
   if (!lane || !place) return null
   const state = snapshot?.laneState.find(l => l.laneId === laneId)
   const step = (by: 1 | -1) => selectLane(place.laneIds[place.position - 1 + by])
-  return <section className="sign inspector" aria-label="Selected lane">
+  return <section className="sign inspector" aria-label={other ? 'Selected baseline lane' : 'Selected lane'}>
     <div className="panel-head"><RoadShield road={place.road} size={26} /><h2>{place.road}</h2>{close}</div>
+    {other && <p className="panel-sub">On the baseline</p>}
     <div className="lane-step">
       <button type="button" className="icon" aria-label="Previous lane" disabled={place.position === 1} onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
       <span>Lane {place.position} of {place.total}</span>
@@ -70,7 +77,7 @@ export function Inspector() {
       <Fact name="Occupancy" value={state ? `${Math.round(state.occupancy * 100)}%` : '–'} />
     </dl>
     <div className="panel-actions">
-      <button type="button" onClick={() => go({ kind: 'lane', laneId: lane.id })}><LocateFixed aria-hidden="true" />Center lane</button>
+      <button type="button" onClick={() => go(other ? { kind: 'place', at: middleOf(lane) } : { kind: 'lane', laneId: lane.id })}><LocateFixed aria-hidden="true" />Center lane</button>
       <code>{lane.id}</code>
     </div>
   </section>

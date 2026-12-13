@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import InterstateScene from '../scene/InterstateScene'
+import { useBuildStore } from '../build'
 import { useSimulationStore } from '../simulation'
 import { frameAt, trimTwin, useTwinStore, type Aligned } from './compare/twin'
 import { startCompare, useControl } from './control'
@@ -27,32 +28,48 @@ const FRAME_SLACK_SEC = 24
 export function clockNote(status: string, aligned: Aligned, waiting: boolean): string {
   if (status === 'offline') return 'Baseline disconnected'
   if (status === 'stale') return 'Baseline reconnecting'
+  if (status === 'frozen') return 'Stopped. Previous test.'
   if (!aligned.snapshot) return 'Waiting for baseline clock'
   if (waiting) return 'Ready. Press play to release both.'
   return aligned.gapSec ? `${duration(aligned.gapSec)} behind the other clock` : 'Clocks matched'
 }
 
+/** Lane clicks on roads that differ from the main view's belong to this side only. */
+export function selectReferenceLane(id: string) {
+  useSimulationStore.getState().selectLane(null)
+  useTwinStore.getState().selectLane(id)
+}
+
 export function Baseline() {
-  const scene = useSimulationStore(s => s.scene)
+  const mainScene = useSimulationStore(s => s.scene)
+  const mapId = useSimulationStore(s => s.mapId)
+  const reference = useTwinStore(s => s.referenceScene)
+  const scene = reference ?? mainScene, separate = scene !== mainScene
   const main = useSimulationStore(s => s.snapshot)
-  const laneId = useSimulationStore(s => s.selectedLaneId)
+  const mainLaneId = useSimulationStore(s => s.selectedLaneId)
+  const mainPick = useSimulationStore(s => s.selectedLaneId ?? s.selectedVehicleId)
+  const ownLaneId = useTwinStore(s => s.selectedLaneId)
   const selectLane = useSimulationStore(s => s.selectLane)
   const xray = useSimulationStore(s => s.xray)
   const frames = useTwinStore(s => s.frames)
   const status = useTwinStore(s => s.status)
+  const base = useBuildStore(s => s.scene?.version), previous = !!base && !!reference && reference.version !== base && separate
   const simSec = main?.simSec ?? 0
   useEffect(() => { if (main) trimTwin(simSec) }, [main, simSec])
+  useEffect(() => { if (mainPick) useTwinStore.getState().selectLane(null) }, [mainPick])
   if (!scene) return null
   const aligned = frameAt(frames, simSec)
   return <div className="viewport baseline">
     <InterstateScene twin scene={scene} snapshot={aligned.snapshot} previous={aligned.previous}
-      selectedLaneId={laneId} selectedVehicleId={null} xray={xray} onLaneClick={selectLane} onVehicleClick={() => {}} />
-    <div className="sign plaque"><strong>Baseline</strong><span>No changes</span>
+      selectedLaneId={separate ? ownLaneId : mainLaneId} selectedVehicleId={null} xray={xray} mapId={mapId}
+      onLaneClick={separate ? selectReferenceLane : selectLane} onVehicleClick={() => {}} />
+    <div className="sign plaque"><strong>{previous ? 'Previous tested' : 'Original'}</strong><span>{separate ? 'Same drivers, its own roads' : 'No changes'}</span>
       <small data-warn={status !== 'connected' || aligned.gapSec > FRAME_SLACK_SEC || undefined}>{clockNote(status, aligned, main?.speedTarget === 0 && simSec <= 1)}</small></div>
   </div>
 }
 
 export function ChangedPlaque() {
   const n = useSimulationStore(s => activeEvents(s.snapshot).length)
-  return <div className="sign plaque"><strong>Changed</strong><span>{n ? `${n} active ${n === 1 ? 'incident' : 'incidents'}` : 'No incidents yet'}</span></div>
+  const rebuilt = useSimulationStore(s => !!s.scene && s.session?.referenceSceneVersion !== undefined && s.session.referenceSceneVersion !== s.scene.version)
+  return <div className="sign plaque"><strong>{rebuilt ? 'Current tested' : 'Changed'}</strong><span>{n ? `${n} active ${n === 1 ? 'incident' : 'incidents'}` : rebuilt ? 'Your design' : 'No incidents yet'}</span></div>
 }

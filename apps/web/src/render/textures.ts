@@ -76,6 +76,19 @@ export function placeLabel(name: string): Label {
   }) }
 }
 
+/** Yellow warning plate for trouble now, white for where it used to be. */
+export function noteLabel(text: string, past: boolean): Label {
+  const probe = document.createElement('canvas').getContext('2d')!
+  probe.font = `800 40px ${FONT}`
+  const w = 44 + Math.ceil(probe.measureText(text).width), h = 76
+  return { aspect: w / h, texture: canvas(w, h, c => {
+    c.fillStyle = past ? '#fff' : '#ffcf24'; c.beginPath(); c.roundRect(0, 0, w, h, 12); c.fill()
+    c.strokeStyle = '#14211d'; c.lineWidth = 3.5; if (past) c.setLineDash([12, 8])
+    c.beginPath(); c.roundRect(5, 5, w - 10, h - 10, 8); c.stroke()
+    c.fillStyle = '#14211d'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 40px ${FONT}`; c.fillText(text, w / 2, h / 2 + 3)
+  }) }
+}
+
 /** Orange temporary-traffic diamond with a plain pictogram. */
 export const eventSign = (type: string, car = false) => canvas(160, 160, c => {
   c.translate(80, 80); c.rotate(Math.PI / 4)

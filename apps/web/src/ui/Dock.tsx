@@ -48,7 +48,7 @@ export function Dock() {
   const snapshot = useSimulationStore(s => s.snapshot)
   const laneId = useSimulationStore(s => s.selectedLaneId)
   const vehicleId = useSimulationStore(s => s.selectedVehicleId)
-  const { armed, note, closureSec, brakeSec, compare } = useControl()
+  const { armed, note, closureSec, brakeSec, compare, eventsOpen } = useControl()
   const [chaos, setChaos] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
 
@@ -66,6 +66,7 @@ export function Dock() {
     return () => { removeEventListener('pointerdown', outside); removeEventListener('keydown', escape, true) }
   }, [chaos])
 
+  if (!eventsOpen) return null
   const busy = !connected || note?.state === 'pending' || compare === 'starting'
   const closed = !!laneId && !!snapshot?.laneState.find(l => l.laneId === laneId)?.closed
   const braking = armed === 'HARD_BRAKE' || !!vehicleId

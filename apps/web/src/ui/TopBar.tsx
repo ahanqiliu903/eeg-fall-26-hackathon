@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ChartNoAxesColumn, Columns2, House, Layers, Pause } from 'lucide-react'
+import { ChartNoAxesColumn, ClipboardCheck, Columns2, House, Layers, Pause } from 'lucide-react'
 import { useSimulationStore } from '../simulation'
 import { useViewStore } from '../render/view'
 import { dropMouseFocus, exitSession, setSpeed, toggleCompare, useControl, type Speed } from './control'
 import { formatDate, formatTime, roadIndex } from './format'
+import { useReports } from './results/reports'
+import { compareDesign, useRetest } from './results/retest'
 import { scenarioOf } from './scenarios'
 
 const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
@@ -12,9 +14,8 @@ const SPEEDS: { value: Speed; label: string; meaning: string }[] = [
   { value: 120, label: '120×', meaning: '2 simulated hours per real minute' },
 ]
 
-function SpeedSlider({ confirmed, connected }: { confirmed: number | undefined; connected: boolean }) {
+function SpeedSlider({ connected }: { connected: boolean }) {
   const [draft, setDraft] = useState<number | null>(null)
-  const pending = useControl(s => s.pendingSpeed)
   const resume = useControl(s => s.resumeSpeed)
   // Coalesce slider updates so dragging stays below the server command limit.
   useEffect(() => {
@@ -22,11 +23,12 @@ function SpeedSlider({ confirmed, connected }: { confirmed: number | undefined; 
     const timer = setTimeout(() => { void setSpeed(draft); setDraft(null) }, 180)
     return () => clearTimeout(timer)
   }, [draft])
-  const value = draft ?? (pending || confirmed || resume)
+  // The last speed asked for. Frames sent just before a change still carry the old one and would pull the thumb back.
+  const value = draft ?? resume
   return <label className="speed-slider">
     <span>1×</span><input type="range" aria-label="Simulation speed" aria-valuetext={value + ' times real time'}
       min={1} max={120} step={1} value={Math.max(1, value)} disabled={!connected}
-      onPointerUp={e => dropMouseFocus(e.currentTarget)} onChange={e => setDraft(Number(e.target.value))} /><output>{value || resume}×</output>
+      onPointerUp={e => dropMouseFocus(e.currentTarget)} onChange={e => setDraft(Number(e.target.value))} /><output>{value}×</output>
   </label>
 }
 
@@ -55,7 +57,9 @@ export function TopBar() {
   const sceneId = useSimulationStore(s => s.session?.sceneId)
   const name = useSimulationStore(s => s.scenes.find(x => x.id === s.session?.sceneId)?.name)
   const road = sceneId ? scenarioOf(sceneId, name) : null
-  const { pendingSpeed, compare, metricsOpen } = useControl()
+  const { pendingSpeed, compare, metricsOpen, resultsOpen } = useControl()
+  const tested = useRetest(s => !!s.tested && s.stage === 'idle')
+  const measured = useReports(s => !!(s.main ?? s.previous))
   const meaning = confirmed === 0 ? 'Paused' : SPEEDS.find(s => s.value === confirmed)?.meaning ?? (confirmed ? confirmed + ' simulated seconds per real second' : 'Waiting for clock')
   const speedClass = (value: Speed) => pendingSpeed === value && confirmed !== value ? 'pending' : undefined
 
@@ -80,7 +84,7 @@ export function TopBar() {
             aria-pressed={confirmed === s.value} disabled={!connected} className={speedClass(s.value)}
             onClick={() => void setSpeed(s.value)}>{s.label}</button>)}
         </div>
-        <SpeedSlider confirmed={confirmed} connected={connected} />
+        <SpeedSlider connected={connected} />
         <span className="speed-meaning">{meaning}</span>
       </div>
     </div>
@@ -88,9 +92,11 @@ export function TopBar() {
     <div className="sign tools" role="group" aria-label="View">
       <button type="button" aria-pressed={xray} title="Color lanes by speed (X)" onClick={() => setXray(!xray)}><Layers aria-hidden="true" /><span>X-Ray</span></button>
       <button type="button" aria-pressed={compare === 'on'} aria-expanded={compare === 'confirm'} disabled={!connected && compare !== 'on'}
-        title="Parallel Universes (C)" onClick={toggleCompare}><Columns2 aria-hidden="true" /><span>Compare</span></button>
-      <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen })}>
+        title="Parallel Universes (C)" onClick={() => compare === 'off' && tested ? void compareDesign('original') : toggleCompare()}><Columns2 aria-hidden="true" /><span>Compare</span></button>
+      <button type="button" aria-pressed={metricsOpen} title="Traffic metrics" onClick={() => useControl.setState({ metricsOpen: !metricsOpen, resultsOpen: false })}>
         <ChartNoAxesColumn aria-hidden="true" /><span>Metrics</span></button>
+      {measured && <button type="button" aria-pressed={resultsOpen} title="Test results" onClick={() => useControl.setState({ resultsOpen: !resultsOpen, metricsOpen: false })}>
+        <ClipboardCheck aria-hidden="true" /><span>Results</span></button>}
     </div>
   </header>
 }

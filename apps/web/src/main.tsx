@@ -15,7 +15,7 @@ function MapView() {
   if (!Scene || !s.scene) return null
   return <Scene scene={s.scene} previous={s.previous} snapshot={s.snapshot}
     selectedLaneId={s.selectedLaneId} selectedVehicleId={s.selectedVehicleId}
-    xray={s.xray} onLaneClick={s.selectLane} onVehicleClick={s.selectVehicle} />
+    xray={s.xray} mapId={s.mapId} onLaneClick={s.selectLane} onVehicleClick={s.selectVehicle} />
 }
 
 function CoreStatus() {

@@ -1,9 +1,9 @@
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import { ACESFilmicToneMapping, PCFShadowMap } from 'three'
 import type { SceneProps } from '../simulation'
-import { worldOf } from '../render/build'
+import { freeWorld, worldOf } from '../render/build'
 import { newDaylight } from '../render/daylight'
 import { newEnv } from '../render/material'
 import { Motion } from '../render/motion'
@@ -12,6 +12,7 @@ import { StageContext, type Stage } from './context'
 import { Environment } from './Environment'
 import { Incidents } from './Incidents'
 import { Labels } from './Labels'
+import { Marks } from './Marks'
 import { LaneOverlay } from './Overlay'
 import { Picker } from './Picker'
 import { Places } from './Places'
@@ -22,7 +23,7 @@ export type InterstateSceneProps = SceneProps & { twin?: boolean }
 const NO_EVENTS: never[] = []
 
 export default function InterstateScene({
-  scene, snapshot, selectedLaneId, selectedVehicleId, xray, onLaneClick, onVehicleClick, twin = false,
+  scene, snapshot, selectedLaneId, selectedVehicleId, xray, mapId, onLaneClick, onVehicleClick, twin = false,
 }: InterstateSceneProps) {
   const [dpr, setDpr] = useState(() => Math.min(devicePixelRatio, twin ? 1.25 : 1.75))
   const stage = useMemo<Stage>(() => {
@@ -32,6 +33,7 @@ export default function InterstateScene({
       live: { snapshot: null, selectedLaneId: null, selectedVehicleId: null, hoverLaneId: null, xray: false, labels: [] },
     }
   }, [scene, twin])
+  useEffect(() => () => freeWorld(stage.world), [stage])
   useLayoutEffect(() => {
     Object.assign(stage.live, { snapshot, selectedLaneId, selectedVehicleId, xray })
     if (snapshot) stage.motion.ingest(snapshot, performance.now())
@@ -44,13 +46,14 @@ export default function InterstateScene({
       <PerformanceMonitor onDecline={() => setDpr(d => Math.max(1, d - .25))} />
       <StageContext.Provider value={stage}>
         <Sight stage={stage} />
-        <CameraRig version={scene.version} />
+        <CameraRig map={mapId ?? scene.version} />
         <Environment />
         <LaneOverlay />
         <Vehicles />
         <Incidents events={snapshot?.events ?? NO_EVENTS} scene={scene} />
-        <Labels scene={scene} />
+        <Labels key={scene.version} scene={scene} />
         <Places />
+        <Marks />
         <Picker onLaneClick={onLaneClick} onVehicleClick={onVehicleClick} />
       </StageContext.Provider>
     </Canvas>

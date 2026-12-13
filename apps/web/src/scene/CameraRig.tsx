@@ -9,7 +9,7 @@ import { CameraKeys } from './cameraKeys'
 import { reducedMotion, useStage } from './context'
 
 // Both universes follow one pose. Whichever viewport the user last touched writes it.
-const shared = { pos: new Vector3(), target: new Vector3(), owner: null as object | null, set: false, version: '' }
+const shared = { pos: new Vector3(), target: new Vector3(), owner: null as object | null, set: false, map: '' }
 
 const MOUSE_BUTTONS = { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }
 const TOUCH_ACTIONS = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }
@@ -20,7 +20,7 @@ const spherical = (target: Vector3, dist: number, tiltDeg: number, yawDeg: numbe
   return new Vector3(Math.sin(t) * Math.sin(y), Math.cos(t), Math.sin(t) * Math.cos(y)).multiplyScalar(dist).add(target)
 }
 
-export function CameraRig({ version }: { version: string }) {
+export function CameraRig({ map }: { map: string }) {
   const { world, motion, live, twin } = useStage()
   const camera = useThree(s => s.camera) as PerspectiveCamera
   const controls = useRef<Controls>(null)
@@ -42,23 +42,24 @@ export function CameraRig({ version }: { version: string }) {
     return { target, pos: spherical(target, HOME.dist * Math.max(1, 1.25 / Math.max(.6, camera.aspect)), HOME.tilt, HOME.yaw) }
   }
   useEffect(() => {
-    if (!shared.set || !twin) {
+    const arriving = shared.map !== map, home = !shared.set || (!twin && (arriving || useViewStore.getState().opening))
+    if (home) {
       const { target, pos } = homePose()
       shared.pos.copy(pos); shared.target.copy(target); shared.set = true; shared.owner = me
     }
     camera.position.copy(shared.pos)
     controls.current?.target.copy(shared.target)
     controls.current?.update()
-    // Arriving at a map with its own opening view, glide down into it. Comparison reloads the same map and stays put.
-    if (!twin && world.view && shared.version !== version && !reducedMotion()) {
+    // Arriving at a map with its own opening view, glide down into it.
+    if (!twin && world.view && arriving && !reducedMotion()) {
       const { target, pos } = homePose(), off = pos.clone().sub(target)
       camera.position.copy(off.clone().applyAxisAngle(new Vector3(0, 1, 0), -.55).multiplyScalar(1.5)).add(target)
       tween.current = { p0: camera.position.clone(), t0: target.clone(), p1: pos, t1: target, at: performance.now() + 500, ms: 4200 }
     }
-    if (!twin) shared.version = version
-    // A new scene resets the camera; nothing else should.
+    if (!twin) { shared.map = map; useViewStore.setState({ opening: false }) }
+    // Rebuilding or retesting the same map changes `world` but not the pose.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [world])
+  }, [world, map])
 
   const startManualMove = useCallback(() => {
     shared.owner = me
@@ -94,7 +95,8 @@ export function CameraRig({ version }: { version: string }) {
       else if (m.kind === 'lane') {
         const p = world.index.byId.get(m.laneId)
         if (p) { const s = samplePath(p, p.length / 2); near(new Vector3(s.x, s.y, s.z), Math.min(dist, 260)) }
-      } else {
+      } else if (m.kind === 'place') near(new Vector3(...m.at), Math.min(dist, 260))
+      else {
         const t = motion.tracks.get(m.vehicleId)
         if (t) near(new Vector3(t.pos.x, t.pos.y, t.pos.z), Math.min(dist, 130))
       }
@@ -130,10 +132,13 @@ export function CameraRig({ version }: { version: string }) {
       } else view.setTracking(false)
     }
     // Stop at the map edge. Moving the camera along with the target keeps the angle.
-    step.copy(c.target)
-    c.target.x = MathUtils.clamp(c.target.x, world.index.min[0], world.index.max[0])
-    c.target.z = MathUtils.clamp(c.target.z, world.index.min[1], world.index.max[1])
-    camera.position.add(step.subVectors(c.target, step))
+    // Only the viewport being moved decides, since two designs can end in different places.
+    if (shared.owner === me) {
+      step.copy(c.target)
+      c.target.x = MathUtils.clamp(c.target.x, world.index.min[0], world.index.max[0])
+      c.target.z = MathUtils.clamp(c.target.z, world.index.min[1], world.index.max[1])
+      camera.position.add(step.subVectors(c.target, step))
+    }
     c.update()
     if (shared.owner === me) { shared.pos.copy(camera.position); shared.target.copy(c.target) }
     // Depth precision follows zoom, so painted lines do not flicker from far away.

@@ -57,8 +57,11 @@ test('FDR Drive runs with bridge traffic, a closure, and a switch back to the Tu
   const blocked = (await snapshot(page))!.events[0]!.affectedLaneIds[0]!
   await expect.poll(async () => (await snapshot(page))?.laneState.find(l => l.laneId === blocked)?.queued ?? 0,
     { timeout: 45_000 }).toBeGreaterThan(2)
-  await page.getByRole('button', { name: 'Clear all', exact: true }).click()
-  await expect.poll(async () => (await snapshot(page))?.events.length).toBe(0)
+  // At the 2 frames per second of CI the page can call its data stale and turn the button off just as it is clicked.
+  await expect(async () => {
+    if ((await snapshot(page))?.events.length) await page.getByRole('button', { name: 'Clear all', exact: true }).click({ timeout: 10_000 })
+    await expect.poll(async () => (await snapshot(page))?.events.length, { timeout: 10_000 }).toBe(0)
+  }).toPass({ timeout: 60_000 })
 
   await leave(page)
   await launch(page, /NJ Turnpike/)
